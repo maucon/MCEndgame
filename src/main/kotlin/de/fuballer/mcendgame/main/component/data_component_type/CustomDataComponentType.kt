@@ -18,6 +18,14 @@ object CustomDataComponentType {
             "custom_attributes"
         )
 
+    val CREATIVE_ATTRIBUTE_TEMPLATE: DataComponentType<Boolean> =
+        RegistryUtil.registerDataComponentType(
+            DataComponentType.builder<Boolean>()
+                .persistent(Codec.BOOL)
+                .build(),
+            "creative_attribute_template"
+        )
+
     val TOTEM_TIER: DataComponentType<Int> =
         RegistryUtil.registerDataComponentType(
             DataComponentType.builder<Int>()
