@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.main.component.item.custom.creative_mode_tab
 
 import de.fuballer.mcendgame.main.component.block.CustomBlocks
+import de.fuballer.mcendgame.main.component.custom_attribute.CreativeAttributeTemplate.markAsTemplate
 import de.fuballer.mcendgame.main.component.item.custom.armor.CustomArmorItems
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItems
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItems
@@ -11,6 +12,7 @@ import de.fuballer.mcendgame.main.util.minecraft.RegistryUtil
 import de.maucon.mauconframework.di.annotation.Injectable
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab
 import net.minecraft.network.chat.Component
+import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.ItemStack
 
 @Injectable
@@ -21,7 +23,7 @@ object CustomCreativeModeTab {
             FabricCreativeModeTab.builder()
                 .icon { ItemStack(CustomArmorItems.ICEBORNE) }
                 .title(Component.translatable("item_group.mcendgame.armor"))
-                .displayItems { _, output ->
+                .displayCreativeItems { output ->
                     output.accept(CustomArmorItems.ICEBORNE.defaultInstance)
                     output.accept(CustomArmorItems.BOUND_ABYSS.defaultInstance)
                     output.accept(CustomArmorItems.DRUIDS_HELMET.defaultInstance)
@@ -56,7 +58,7 @@ object CustomCreativeModeTab {
             FabricCreativeModeTab.builder()
                 .icon { ItemStack(CustomToolItems.BLOODHARVEST) }
                 .title(Component.translatable("item_group.mcendgame.tools"))
-                .displayItems { _, output ->
+                .displayCreativeItems { output ->
                     output.accept(CustomToolItems.BLOODHARVEST.defaultInstance)
                     output.accept(CustomToolItems.TWINFIRE.defaultInstance)
                     output.accept(CustomToolItems.FATESPLITTER.defaultInstance)
@@ -82,7 +84,7 @@ object CustomCreativeModeTab {
             FabricCreativeModeTab.builder()
                 .icon { ItemStack(AspectItems.ASPECT_OF_TYRANNY) }
                 .title(Component.translatable("item_group.mcendgame.aspects"))
-                .displayItems { _, output ->
+                .displayCreativeItems { output ->
                     output.accept(AspectItems.ASPECT_OF_TYRANNY.defaultInstance)
                     output.accept(AspectItems.ASPECT_OF_GREED.defaultInstance)
                     output.accept(AspectItems.ASPECT_OF_DOMINION.defaultInstance)
@@ -112,7 +114,7 @@ object CustomCreativeModeTab {
             FabricCreativeModeTab.builder()
                 .icon { ItemStack(CrystalItems.CALIBRATION_CRYSTAL) }
                 .title(Component.translatable("item_group.mcendgame.crystals"))
-                .displayItems { _, output ->
+                .displayCreativeItems { output ->
                     output.accept(CrystalItems.CALIBRATION_CRYSTAL.defaultInstance)
                     output.accept(CrystalItems.SACRIFICIAL_CRYSTAL.defaultInstance)
                     output.accept(CrystalItems.PERMUTATION_CRYSTAL.defaultInstance)
@@ -133,7 +135,7 @@ object CustomCreativeModeTab {
             FabricCreativeModeTab.builder()
                 .icon { ItemStack(TotemItems.TOTEM_OF_BASTION) }
                 .title(Component.translatable("item_group.mcendgame.totems"))
-                .displayItems { _, output ->
+                .displayCreativeItems { output ->
                     output.accept(TotemItems.TOTEM_OF_BASTION.getMaxTierStack())
                     output.accept(TotemItems.TOTEM_OF_FORCE.getMaxTierStack())
                     output.accept(TotemItems.TOTEM_OF_FORTRESS.getMaxTierStack())
@@ -163,7 +165,7 @@ object CustomCreativeModeTab {
             FabricCreativeModeTab.builder()
                 .icon { ItemStack(CustomBlocks.DUNGEON_DEVICE) }
                 .title(Component.translatable("item_group.mcendgame.blocks"))
-                .displayItems { _, output ->
+                .displayCreativeItems { output ->
                     output.accept(CustomBlocks.DUNGEON_DEVICE)
                     output.accept(CustomBlocks.CRYSTAL_FORGE)
                     output.accept(CustomBlocks.DECAYING_COBWEB)
@@ -173,3 +175,11 @@ object CustomCreativeModeTab {
         )
     }
 }
+
+/**
+ * Mark stack as template, so attribute ids will be regenerated on ItemStack::copy
+ */
+private fun CreativeModeTab.Builder.displayCreativeItems(items: (CreativeModeTab.Output) -> Unit): CreativeModeTab.Builder =
+    displayItems { _, output ->
+        items(CreativeModeTab.Output { stack, visibility -> output.accept(stack.markAsTemplate(), visibility) })
+    }

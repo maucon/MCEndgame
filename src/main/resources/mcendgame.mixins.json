@@ -52,6 +52,7 @@
     "goal.RangedBowAttackGoalMixin",
     "goal.TargetGoalMobAccessor",
     "item.ImmuneItemEntityMixin",
+    "item.ItemStackCreativeAttributeTemplateMixin",
     "item.ItemStackDamageMixin",
     "item.bow.BowItemDrawSpeedMixin",
     "knockback.LivingEntityKnockbackCommandMixin",

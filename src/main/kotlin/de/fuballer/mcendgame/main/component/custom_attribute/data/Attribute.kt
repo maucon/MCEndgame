@@ -87,6 +87,8 @@ data class CustomAttribute(
 
     fun getRerolled() = CustomAttribute(type, tier, rolls.map { it.getRerolled() }, slot, id)
 
+    fun getWithNewId() = copy(id = UUID.randomUUID())
+
     fun getAffinityBasedRollPercentage(): Double {
         if (rolls.isEmpty()) return AttributeRoll.DEFAULT_AFFINITY_BASED_ROLL_PERCENTAGE
         return rolls.withIndex().map { it.value.getAffinityBasedRollPercentage(type.affinities, rolls, it.index) }.average()
