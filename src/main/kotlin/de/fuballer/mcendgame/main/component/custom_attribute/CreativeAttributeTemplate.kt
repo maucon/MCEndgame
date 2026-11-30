@@ -5,11 +5,6 @@ import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExt
 import de.fuballer.mcendgame.main.component.data_component_type.CustomDataComponentType
 import net.minecraft.world.item.ItemStack
 
-/**
- * Creative inventory tabs generate their stacks once and only hand out copies of them.
- * Because custom attribute ids must be unique per stack, the stacks displayed in the
- * creative inventory are templates: every copy gets fresh attribute ids.
- */
 object CreativeAttributeTemplate {
     fun ItemStack.markAsTemplate(): ItemStack {
         if (!has(CustomDataComponentType.CUSTOM_ATTRIBUTE)) return this

@@ -176,17 +176,10 @@ object CustomCreativeModeTab {
     }
 }
 
-private fun CreativeModeTab.Builder.displayCreativeItems(items: (CreativeModeTab.Output) -> Unit): CreativeModeTab.Builder =
-    displayItems { _, output -> items(CreativeAttributeTemplateOutput(output)) }
-
 /**
- * Stacks accepted into a creative tab are only displayed and copied, never handed out directly,
- * so they are turned into templates that receive fresh attribute ids as soon as they are copied.
+ * Mark stack as template, so attribute ids will be regenerated on ItemStack::copy
  */
-private class CreativeAttributeTemplateOutput(
-    private val delegate: CreativeModeTab.Output,
-) : CreativeModeTab.Output {
-    override fun accept(stack: ItemStack, visibility: CreativeModeTab.TabVisibility) {
-        delegate.accept(stack.markAsTemplate(), visibility)
+private fun CreativeModeTab.Builder.displayCreativeItems(items: (CreativeModeTab.Output) -> Unit): CreativeModeTab.Builder =
+    displayItems { _, output ->
+        items(CreativeModeTab.Output { stack, visibility -> output.accept(stack.markAsTemplate(), visibility) })
     }
-}
