@@ -1,6 +1,8 @@
 package de.fuballer.mcendgame.client.component.datagen
 
+import de.fuballer.mcendgame.main.component.item.custom.UniqueItemRegistry
 import de.fuballer.mcendgame.main.component.item.custom.armor.CustomArmorItemIds
+import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItemIds
 import de.fuballer.mcendgame.main.component.item.custom.misc.CustomMiscItemIds
 import de.fuballer.mcendgame.main.component.item.custom.tool.CustomToolItemIds
@@ -9,6 +11,7 @@ import de.fuballer.mcendgame.main.component.tags.CustomTags
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.references.BlockItemIds
 import net.minecraft.references.ItemIds
 import net.minecraft.tags.ItemTags
@@ -197,5 +200,17 @@ class CustomItemTagProvider(
             .add(TotemItemIds.TOTEM_OF_REACH)
             .add(TotemItemIds.TOTEM_OF_GIGANTISM)
             .add(TotemItemIds.TOTEM_OF_RESTORATION)
+
+        // Collected from the registries so items added later are tagged automatically.
+        val aspectItems = BuiltInRegistries.ITEM.mapNotNull { item ->
+            if (item !is AspectItem) return@mapNotNull null
+            BuiltInRegistries.ITEM.getResourceKey(item).orElse(null)
+        }
+        builder(CustomTags.ASPECT).addAll(aspectItems)
+
+        val uniqueItems = UniqueItemRegistry.ENTRIES.values.mapNotNull { item ->
+            BuiltInRegistries.ITEM.getResourceKey(item).orElse(null)
+        }
+        builder(CustomTags.UNIQUE).addAll(uniqueItems)
     }
 }

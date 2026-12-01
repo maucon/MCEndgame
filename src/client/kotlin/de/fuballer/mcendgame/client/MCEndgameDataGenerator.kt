@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.client
+﻿package de.fuballer.mcendgame.client
 
 import de.fuballer.mcendgame.client.component.datagen.*
 import de.fuballer.mcendgame.main.component.biome.CustomBiomes
@@ -13,16 +13,17 @@ object MCEndgameDataGenerator : DataGeneratorEntrypoint {
     override fun onInitializeDataGenerator(fabricDataGenerator: FabricDataGenerator) {
         val pack = fabricDataGenerator.createPack()
 
-        pack.addProvider { dataOutput, registryLookup -> CustomBlockTagProvider(dataOutput, registryLookup) }
-        pack.addProvider { dataOutput, registryLookup -> CustomItemTagProvider(dataOutput, registryLookup) }
-        pack.addProvider { dataOutput, registryLookup -> CustomEntityTagProvider(dataOutput, registryLookup) }
-        pack.addProvider { dataOutput, registryLookup -> CustomLootTableProvider(dataOutput, registryLookup) }
-        pack.addProvider { dataOutput, _ -> CustomModelProvider(dataOutput) }
-        pack.addProvider { dataOutput, _ -> CustomDamageTypeProvider(dataOutput) }
-        pack.addProvider { dataOutput, registryLookUp -> CustomRecipeProvider(dataOutput, registryLookUp) }
-        pack.addProvider { dataOutput, registryLookUp -> CustomDamageTypeTagProvider(dataOutput, registryLookUp) }
-        pack.addProvider { dataOutput, registryLookUp -> CustomWorldGeneratorProvider(dataOutput, registryLookUp) }
-        pack.addProvider { dataOutput, registryLookup -> CustomRegistryProvider(dataOutput, registryLookup) }
+        pack.addProvider(::CustomBlockTagProvider)
+        pack.addProvider(::CustomItemTagProvider)
+        pack.addProvider(::CustomEntityTagProvider)
+        pack.addProvider(::CustomLootTableProvider)
+        pack.addProvider(::CustomModelProvider)
+        pack.addProvider(::CustomDamageTypeProvider)
+        pack.addProvider(::CustomRecipeProvider)
+        pack.addProvider(::CustomDamageTypeTagProvider)
+        pack.addProvider(::CustomWorldGeneratorProvider)
+        pack.addProvider(::CustomRegistryProvider)
+        pack.addProvider(::AdvancementProvider)
     }
 
     override fun buildRegistry(registryBuilder: RegistrySetBuilder) {

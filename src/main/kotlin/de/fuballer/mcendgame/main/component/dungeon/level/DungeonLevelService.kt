@@ -2,6 +2,7 @@ package de.fuballer.mcendgame.main.component.dungeon.level
 
 import de.fuballer.mcendgame.main.component.dungeon.completion.DungeonCompletedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.ClientDungeonLevelUpdateEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonLevelChangedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerDecreaseProgressCommand
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerIncreaseProgressCommand
@@ -12,6 +13,7 @@ import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDu
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.isTrainingDungeon
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.di.annotation.Injectable
+import de.maucon.mauconframework.event.EventGateway
 import de.maucon.mauconframework.event.EventSubscriber
 import net.minecraft.server.level.ServerLevel
 import kotlin.math.max
@@ -73,6 +75,7 @@ class DungeonLevelService {
             val increased = current + cmd.progressGranted
             val newPlayerDungeonLevel = intToPlayerDungeonLevel(increased, playerDungeonLevel)
             player.setDungeonLevel(newPlayerDungeonLevel)
+            EventGateway.publish(DungeonLevelChangedEvent(player, newPlayerDungeonLevel.highestReached))
 
             player.sendSystemMessage(DungeonLevelSettings.getProgressMessage(newPlayerDungeonLevel.level, newPlayerDungeonLevel.levelProgress))
         }

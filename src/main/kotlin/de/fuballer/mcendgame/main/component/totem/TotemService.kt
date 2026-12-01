@@ -3,16 +3,19 @@ package de.fuballer.mcendgame.main.component.totem
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.asDoubleRoll
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.getCustomAttributes
 import de.fuballer.mcendgame.main.component.custom_attribute.data.VanillaAttributeType
+import de.fuballer.mcendgame.main.component.item.custom.totem.TotemItem
 import de.fuballer.mcendgame.main.component.totem.db.PlayerTotemVanillaAttributesEntity
 import de.fuballer.mcendgame.main.component.totem.db.PlayerTotemVanillaAttributesRepository
 import de.fuballer.mcendgame.main.component.totem.db.PlayerTotemsEntity
 import de.fuballer.mcendgame.main.component.totem.db.PlayerTotemsRepository
 import de.fuballer.mcendgame.main.messaging.misc.CollectCustomAttributesCommand
 import de.fuballer.mcendgame.main.messaging.misc.PlayerAfterDimensionChangeEvent
+import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemSlottedEvent
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
+import de.maucon.mauconframework.event.EventGateway
 import de.maucon.mauconframework.event.EventSubscriber
 import net.minecraft.core.Holder
 import net.minecraft.network.chat.Component
@@ -43,6 +46,10 @@ class TotemService(
     fun savePlayerTotems(player: Player, inventory: Container) {
         val entity = PlayerTotemsEntity(player.uuid, inventory.toList())
         playerTotemsRepository.save(entity)
+
+        if (inventory.toList().any { !it.isEmpty && it.item is TotemItem }) {
+            EventGateway.publish(TotemSlottedEvent(player))
+        }
     }
 
     @CommandHandler

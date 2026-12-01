@@ -20,6 +20,8 @@ object CustomTags {
     val DUNGEON_DROP_DISABLED: TagKey<Item> = createItemTag("dungeon_drop_disabled")
     val CRYSTAL: TagKey<Item> = createItemTag("crystal")
     val TOTEM: TagKey<Item> = createItemTag("totem")
+    val ASPECT: TagKey<Item> = createItemTag("aspect")
+    val UNIQUE: TagKey<Item> = createItemTag("unique")
     val REPAIRS_SPIDER_ARMOR: TagKey<Item> = createItemTag("repairs_spider_armor")
 
     val DUNGEON_BREAKABLE: TagKey<Block> = createBlockTag("dungeon_breakable")
