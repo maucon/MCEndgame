@@ -239,6 +239,8 @@
   "container.mcendgame.crystal_forge.forge_error.secondary_output_slot_not_empty": "Secondary output slot is not empty.",
   "container.mcendgame.crystal_forge.forge_error.no_synthesized_attribute": "No synthesized attribute available.",
 
+  "container.mcendgame.dungeon_tree.title": "Dungeon Tree",
+
   "mcendgame.corrupted": "Corrupted",
 
   "attribute.mcendgame.more": "more",

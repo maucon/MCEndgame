@@ -1,0 +1,179 @@
+package de.fuballer.mcendgame.client.component.screen.dungeon_enhancement_tree
+
+import de.fuballer.mcendgame.main.component.dungeon.enhancement_tree.DungeonTreeSettings
+import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.input.MouseButtonEvent
+import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.network.chat.Component
+import net.minecraft.resources.Identifier
+import net.minecraft.util.Mth
+
+class DungeonTreeScreen(
+    val availablePoints: Int,
+) : Screen(Component.empty()) {
+    companion object {
+        private val TITLE = Component.translatable("container.mcendgame.dungeon_tree.title")
+
+        private val FRAME = IdentifierUtil.default("textures/gui/dungeon_tree/window.png")
+        private val BACKGROUND: Identifier = Identifier.withDefaultNamespace("textures/block/stone.png")
+
+        private val NODE_SMALL_INACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/task_frame_unobtained")
+        private val NODE_SMALL_ACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/task_frame_obtained")
+        private val NODE_BIG_INACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/challenge_frame_unobtained")
+        private val NODE_BIG_ACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/challenge_frame_obtained")
+        private const val NODE_SIZE = 26
+        private const val NODE_ICON_OFFSET = 5
+
+        private const val WINDOW_WIDTH = 378
+        private const val WINDOW_HEIGHT = 210
+
+        private const val INSIDE_X = 9
+        private const val INSIDE_Y = 18
+        private const val INSIDE_WIDTH = 360
+        private const val INSIDE_HEIGHT = 183
+        private const val HALF_INSIDE_WIDTH = INSIDE_WIDTH / 2
+        private const val HALF_INSIDE_HEIGHT = INSIDE_HEIGHT / 2
+
+        private const val WINDOW_TITLE_X = 8
+        private const val WINDOW_TITLE_Y = 6
+
+        private const val BACKGROUND_TEXTURE_WIDTH = 512
+        private const val BACKGROUND_TEXTURE_HEIGHT = 256
+
+        private var MIN_SCROLL_X = -DungeonTreeSettings.NODES.minOf { it.xPos } - 50.0
+        private var MAX_SCROLL_X = -DungeonTreeSettings.NODES.maxOf { it.xPos } + 50.0
+        private var MIN_SCROLL_Y = -DungeonTreeSettings.NODES.minOf { it.yPos } - 50.0
+        private var MAX_SCROLL_Y = -DungeonTreeSettings.NODES.maxOf { it.yPos } + 50.0
+    }
+
+    private var isScrolling = false
+
+    private var scrollX = 0.0
+    private var scrollY = 0.0
+
+    private var leftPos: Int = 0
+    private var topPos: Int = 0
+
+    override fun init() {
+        repositionElements()
+    }
+
+    override fun repositionElements() {
+        leftPos = (width - WINDOW_WIDTH) / 2
+        topPos = (height - WINDOW_HEIGHT) / 2
+    }
+
+    override fun extractRenderState(
+        graphics: GuiGraphicsExtractor,
+        mouseX: Int,
+        mouseY: Int,
+        partialTick: Float,
+    ) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick)
+
+        graphics.nextStratum()
+        extractInside(graphics)
+        graphics.nextStratum()
+        extractWindow(graphics)
+    }
+
+    private fun extractInside(graphics: GuiGraphicsExtractor) {
+        val windowLeft = leftPos + INSIDE_X
+        val windowTop = topPos + INSIDE_Y
+
+        graphics.enableScissor(windowLeft, windowTop, windowLeft + INSIDE_WIDTH, windowTop + INSIDE_HEIGHT)
+        graphics.pose().pushMatrix()
+        graphics.pose().translate(windowLeft.toFloat(), windowTop.toFloat())
+
+        val intScrollX = Mth.floor(scrollX)
+        val intScrollY = Mth.floor(scrollY)
+        val left = intScrollX % 16
+        val top = intScrollY % 16
+
+        for (x in -1..INSIDE_WIDTH / 16 + 1) {
+            for (y in -1..INSIDE_HEIGHT / 16 + 1) {
+                graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, left + 16 * x, top + 16 * y, 0.0F, 0.0F, 16, 16, 16, 16)
+            }
+        }
+
+        extractNodes(graphics, intScrollX, intScrollY)
+
+        graphics.pose().popMatrix()
+        graphics.disableScissor()
+    }
+
+    private fun extractNodes(graphics: GuiGraphicsExtractor, xo: Int, yo: Int) {
+        val xOffset = HALF_INSIDE_WIDTH + xo
+        val yOffset = HALF_INSIDE_HEIGHT + yo
+
+        DungeonTreeSettings.NODES.forEach { node ->
+            val xPos = node.xPos + xOffset
+            val yPos = node.yPos + yOffset
+
+            node.unlockedBy.forEach { unlocking ->
+                val unlockingNode = DungeonTreeSettings.NODES.firstOrNull { it.id == unlocking } ?: return@forEach
+                val toX = unlockingNode.xPos + xOffset
+                val toY = unlockingNode.yPos + yOffset
+
+                if (xPos == toX) {
+                    graphics.verticalLine(xPos - 1, yPos, toY, -16777216)
+                    graphics.verticalLine(xPos + 1, yPos, toY, -16777216)
+                    graphics.verticalLine(xPos, yPos, toY, -1)
+                    return@forEach
+                }
+
+                if (yPos == toY) {
+                    graphics.horizontalLine(xPos, toX, yPos - 1, -16777216)
+                    graphics.horizontalLine(xPos, toX, yPos + 1, -16777216)
+                    graphics.horizontalLine(xPos, toX, yPos, -1)
+                    return@forEach
+                }
+            }
+        }
+
+        DungeonTreeSettings.NODES.forEach { node ->
+            // TODO
+            val sprite = if (node.big) if (false) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE else if (false) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
+
+            val xPos = node.xPos + xOffset - NODE_SIZE / 2
+            val yPos = node.yPos + yOffset - NODE_SIZE / 2
+
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, xPos, yPos, NODE_SIZE, NODE_SIZE)
+            graphics.fakeItem(node.icon, xPos + NODE_ICON_OFFSET, yPos + NODE_ICON_OFFSET)
+        }
+    }
+
+    private fun extractWindow(graphics: GuiGraphicsExtractor) {
+        graphics.blit(RenderPipelines.GUI_TEXTURED, FRAME, leftPos, topPos, 0.0F, 0.0F, WINDOW_WIDTH, WINDOW_HEIGHT, BACKGROUND_TEXTURE_WIDTH, BACKGROUND_TEXTURE_HEIGHT)
+        graphics.text(font, TITLE, leftPos + WINDOW_TITLE_X, topPos + WINDOW_TITLE_Y, -12566464, false)
+    }
+
+    override fun mouseDragged(event: MouseButtonEvent, dx: Double, dy: Double): Boolean {
+        if (event.button() != 1) {
+            isScrolling = false
+            return false
+        }
+
+        if (!isScrolling) isScrolling = true
+        else scroll(dx, dy)
+
+        return true
+    }
+
+    override fun mouseReleased(event: MouseButtonEvent): Boolean {
+        isScrolling = false
+        return super.mouseReleased(event)
+    }
+
+    override fun mouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double): Boolean {
+        scroll(scrollX * 16.0, scrollY * 16.0)
+        return true
+    }
+
+    private fun scroll(dx: Double, dy: Double) {
+        scrollX = Mth.clamp(scrollX + dx, MIN_SCROLL_X, MAX_SCROLL_X)
+        scrollY = Mth.clamp(scrollY + dy, MIN_SCROLL_Y, MAX_SCROLL_Y)
+    }
+}
