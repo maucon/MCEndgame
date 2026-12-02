@@ -513,5 +513,18 @@
   "mcendgame.dungeon_type.beastweavers_grove": "Beastweaver's Grove",
   "mcendgame.dungeon_type.burning_cathedral": "Burning Cathedral",
   "mcendgame.dungeon_type.demonic_crucible": "Demonic Crucible",
-  "mcendgame.dungeon_type.training": "Training"
+  "mcendgame.dungeon_type.training": "Training",
+
+  "mcendgame.dungeon_tree.name.elites": "Elites",
+  "mcendgame.dungeon_tree.desc.additional_elite_probability": "%s%% for an additional Elite",
+  "mcendgame.dungeon_tree.name.loot_goblins": "Loot Goblins",
+  "mcendgame.dungeon_tree.desc.additional_loot_goblin_probability": "%s%% for an additional Loot Goblin",
+  "mcendgame.dungeon_tree.name.totems": "Totems",
+  "mcendgame.dungeon_tree.desc.increased_totem_probability": "%s%% increased Totem Statue chance",
+  "mcendgame.dungeon_tree.name.boss_crystals": "Boss Crystals",
+  "mcendgame.dungeon_tree.desc.increased_boss_crystals": "Bosses drop %s%% increased Crystals",
+  "mcendgame.dungeon_tree.name.equipment_drop_rate": "Equipment Drop Rate",
+  "mcendgame.dungeon_tree.desc.increased_equipment_drop_rate": "%s%% increased Equipment drop rate",
+  "mcendgame.dungeon_tree.name.greater_opposition": "Greater Opposition",
+  "mcendgame.dungeon_tree.desc.additional_boss": "Dungeons contain an additional Boss"
 }

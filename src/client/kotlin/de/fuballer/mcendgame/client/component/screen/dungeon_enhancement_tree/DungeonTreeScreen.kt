@@ -6,6 +6,7 @@ import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
 import de.fuballer.mcendgame.main.component.dungeon.tree.networking.DungeonTreeClickedPayload
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
+import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
@@ -16,6 +17,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.Mth
+import java.util.*
 
 class DungeonTreeScreen(
     var playerDungeonTree: PlayerDungeonTree,
@@ -32,6 +34,9 @@ class DungeonTreeScreen(
         private val NODE_BIG_ACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/challenge_frame_obtained")
         private const val NODE_SIZE = 26
         private const val NODE_ICON_OFFSET = 5
+
+        private val NODE_NAME_COLOR = ChatFormatting.DARK_PURPLE
+        private val NODE_DESCRIPTION_COLOR = ChatFormatting.GRAY
 
         private const val WINDOW_WIDTH = 378
         private const val WINDOW_HEIGHT = 210
@@ -51,10 +56,11 @@ class DungeonTreeScreen(
         private const val BACKGROUND_TEXTURE_WIDTH = 512
         private const val BACKGROUND_TEXTURE_HEIGHT = 256
 
-        private var MIN_SCROLL_X = -DungeonTreeSettings.NODES.minOf { it.xPos } - 50.0
-        private var MAX_SCROLL_X = -DungeonTreeSettings.NODES.maxOf { it.xPos } + 50.0
-        private var MIN_SCROLL_Y = -DungeonTreeSettings.NODES.minOf { it.yPos } - 50.0
-        private var MAX_SCROLL_Y = -DungeonTreeSettings.NODES.maxOf { it.yPos } + 50.0
+        private const val SCROLL_PADDING = 50.0
+        private var MIN_SCROLL_X = -DungeonTreeSettings.NODES.maxOf { it.xPos } - SCROLL_PADDING
+        private var MAX_SCROLL_X = -DungeonTreeSettings.NODES.minOf { it.xPos } + SCROLL_PADDING
+        private var MIN_SCROLL_Y = -DungeonTreeSettings.NODES.maxOf { it.yPos } - SCROLL_PADDING
+        private var MAX_SCROLL_Y = -DungeonTreeSettings.NODES.minOf { it.yPos } + SCROLL_PADDING
     }
 
     private var isScrolling = false
@@ -171,7 +177,7 @@ class DungeonTreeScreen(
             val xPos = node.xPos + xOffset
             val yPos = node.yPos + yOffset
 
-            node.unlockedBy.forEach { unlocking ->
+            node.connectedTo.forEach { unlocking ->
                 val unlockingNode = DungeonTreeSettings.NODES.firstOrNull { it.id == unlocking } ?: return@forEach
                 val toX = unlockingNode.xPos + xOffset
                 val toY = unlockingNode.yPos + yOffset
@@ -234,9 +240,22 @@ class DungeonTreeScreen(
         graphics.fill(0, 0, INSIDE_WIDTH, INSIDE_HEIGHT, Mth.floor(fade * 255.0f) shl 24)
 
         hovered?.also {
+            graphics.enableScissor(0, 0, INSIDE_WIDTH, INSIDE_HEIGHT)
+
             val xOffset = HALF_INSIDE_WIDTH + Mth.floor(scrollX)
             val yOffset = HALF_INSIDE_HEIGHT + Mth.floor(scrollY)
             extractNode(graphics, it, xOffset, yOffset)
+
+            graphics.disableScissor()
+
+            val lore = listOf(it.displayName.copy().withStyle(NODE_NAME_COLOR)) + it.description.map { line -> line.copy().withStyle(NODE_DESCRIPTION_COLOR) }
+            graphics.setTooltipForNextFrame(
+                font,
+                lore,
+                Optional.empty(),
+                mouseX,
+                mouseY,
+            )
         }
 
         graphics.pose().popMatrix()
