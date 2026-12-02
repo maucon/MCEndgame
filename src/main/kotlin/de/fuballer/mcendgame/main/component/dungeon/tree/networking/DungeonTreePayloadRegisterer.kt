@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.dungeon.enhancement_tree.networking
+package de.fuballer.mcendgame.main.component.dungeon.tree.networking
 
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.initializer.Initializer

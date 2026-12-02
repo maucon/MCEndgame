@@ -1,8 +1,8 @@
-package de.fuballer.mcendgame.main.component.dungeon.enhancement_tree
+package de.fuballer.mcendgame.main.component.dungeon.tree
 
 import net.minecraft.world.item.ItemStack
 
-data class EnhancementTreeNode(
+data class DungeonTreeNode(
     val id: String,
     val xPos: Int,
     val yPos: Int,

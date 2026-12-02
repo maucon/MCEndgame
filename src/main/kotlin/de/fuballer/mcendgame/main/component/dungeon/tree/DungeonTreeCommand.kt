@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.dungeon.enhancement_tree
+package de.fuballer.mcendgame.main.component.dungeon.tree
 
 import com.mojang.brigadier.Command
 import com.mojang.brigadier.context.CommandContext
