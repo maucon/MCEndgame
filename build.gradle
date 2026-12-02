@@ -144,3 +144,8 @@ tasks.register("runProductionClientGameTest", ClientProductionRunTask) {
 
     doFirst { disableAnalyticsConfig("run") }
 }
+
+tasks.register("runDatagenAndClient") {
+    dependsOn "runDatagen"
+    finalizedBy "runClient"
+}
