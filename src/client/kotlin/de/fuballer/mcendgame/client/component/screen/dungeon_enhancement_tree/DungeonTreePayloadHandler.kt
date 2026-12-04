@@ -16,11 +16,11 @@ class DungeonTreePayloadHandler {
                 val screen = client.gui.screen()
 
                 if (screen is DungeonTreeScreen) {
-                    screen.updateTree(payload.playerDungeonTree)
+                    screen.updateTree(payload.playerDungeonTree, payload.levelDungeonTree)
                     return@execute
                 }
 
-                client.gui.setScreen(DungeonTreeScreen(payload.playerDungeonTree))
+                client.gui.setScreen(DungeonTreeScreen(payload.playerDungeonTree, payload.levelDungeonTree))
             }
         }
     }

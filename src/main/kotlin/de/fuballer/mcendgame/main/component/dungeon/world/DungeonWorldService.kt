@@ -8,11 +8,13 @@ import de.fuballer.mcendgame.main.configuration.RuntimeConfig
 import de.fuballer.mcendgame.main.functional.scheduler.Scheduler
 import de.fuballer.mcendgame.main.messaging.server.ServerStartedEvent
 import de.fuballer.mcendgame.main.messaging.server.ServerStoppingEvent
+import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonTree
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setCreationTime
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonAspects
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonExitPos
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonLevel
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonSeed
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonTree
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonType
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setOpener
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setTrainingDungeon
@@ -57,6 +59,7 @@ class DungeonWorldService(
             .asLevel()
 
         dungeonWorld.setDungeonSeed(dungeonSeed)
+        dungeonWorld.setDungeonTree(opener.getDungeonTree().copy())
         dungeonWorld.setDungeonLevel(dungeonLevel)
         dungeonWorld.setCreationTime(dungeonWorld.gameTime)
         dungeonWorld.setOpener(opener)

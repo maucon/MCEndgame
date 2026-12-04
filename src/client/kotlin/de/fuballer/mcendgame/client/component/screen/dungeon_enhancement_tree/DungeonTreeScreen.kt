@@ -21,6 +21,7 @@ import java.util.*
 
 class DungeonTreeScreen(
     var playerDungeonTree: PlayerDungeonTree,
+    var levelDungeonTree: PlayerDungeonTree,
 ) : Screen(Component.empty()) {
     companion object {
         private val TITLE = Component.translatable("container.mcendgame.dungeon_tree.title")
@@ -28,10 +29,11 @@ class DungeonTreeScreen(
         private val FRAME = IdentifierUtil.default("textures/gui/dungeon_tree/window.png")
         private val BACKGROUND: Identifier = Identifier.withDefaultNamespace("textures/block/stone.png")
 
-        private val NODE_SMALL_INACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/task_frame_unobtained")
-        private val NODE_SMALL_ACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/task_frame_obtained")
-        private val NODE_BIG_INACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/challenge_frame_unobtained")
-        private val NODE_BIG_ACTIVE: Identifier = Identifier.withDefaultNamespace("advancements/challenge_frame_obtained")
+        private val NODE_START: Identifier = IdentifierUtil.default("dungeon_tree/start")
+        private val NODE_SMALL_INACTIVE: Identifier = IdentifierUtil.default("dungeon_tree/small_inactive")
+        private val NODE_SMALL_ACTIVE: Identifier = IdentifierUtil.default("dungeon_tree/small_active")
+        private val NODE_BIG_INACTIVE: Identifier = IdentifierUtil.default("dungeon_tree/big_inactive")
+        private val NODE_BIG_ACTIVE: Identifier = IdentifierUtil.default("dungeon_tree/big_active")
         private const val NODE_SIZE = 26
         private const val NODE_ICON_OFFSET = 5
 
@@ -141,7 +143,7 @@ class DungeonTreeScreen(
         extractPointsText(graphics)
         graphics.nextStratum()
         extractWindow(graphics)
-        extractTooltips(graphics, mouseX, mouseY)
+        extractTooltip(graphics, mouseX, mouseY)
     }
 
     private fun extractInside(graphics: GuiGraphicsExtractor) {
@@ -173,6 +175,18 @@ class DungeonTreeScreen(
         val xOffset = HALF_INSIDE_WIDTH + xo
         val yOffset = HALF_INSIDE_HEIGHT + yo
 
+        extractConnections(graphics, xOffset, yOffset)
+
+        DungeonTreeNode.entries.forEach { node ->
+            extractNode(graphics, node, xOffset, yOffset)
+        }
+    }
+
+    private fun extractConnections(
+        graphics: GuiGraphicsExtractor,
+        xOffset: Int,
+        yOffset: Int,
+    ) {
         DungeonTreeSettings.CONNECTIONS.forEach {
             val node1 = it.first
             val node2 = it.second
@@ -181,25 +195,22 @@ class DungeonTreeScreen(
             val x2 = node2.xPos + xOffset
             val y2 = node2.yPos + yOffset
 
-            val centerColor = if (isNodeActive(node1) && isNodeActive(node2)) -5601777 else -1
+            val outerColor = if (hasLevelActive(node1) && hasLevelActive(node2)) -16721946 else -16777216
+            val centerColor = if (hasPlayerActive(node1) && hasPlayerActive(node2)) -5601777 else -1
 
             if (x1 == x2) {
-                graphics.verticalLine(x1 - 1, y1, y2, -16777216)
-                graphics.verticalLine(x1 + 1, y1, y2, -16777216)
+                graphics.verticalLine(x1 - 1, y1, y2, outerColor)
+                graphics.verticalLine(x1 + 1, y1, y2, outerColor)
                 graphics.verticalLine(x1, y1, y2, centerColor)
                 return@forEach
             }
 
             if (y1 == y2) {
-                graphics.horizontalLine(x1, x2, y1 - 1, -16777216)
-                graphics.horizontalLine(x1, x2, y1 + 1, -16777216)
+                graphics.horizontalLine(x1, x2, y1 - 1, outerColor)
+                graphics.horizontalLine(x1, x2, y1 + 1, outerColor)
                 graphics.horizontalLine(x1, x2, y1, centerColor)
                 return@forEach
             }
-        }
-
-        DungeonTreeNode.entries.forEach { node ->
-            extractNode(graphics, node, xOffset, yOffset)
         }
     }
 
@@ -209,8 +220,12 @@ class DungeonTreeScreen(
         xOffset: Int,
         yOffset: Int,
     ) {
-        val active = isNodeActive(node)
-        val sprite = if (node.type == DungeonTreeNode.Type.BIG) if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE else if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
+        val active = hasPlayerActive(node)
+        val sprite = when (node.type) {
+            DungeonTreeNode.Type.START -> NODE_START
+            DungeonTreeNode.Type.SMALL -> if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
+            DungeonTreeNode.Type.BIG -> if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE
+        }
 
         val xPos = node.xPos + xOffset - NODE_SIZE / 2
         val yPos = node.yPos + yOffset - NODE_SIZE / 2
@@ -219,7 +234,9 @@ class DungeonTreeScreen(
         graphics.fakeItem(node.icon, xPos + NODE_ICON_OFFSET, yPos + NODE_ICON_OFFSET)
     }
 
-    private fun isNodeActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || playerDungeonTree.activeNodes.contains(node)
+    private fun hasPlayerActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || playerDungeonTree.activeNodes.contains(node)
+
+    private fun hasLevelActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || levelDungeonTree.activeNodes.contains(node)
 
     private fun extractPointsText(
         graphics: GuiGraphicsExtractor,
@@ -232,33 +249,46 @@ class DungeonTreeScreen(
         graphics.text(font, TITLE, leftPos + WINDOW_TITLE_X, topPos + WINDOW_TITLE_Y, -12566464, false)
     }
 
-    private fun extractTooltips(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    private fun extractTooltip(
+        graphics: GuiGraphicsExtractor,
+        mouseX: Int,
+        mouseY: Int,
+    ) {
+        if (hovered == DungeonTreeNode.START) return
+
         graphics.pose().pushMatrix()
         graphics.pose().translate((leftPos + INSIDE_X).toFloat(), (topPos + INSIDE_Y).toFloat())
         graphics.nextStratum()
 
         graphics.fill(0, 0, INSIDE_WIDTH, INSIDE_HEIGHT, Mth.floor(fade * 255.0f) shl 24)
 
-        hovered?.also {
-            graphics.enableScissor(0, 0, INSIDE_WIDTH, INSIDE_HEIGHT)
-
-            val xOffset = HALF_INSIDE_WIDTH + Mth.floor(scrollX)
-            val yOffset = HALF_INSIDE_HEIGHT + Mth.floor(scrollY)
-            extractNode(graphics, it, xOffset, yOffset)
-
-            graphics.disableScissor()
-
-            val lore = listOf(it.displayName.copy().withStyle(NODE_NAME_COLOR)) + it.description.map { line -> line.copy().withStyle(NODE_DESCRIPTION_COLOR) }
-            graphics.setTooltipForNextFrame(
-                font,
-                lore,
-                Optional.empty(),
-                mouseX,
-                mouseY,
-            )
-        }
+        hovered?.also { extractTooltip(it, graphics, mouseX, mouseY) }
 
         graphics.pose().popMatrix()
+    }
+
+    private fun extractTooltip(
+        node: DungeonTreeNode,
+        graphics: GuiGraphicsExtractor,
+        mouseX: Int,
+        mouseY: Int,
+    ) {
+        graphics.enableScissor(0, 0, INSIDE_WIDTH, INSIDE_HEIGHT)
+
+        val xOffset = HALF_INSIDE_WIDTH + Mth.floor(scrollX)
+        val yOffset = HALF_INSIDE_HEIGHT + Mth.floor(scrollY)
+        extractNode(graphics, node, xOffset, yOffset)
+
+        graphics.disableScissor()
+
+        val lore = listOf(node.displayName.copy().withStyle(NODE_NAME_COLOR)) + node.description.map { line -> line.copy().withStyle(NODE_DESCRIPTION_COLOR) }
+        graphics.setTooltipForNextFrame(
+            font,
+            lore,
+            Optional.empty(),
+            mouseX,
+            mouseY,
+        )
     }
 
     override fun mouseDragged(event: MouseButtonEvent, dx: Double, dy: Double): Boolean {
@@ -289,18 +319,21 @@ class DungeonTreeScreen(
     }
 
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+        if (hovered == DungeonTreeNode.START) return false
         val nodeId = hovered?.id ?: return false
+
+        val payload = DungeonTreeClickedPayload(nodeId)
+        ClientPlayNetworking.send(payload)
 
         val sound = SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f)
         Minecraft.getInstance().soundManager.play(sound)
 
-        val payload = DungeonTreeClickedPayload(nodeId)
-        ClientPlayNetworking.send(payload)
         return true
     }
 
-    fun updateTree(tree: PlayerDungeonTree) {
-        playerDungeonTree = tree
+    fun updateTree(playerTree: PlayerDungeonTree, levelTree: PlayerDungeonTree) {
+        playerDungeonTree = playerTree
+        levelDungeonTree = levelTree
         repositionElements()
     }
 }

@@ -10,12 +10,14 @@ private val PAYLOAD_ID = IdentifierUtil.default("dungeon_tree")
 
 data class DungeonTreePayload(
     val playerDungeonTree: PlayerDungeonTree,
+    val levelDungeonTree: PlayerDungeonTree,
 ) : CustomPacketPayload {
     companion object {
         val ID = CustomPacketPayload.Type<DungeonTreePayload>(PAYLOAD_ID)
 
         val CODEC: StreamCodec<RegistryFriendlyByteBuf, DungeonTreePayload> = StreamCodec.composite(
             PlayerDungeonTree.PACKET_CODEC, DungeonTreePayload::playerDungeonTree,
+            PlayerDungeonTree.PACKET_CODEC, DungeonTreePayload::levelDungeonTree,
             ::DungeonTreePayload
         )
     }

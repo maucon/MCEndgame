@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.main.mixin.world;
 
 import de.fuballer.mcendgame.main.accessor.DungeonWorldAccessor;
+import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree;
 import de.fuballer.mcendgame.main.component.dungeon.type.DungeonType;
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem;
 import net.minecraft.core.BlockPos;
@@ -23,6 +24,8 @@ public class DungeonWorldMixin implements DungeonWorldAccessor {
     private boolean isCompleted = false;
     @Unique
     private long dungeonSeed = 0L;
+    @Unique
+    private PlayerDungeonTree dungeonTree = new PlayerDungeonTree();
     @Unique
     private int level = 0;
     @Unique
@@ -70,6 +73,16 @@ public class DungeonWorldMixin implements DungeonWorldAccessor {
     @Override
     public void mcendgame$setDungeonSeed(long dungeonSeed) {
         this.dungeonSeed = dungeonSeed;
+    }
+
+    @Override
+    public PlayerDungeonTree mcendgame$getDungeonTree() {
+        return dungeonTree;
+    }
+
+    @Override
+    public void mcendgame$setDungeonTree(PlayerDungeonTree tree) {
+        this.dungeonTree = tree;
     }
 
     @Override

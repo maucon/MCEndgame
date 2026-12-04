@@ -46,7 +46,7 @@ data class PlayerDungeonTree(
         fun read(view: ValueInput): PlayerDungeonTree = view.read(DUNGEON_TREE_NBT, CODEC).orElseGet { PlayerDungeonTree() }
     }
 
-    fun isActive(node: DungeonTreeNode) = activeNodes.contains(node)
+    fun isActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || activeNodes.contains(node)
 
     fun deactivate(node: DungeonTreeNode) {
         activeNodes.remove(node)
@@ -55,4 +55,6 @@ data class PlayerDungeonTree(
     fun activate(node: DungeonTreeNode) {
         activeNodes.add(node)
     }
+
+    fun copy() = PlayerDungeonTree(unlockedPoints, activeNodes.toMutableSet())
 }
