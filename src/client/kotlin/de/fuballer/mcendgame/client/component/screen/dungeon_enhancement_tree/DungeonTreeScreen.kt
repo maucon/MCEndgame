@@ -57,10 +57,10 @@ class DungeonTreeScreen(
         private const val BACKGROUND_TEXTURE_HEIGHT = 256
 
         private const val SCROLL_PADDING = 50.0
-        private var MIN_SCROLL_X = -DungeonTreeSettings.NODES.maxOf { it.xPos } - SCROLL_PADDING
-        private var MAX_SCROLL_X = -DungeonTreeSettings.NODES.minOf { it.xPos } + SCROLL_PADDING
-        private var MIN_SCROLL_Y = -DungeonTreeSettings.NODES.maxOf { it.yPos } - SCROLL_PADDING
-        private var MAX_SCROLL_Y = -DungeonTreeSettings.NODES.minOf { it.yPos } + SCROLL_PADDING
+        private var MIN_SCROLL_X = -DungeonTreeNode.entries.maxOf { it.xPos } - SCROLL_PADDING
+        private var MAX_SCROLL_X = -DungeonTreeNode.entries.minOf { it.xPos } + SCROLL_PADDING
+        private var MIN_SCROLL_Y = -DungeonTreeNode.entries.maxOf { it.yPos } - SCROLL_PADDING
+        private var MAX_SCROLL_Y = -DungeonTreeNode.entries.minOf { it.yPos } + SCROLL_PADDING
     }
 
     private var isScrolling = false
@@ -96,11 +96,11 @@ class DungeonTreeScreen(
             val intScrollX = Mth.floor(scrollX)
             val intScrollY = Mth.floor(scrollY)
 
-            hovered = DungeonTreeSettings.NODES.firstOrNull { isMouseOverNode(it, intScrollX, intScrollY, mouseX, mouseY) }
+            hovered = DungeonTreeNode.entries.firstOrNull { isMouseOverNode(it, intScrollX, intScrollY, mouseX, mouseY) }
             if (hovered != null) hovering = true
         }
 
-        fade = Mth.clamp(fade + if (hovering) 0.06f else -0.12f, 0.0f, 0.3f)
+        fade = Mth.clamp(fade + if (hovering) 0.1f else -0.1f, 0.0f, 0.3f)
     }
 
     private fun isMouseOverNode(
@@ -173,32 +173,32 @@ class DungeonTreeScreen(
         val xOffset = HALF_INSIDE_WIDTH + xo
         val yOffset = HALF_INSIDE_HEIGHT + yo
 
-        DungeonTreeSettings.NODES.forEach { node ->
-            val xPos = node.xPos + xOffset
-            val yPos = node.yPos + yOffset
+        DungeonTreeSettings.CONNECTIONS.forEach {
+            val node1 = it.first
+            val node2 = it.second
+            val x1 = node1.xPos + xOffset
+            val y1 = node1.yPos + yOffset
+            val x2 = node2.xPos + xOffset
+            val y2 = node2.yPos + yOffset
 
-            node.connectedTo.forEach { unlocking ->
-                val unlockingNode = DungeonTreeSettings.NODES.firstOrNull { it.id == unlocking } ?: return@forEach
-                val toX = unlockingNode.xPos + xOffset
-                val toY = unlockingNode.yPos + yOffset
+            val centerColor = if (isNodeActive(node1) && isNodeActive(node2)) -5601777 else -1
 
-                if (xPos == toX) {
-                    graphics.verticalLine(xPos - 1, yPos, toY, -16777216)
-                    graphics.verticalLine(xPos + 1, yPos, toY, -16777216)
-                    graphics.verticalLine(xPos, yPos, toY, -1)
-                    return@forEach
-                }
+            if (x1 == x2) {
+                graphics.verticalLine(x1 - 1, y1, y2, -16777216)
+                graphics.verticalLine(x1 + 1, y1, y2, -16777216)
+                graphics.verticalLine(x1, y1, y2, centerColor)
+                return@forEach
+            }
 
-                if (yPos == toY) {
-                    graphics.horizontalLine(xPos, toX, yPos - 1, -16777216)
-                    graphics.horizontalLine(xPos, toX, yPos + 1, -16777216)
-                    graphics.horizontalLine(xPos, toX, yPos, -1)
-                    return@forEach
-                }
+            if (y1 == y2) {
+                graphics.horizontalLine(x1, x2, y1 - 1, -16777216)
+                graphics.horizontalLine(x1, x2, y1 + 1, -16777216)
+                graphics.horizontalLine(x1, x2, y1, centerColor)
+                return@forEach
             }
         }
 
-        DungeonTreeSettings.NODES.forEach { node ->
+        DungeonTreeNode.entries.forEach { node ->
             extractNode(graphics, node, xOffset, yOffset)
         }
     }
@@ -210,7 +210,7 @@ class DungeonTreeScreen(
         yOffset: Int,
     ) {
         val active = isNodeActive(node)
-        val sprite = if (node.big) if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE else if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
+        val sprite = if (node.type == DungeonTreeNode.Type.BIG) if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE else if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
 
         val xPos = node.xPos + xOffset - NODE_SIZE / 2
         val yPos = node.yPos + yOffset - NODE_SIZE / 2
@@ -219,7 +219,7 @@ class DungeonTreeScreen(
         graphics.fakeItem(node.icon, xPos + NODE_ICON_OFFSET, yPos + NODE_ICON_OFFSET)
     }
 
-    private fun isNodeActive(node: DungeonTreeNode) = playerDungeonTree.activeNodes.any { it.id == node.id }
+    private fun isNodeActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || playerDungeonTree.activeNodes.contains(node)
 
     private fun extractPointsText(
         graphics: GuiGraphicsExtractor,

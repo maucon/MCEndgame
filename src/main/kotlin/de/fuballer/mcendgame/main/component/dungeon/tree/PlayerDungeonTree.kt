@@ -12,7 +12,7 @@ private const val DUNGEON_TREE_NBT = "PlayerDungeonTree"
 
 data class PlayerDungeonTree(
     var unlockedPoints: Int = 0,
-    val activeNodes: MutableSet<DungeonTreeNode> = mutableSetOf(),
+    val activeNodes: MutableSet<DungeonTreeNode> = mutableSetOf(DungeonTreeNode.START),
 ) {
     companion object {
         val PACKET_CODEC: StreamCodec<RegistryFriendlyByteBuf, PlayerDungeonTree> =
@@ -22,7 +22,7 @@ data class PlayerDungeonTree(
                 { unlockedPoints, activeNodeIds ->
                     PlayerDungeonTree(
                         unlockedPoints,
-                        activeNodeIds.mapNotNull { id -> DungeonTreeSettings.getNodeFromId(id) }.toMutableSet(),
+                        activeNodeIds.mapNotNull { id -> DungeonTreeNode.fromId(id) }.toMutableSet(),
                     )
                 },
             )
@@ -34,7 +34,7 @@ data class PlayerDungeonTree(
             ).apply(instance) { level, activeNodeIds ->
                 PlayerDungeonTree(
                     level,
-                    activeNodeIds.mapNotNull { id -> DungeonTreeSettings.getNodeFromId(id) }.toMutableSet(),
+                    activeNodeIds.mapNotNull { id -> DungeonTreeNode.fromId(id) }.toMutableSet(),
                 )
             }
         }
@@ -46,10 +46,10 @@ data class PlayerDungeonTree(
         fun read(view: ValueInput): PlayerDungeonTree = view.read(DUNGEON_TREE_NBT, CODEC).orElseGet { PlayerDungeonTree() }
     }
 
-    fun isActive(node: DungeonTreeNode) = activeNodes.any { it.id == node.id }
+    fun isActive(node: DungeonTreeNode) = activeNodes.contains(node)
 
     fun deactivate(node: DungeonTreeNode) {
-        activeNodes.removeIf { it.id == node.id }
+        activeNodes.remove(node)
     }
 
     fun activate(node: DungeonTreeNode) {

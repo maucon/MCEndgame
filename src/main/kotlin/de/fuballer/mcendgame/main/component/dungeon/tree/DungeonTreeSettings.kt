@@ -1,162 +1,42 @@
 package de.fuballer.mcendgame.main.component.dungeon.tree
 
-import de.fuballer.mcendgame.main.component.block.CustomBlocks
-import de.fuballer.mcendgame.main.component.custom_attribute.data.ValueFormats
-import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItems
-import net.minecraft.network.chat.Component
-import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.Items
-
 object DungeonTreeSettings {
-    private const val NAME_KEY = "mcendgame.dungeon_tree.name."
-    private const val DESC_KEY = "mcendgame.dungeon_tree.desc."
-
-    private const val ADDITIONAL_ELITE_PROBABILITY = 0.25
-    private const val ADDITIONAL_LOOT_GOBLIN_PROBABILITY = 0.2
-    private const val INCREASED_TOTEM_PROBABILITY = 0.25
-    private const val INCREASED_BOSS_CRYSTALS = 0.2
-    private const val INCREASED_EQUIPMENT_DROP_RATE = 0.15
-
-    private val ADDITIONAL_ELITE__STACK = Items.WITHER_SKELETON_SKULL.defaultInstance
-    private val ADDITIONAL_LOOT_GOBLIN_STACK = Items.GOLDEN_CHESTPLATE.defaultInstance
-    private val INCREASED_TOTEM_PROBABILITY_STACK = CustomBlocks.TOTEM_STATUE.asItem().defaultInstance
-    private val INCREASED_BOSS_CRYSTALS_STACK = CrystalItems.REFORGE_CRYSTAL.defaultInstance
-    private val INCREASED_EQUIPMENT_DROP_RATE_STACK = Items.CHAINMAIL_CHESTPLATE.defaultInstance
-
-    val START_NODE = DungeonTreeNode(
-        "start",
-        0, 0,
-        listOf(),
-        false,
-        ItemStack.EMPTY,
-        Component.literal(""),
-        listOf(),
+    val CONNECTIONS = listOf(
+        DungeonTreeNode.START to DungeonTreeNode.BOSS_CRYSTALS_1,
+        DungeonTreeNode.START to DungeonTreeNode.ELITES_1,
+        DungeonTreeNode.START to DungeonTreeNode.EQUIPMENT_DROP_RATE_1,
+        DungeonTreeNode.START to DungeonTreeNode.TOTEMS_1,
+        DungeonTreeNode.BOSS_CRYSTALS_1 to DungeonTreeNode.BOSS_CRYSTALS_2,
+        DungeonTreeNode.ELITES_1 to DungeonTreeNode.ELITES_2,
+        DungeonTreeNode.EQUIPMENT_DROP_RATE_1 to DungeonTreeNode.EQUIPMENT_DROP_RATE_2,
+        DungeonTreeNode.TOTEMS_1 to DungeonTreeNode.TOTEMS_2,
+        DungeonTreeNode.BOSS_CRYSTALS_2 to DungeonTreeNode.GREATER_OPPOSITION,
+        DungeonTreeNode.ELITES_2 to DungeonTreeNode.ENDLESS_EVIL,
+        DungeonTreeNode.EQUIPMENT_DROP_RATE_2 to DungeonTreeNode.FORTUNES_ECHO,
+        DungeonTreeNode.TOTEMS_2 to DungeonTreeNode.EXALTED_TOTEMS,
+        DungeonTreeNode.BOSS_CRYSTALS_2 to DungeonTreeNode.BANDITS_1,
+        DungeonTreeNode.ELITES_2 to DungeonTreeNode.SCARRED_ONE_1,
+        DungeonTreeNode.EQUIPMENT_DROP_RATE_2 to DungeonTreeNode.EQUIPMENT_MATERIAL_UPGRADE_1,
+        DungeonTreeNode.TOTEMS_2 to DungeonTreeNode.ADDITIONAL_TOTEM_ENEMY_1,
+        DungeonTreeNode.BOSS_CRYSTALS_2 to DungeonTreeNode.DUPLICATE_BOSS_CRYSTALS_1,
+        DungeonTreeNode.ELITES_2 to DungeonTreeNode.ELITES_3,
+        DungeonTreeNode.EQUIPMENT_DROP_RATE_2 to DungeonTreeNode.LOOT_GOBLINS_1,
+        DungeonTreeNode.TOTEMS_2 to DungeonTreeNode.EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_1,
+        DungeonTreeNode.BANDITS_1 to DungeonTreeNode.BANDITS_2,
+        DungeonTreeNode.SCARRED_ONE_1 to DungeonTreeNode.SCARRED_ONE_2,
+        DungeonTreeNode.EQUIPMENT_MATERIAL_UPGRADE_1 to DungeonTreeNode.EQUIPMENT_MATERIAL_UPGRADE_2,
+        DungeonTreeNode.ADDITIONAL_TOTEM_ENEMY_1 to DungeonTreeNode.ADDITIONAL_TOTEM_ENEMY_2,
+        DungeonTreeNode.DUPLICATE_BOSS_CRYSTALS_1 to DungeonTreeNode.DUPLICATE_BOSS_CRYSTALS_2,
+        DungeonTreeNode.ELITES_3 to DungeonTreeNode.ELITES_4,
+        DungeonTreeNode.LOOT_GOBLINS_1 to DungeonTreeNode.LOOT_GOBLINS_2,
+        DungeonTreeNode.EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_1 to DungeonTreeNode.EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_2,
+        DungeonTreeNode.BANDITS_1 to DungeonTreeNode.RAMPAGE,
+        DungeonTreeNode.SCARRED_ONE_1 to DungeonTreeNode.RAMPAGE,
+        DungeonTreeNode.EQUIPMENT_MATERIAL_UPGRADE_1 to DungeonTreeNode.UNLEASHED_POWER,
+        DungeonTreeNode.DUPLICATE_BOSS_CRYSTALS_1 to DungeonTreeNode.UNLEASHED_POWER,
+        DungeonTreeNode.ADDITIONAL_TOTEM_ENEMY_1 to DungeonTreeNode.TOTEM_GUARD,
+        DungeonTreeNode.ELITES_3 to DungeonTreeNode.TOTEM_GUARD,
+        DungeonTreeNode.LOOT_GOBLINS_1 to DungeonTreeNode.TOTEM_THIEF,
+        DungeonTreeNode.EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_1 to DungeonTreeNode.TOTEM_THIEF,
     )
-
-    val NODES = listOf(
-        START_NODE,
-        DungeonTreeNode(
-            "elites_1",
-            0, -30,
-            listOf("start", "elites_2"),
-            false,
-            ADDITIONAL_ELITE__STACK,
-            Component.translatable(NAME_KEY + "elites"),
-            listOf(
-                Component.translatable(DESC_KEY + "additional_elite_probability", ValueFormats.formatDouble(ADDITIONAL_ELITE_PROBABILITY * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "elites_2",
-            0, -60,
-            listOf("elites_1"),
-            false,
-            ADDITIONAL_ELITE__STACK,
-            Component.translatable(NAME_KEY + "elites"),
-            listOf(
-                Component.translatable(DESC_KEY + "additional_elite_probability", ValueFormats.formatDouble(ADDITIONAL_ELITE_PROBABILITY * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "totems_1",
-            0, 30,
-            listOf("start", "totems_2"),
-            false,
-            INCREASED_TOTEM_PROBABILITY_STACK,
-            Component.translatable(NAME_KEY + "totems"),
-            listOf(
-                Component.translatable(DESC_KEY + "increased_totem_probability", ValueFormats.formatDoubleSigned(INCREASED_TOTEM_PROBABILITY * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "totems_2",
-            0, 60,
-            listOf("totems_1"),
-            false,
-            INCREASED_TOTEM_PROBABILITY_STACK,
-            Component.translatable(NAME_KEY + "totems"),
-            listOf(
-                Component.translatable(DESC_KEY + "increased_totem_probability", ValueFormats.formatDoubleSigned(INCREASED_TOTEM_PROBABILITY * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "boss_crystals_1",
-            30, 0,
-            listOf("start", "boss_crystals_2"),
-            false,
-            INCREASED_BOSS_CRYSTALS_STACK,
-            Component.translatable(NAME_KEY + "boss_crystals"),
-            listOf(
-                Component.translatable(DESC_KEY + "increased_boss_crystals", ValueFormats.formatDoubleSigned(INCREASED_BOSS_CRYSTALS * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "boss_crystals_2",
-            60, 0,
-            listOf("boss_crystals_1", "additional_boss"),
-            false,
-            INCREASED_BOSS_CRYSTALS_STACK,
-            Component.translatable(NAME_KEY + "boss_crystals"),
-            listOf(
-                Component.translatable(DESC_KEY + "increased_boss_crystals", ValueFormats.formatDoubleSigned(INCREASED_BOSS_CRYSTALS * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "greater_opposition",
-            90, 0,
-            listOf("boss_crystals_2"),
-            true,
-            Items.DRAGON_HEAD.defaultInstance,
-            Component.translatable(NAME_KEY + "greater_opposition"),
-            listOf(
-                Component.translatable(DESC_KEY + "additional_boss")
-            ),
-        ),
-        DungeonTreeNode(
-            "equipment_drop_rate_1",
-            -30, 0,
-            listOf("start", "equipment_drop_rate_2"),
-            false,
-            INCREASED_EQUIPMENT_DROP_RATE_STACK,
-            Component.translatable(NAME_KEY + "equipment_drop_rate"),
-            listOf(
-                Component.translatable(DESC_KEY + "increased_equipment_drop_rate", ValueFormats.formatDoubleSigned(INCREASED_EQUIPMENT_DROP_RATE * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "equipment_drop_rate_2",
-            -60, 0,
-            listOf("equipment_drop_rate_1"),
-            false,
-            INCREASED_EQUIPMENT_DROP_RATE_STACK,
-            Component.translatable(NAME_KEY + "equipment_drop_rate"),
-            listOf(
-                Component.translatable(DESC_KEY + "increased_equipment_drop_rate", ValueFormats.formatDoubleSigned(INCREASED_EQUIPMENT_DROP_RATE * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "loot_goblins_1",
-            -60, 30,
-            listOf("equipment_drop_rate_2", "loot_goblins_2"),
-            false,
-            ADDITIONAL_LOOT_GOBLIN_STACK,
-            Component.translatable(NAME_KEY + "loot_goblins"),
-            listOf(
-                Component.translatable(DESC_KEY + "additional_loot_goblin_probability", ValueFormats.formatDouble(ADDITIONAL_LOOT_GOBLIN_PROBABILITY * 100))
-            ),
-        ),
-        DungeonTreeNode(
-            "loot_goblins_2",
-            -90, 30,
-            listOf("loot_goblins_1"),
-            false,
-            ADDITIONAL_LOOT_GOBLIN_STACK,
-            Component.translatable(NAME_KEY + "loot_goblins"),
-            listOf(
-                Component.translatable(DESC_KEY + "additional_loot_goblin_probability", ValueFormats.formatDouble(ADDITIONAL_LOOT_GOBLIN_PROBABILITY * 100))
-            ),
-        ),
-    )
-
-    fun getNodeFromId(id: String) = NODES.firstOrNull { node -> node.id == id }
 }

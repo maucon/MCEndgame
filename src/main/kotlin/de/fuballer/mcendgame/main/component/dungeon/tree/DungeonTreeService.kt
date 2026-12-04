@@ -29,8 +29,8 @@ class DungeonTreeService {
         nodeId: String,
     ) {
         val playerTree = player.getDungeonTree()
-        val clickedNode = DungeonTreeSettings.getNodeFromId(nodeId) ?: return
-        if (clickedNode.id == DungeonTreeSettings.START_NODE.id) return
+        val clickedNode = DungeonTreeNode.fromId(nodeId) ?: return
+        if (clickedNode == DungeonTreeNode.START) return
 
         // TODO unlocked / point limit checks
         if (playerTree.isActive(clickedNode)) {
