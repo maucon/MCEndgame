@@ -21,7 +21,9 @@ object CustomBlocks {
         Properties.of()
             .explosionResistance(1200F)
             .destroyTime(10F)
-            .requiresCorrectToolForDrops(),
+            .requiresCorrectToolForDrops()
+            .lightLevel { 10 } // TODO change based on if portals are open
+            .noOcclusion(),
         CustomBlockItemIds.DUNGEON_DEVICE,
     )
 

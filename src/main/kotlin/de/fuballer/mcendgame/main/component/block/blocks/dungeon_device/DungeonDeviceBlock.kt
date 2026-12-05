@@ -1,5 +1,6 @@
 package de.fuballer.mcendgame.main.component.block.blocks.dungeon_device
 
+import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
@@ -9,6 +10,8 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.BaseEntityBlock
 import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.entity.BlockEntityTicker
+import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.BlockHitResult
 
@@ -57,4 +60,14 @@ class DungeonDeviceBlock(
     }
 
     override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = DungeonDeviceBlockEntity(pos, state)
+
+    override fun <T : BlockEntity> getTicker(
+        world: Level,
+        state: BlockState,
+        type: BlockEntityType<T>,
+    ): BlockEntityTicker<T>? {
+        return createTickerHelper(type, CustomBlockEntityTypes.DUNGEON_DEVICE) { level, pos, _, device ->
+            device.tick(level, pos)
+        }
+    }
 }

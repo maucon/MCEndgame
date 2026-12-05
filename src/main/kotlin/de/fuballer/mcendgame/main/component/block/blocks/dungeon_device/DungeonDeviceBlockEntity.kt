@@ -13,6 +13,7 @@ import net.minecraft.world.ContainerHelper
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
@@ -25,6 +26,8 @@ class DungeonDeviceBlockEntity(
     blockState: BlockState,
 ) : BlockEntity(CustomBlockEntityTypes.DUNGEON_DEVICE, blockPos, blockState), ExtendedMenuProvider<DungeonDevicePayload>, ImplementedInventory {
     private val inventory = NonNullList.withSize(DungeonDeviceSettings.INVENTORY_SIZE, ItemStack.EMPTY)
+
+    var animationTime = 0.0F
 
     override fun getItems(): NonNullList<ItemStack> = inventory
 
@@ -47,5 +50,13 @@ class DungeonDeviceBlockEntity(
     override fun saveAdditional(view: ValueOutput) {
         super.saveAdditional(view)
         ContainerHelper.saveAllItems(view, this.inventory)
+    }
+
+    fun tick(
+        level: Level,
+        pos: BlockPos,
+    ) {
+        // TODO increase faster while portals open
+        animationTime += 1F
     }
 }
