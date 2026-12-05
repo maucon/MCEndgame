@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.client.component.screen.dungeon_enhancement_tree
 
 import de.fuballer.mcendgame.main.component.dungeon.tree.DungeonTreeNode
+import de.fuballer.mcendgame.main.component.dungeon.tree.DungeonTreeNodeSettings
 import de.fuballer.mcendgame.main.component.dungeon.tree.DungeonTreeSettings
 import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
 import de.fuballer.mcendgame.main.component.dungeon.tree.networking.DungeonTreeClickedPayload
@@ -221,17 +222,18 @@ class DungeonTreeScreen(
         yOffset: Int,
     ) {
         val active = hasPlayerActive(node)
-        val sprite = when (node.type) {
-            DungeonTreeNode.Type.START -> NODE_START
-            DungeonTreeNode.Type.SMALL -> if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
-            DungeonTreeNode.Type.BIG -> if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE
+        val template = node.template
+        val sprite = when (template.type) {
+            DungeonTreeNodeSettings.NodeType.START -> NODE_START
+            DungeonTreeNodeSettings.NodeType.SMALL -> if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
+            DungeonTreeNodeSettings.NodeType.BIG -> if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE
         }
 
         val xPos = node.xPos + xOffset - NODE_SIZE / 2
         val yPos = node.yPos + yOffset - NODE_SIZE / 2
 
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, xPos, yPos, NODE_SIZE, NODE_SIZE)
-        graphics.fakeItem(node.icon, xPos + NODE_ICON_OFFSET, yPos + NODE_ICON_OFFSET)
+        graphics.fakeItem(template.stack, xPos + NODE_ICON_OFFSET, yPos + NODE_ICON_OFFSET)
     }
 
     private fun hasPlayerActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || playerDungeonTree.activeNodes.contains(node)
@@ -281,7 +283,8 @@ class DungeonTreeScreen(
 
         graphics.disableScissor()
 
-        val lore = listOf(node.displayName.copy().withStyle(NODE_NAME_COLOR)) + node.description.map { line -> line.copy().withStyle(NODE_DESCRIPTION_COLOR) }
+        val template = node.template
+        val lore = listOf(template.displayName.copy().withStyle(NODE_NAME_COLOR)) + template.description.map { line -> line.copy().withStyle(NODE_DESCRIPTION_COLOR) }
         graphics.setTooltipForNextFrame(
             font,
             lore,

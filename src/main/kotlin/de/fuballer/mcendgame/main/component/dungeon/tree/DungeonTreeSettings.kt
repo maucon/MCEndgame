@@ -38,5 +38,18 @@ object DungeonTreeSettings {
         DungeonTreeNode.ELITES_3 to DungeonTreeNode.TOTEM_GUARD,
         DungeonTreeNode.LOOT_GOBLINS_1 to DungeonTreeNode.TOTEM_THIEF,
         DungeonTreeNode.EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_1 to DungeonTreeNode.TOTEM_THIEF,
+        DungeonTreeNode.EQUIPMENT_MATERIAL_UPGRADE_2 to DungeonTreeNode.EQUIPMENT_MATERIAL_UPGRADE_3,
+        DungeonTreeNode.LOOT_GOBLINS_2 to DungeonTreeNode.LOOT_GOBLINS_3,
+        DungeonTreeNode.EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_2 to DungeonTreeNode.EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_3,
+        DungeonTreeNode.ADDITIONAL_TOTEM_ENEMY_2 to DungeonTreeNode.ADDITIONAL_TOTEM_ENEMY_3,
+        DungeonTreeNode.SCARRED_ONE_2 to DungeonTreeNode.SCARRED_ONE_3,
+        DungeonTreeNode.SCARRED_ONE_2 to DungeonTreeNode.SWEETENED_DEAL,
+        DungeonTreeNode.DUPLICATE_BOSS_CRYSTALS_2 to DungeonTreeNode.DUPLICATE_BOSS_CRYSTALS_3,
+        DungeonTreeNode.BANDITS_2 to DungeonTreeNode.BANDITS_3,
+        DungeonTreeNode.ELITES_4 to DungeonTreeNode.ELITES_5,
+        DungeonTreeNode.ELITES_4 to DungeonTreeNode.SCARRED_ONE_2,
+        DungeonTreeNode.ADDITIONAL_TOTEM_ENEMY_2 to DungeonTreeNode.EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_2,
+        DungeonTreeNode.LOOT_GOBLINS_2 to DungeonTreeNode.EQUIPMENT_MATERIAL_UPGRADE_2,
+        DungeonTreeNode.DUPLICATE_BOSS_CRYSTALS_2 to DungeonTreeNode.BANDITS_2,
     )
 }

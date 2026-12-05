@@ -534,7 +534,7 @@
   "mcendgame.dungeon_tree.name.equipment_drop_rate": "Equipment Drop Rate",
   "mcendgame.dungeon_tree.desc.increased_equipment_drop_rate": "%s%% increased Equipment drop rate",
   "mcendgame.dungeon_tree.name.equipment_material_upgrade": "Equipment Material Upgrade",
-  "mcendgame.dungeon_tree.desc.equipment_material_upgrade_probability": "%s%% chance to upgrade Material of generated Equipment",
+  "mcendgame.dungeon_tree.desc.equipment_material_upgrade_probability": "%s%% chance to upgrade Material of enemy Equipment",
   "mcendgame.dungeon_tree.name.equipment_drop_rate_totem_enemies": "Totem Equipment Drop Rate",
   "mcendgame.dungeon_tree.desc.increased_equipment_drop_rate_totem_enemies": "%s%% increased Equipment drop rate from Enemies spawned by Totems",
   "mcendgame.dungeon_tree.name.greater_opposition": "Greater Opposition",
@@ -556,5 +556,7 @@
   "mcendgame.dungeon_tree.name.rampage": "Rampage",
   "mcendgame.dungeon_tree.desc.gain_increased_damage_on_bandit_killed": "Allies gain %s%% increased Damage on Bandit Kill",
   "mcendgame.dungeon_tree.desc.gain_increased_movement_speed_on_elite_killed": "Allies gain %s%% increased Movement Speed on Elite Kill",
-  "mcendgame.dungeon_tree.desc.gain_less_damage_taken_on_boss_killed": "Allies gain %s%% less Damage taken on Boss Kill"
+  "mcendgame.dungeon_tree.desc.gain_less_damage_taken_on_boss_killed": "Allies gain %s%% less Damage taken on Boss Kill",
+  "mcendgame.dungeon_tree.name.sweetened_deal": "Sweetened Deal",
+  "mcendgame.dungeon_tree.desc.scarred_one_additional_positive": "Scarred One offers Pacts with %s additional positive effects"
 }
