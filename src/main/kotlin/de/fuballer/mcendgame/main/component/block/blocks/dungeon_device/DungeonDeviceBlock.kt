@@ -66,6 +66,7 @@ class DungeonDeviceBlock(
         state: BlockState,
         type: BlockEntityType<T>,
     ): BlockEntityTicker<T>? {
+        if(!world.isClientSide) return null
         return createTickerHelper(type, CustomBlockEntityTypes.DUNGEON_DEVICE) { level, pos, _, device ->
             device.tick(level, pos)
         }

@@ -1,5 +1,6 @@
 package de.fuballer.mcendgame.client.component.datagen
 
+import de.fuballer.mcendgame.client.component.block.dungeon_device.DungeonDeviceSpecialRenderer
 import de.fuballer.mcendgame.client.component.datagen.property.BowPullDurationProperty
 import de.fuballer.mcendgame.main.component.block.CustomBlocks
 import de.fuballer.mcendgame.main.component.item.custom.armor.CustomArmorItems
@@ -17,6 +18,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import java.util.*
 
 class CustomModelProvider(
     packOutput: FabricPackOutput,
@@ -25,6 +27,9 @@ class CustomModelProvider(
         generator.createCrossBlockWithDefaultItem(CustomBlocks.DECAYING_COBWEB, BlockModelGenerators.PlantType.NOT_TINTED)
         generator.createParticleOnlyBlock(CustomBlocks.TOTEM_STATUE, Blocks.STONE)
         generator.createAirLikeBlock(CustomBlocks.DUNGEON_ENEMY_BLOCKER, Items.BARRIER)
+
+        generator.createParticleOnlyBlock(CustomBlocks.DUNGEON_DEVICE, Blocks.NETHERITE_BLOCK)
+        generator.generateSimpleSpecialItemModel(CustomBlocks.DUNGEON_DEVICE, Optional.empty(), DungeonDeviceSpecialRenderer.Unbaked())
     }
 
     override fun generateItemModels(generator: ItemModelGenerators) {
