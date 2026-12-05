@@ -75,7 +75,7 @@ class EquipmentGenerationService(
         server: MinecraftServer,
         random: Random,
     ) {
-        banditType.equipment.forEach {
+        banditType.equipmentProvider().forEach {
             val stack = it.getStack(bandit)
 
             Equipment.fromItem(stack.item)?.also { equipment ->

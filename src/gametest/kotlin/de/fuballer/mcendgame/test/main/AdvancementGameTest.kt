@@ -2,7 +2,7 @@ package de.fuballer.mcendgame.test.main
 
 import de.fuballer.mcendgame.main.MCEndgame
 import de.fuballer.mcendgame.main.component.advancement.AdvancementEvent
-import de.fuballer.mcendgame.main.component.advancement.McEndgameCriteria
+import de.fuballer.mcendgame.main.component.advancement.AdvancementCriteria
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItems
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import net.fabricmc.fabric.api.gametest.v1.GameTest
@@ -47,7 +47,7 @@ class AdvancementGameTest {
             "The first_boss advancement must not be completed before the trigger fires"
         )
 
-        McEndgameCriteria.trigger(
+        AdvancementCriteria.trigger(
             player,
             AdvancementEvent.BOSS_KILLED,
             detail = IdentifierUtil.default("arachne").toString(),

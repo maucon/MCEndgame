@@ -6,17 +6,9 @@ import net.minecraft.advancements.triggers.SimpleCriterionTrigger
 import net.minecraft.core.Holder
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition
-import java.util.Optional
+import java.util.*
 
-/**
- * A single, generic criterion for all mod-specific advancement events.
- *
- * Every criterion names an [AdvancementEvent] and may additionally narrow the event down with a
- * [detail] (e.g. the boss entity id) and a minimum [value] (e.g. the dungeon level). Omitting the
- * detail makes the criterion match every value, which is how the "kill your first boss" criterion
- * works without listing every boss.
- */
-class McEndgameTrigger : SimpleCriterionTrigger<McEndgameTrigger.TriggerInstance>() {
+class CustomAdvancementTrigger : SimpleCriterionTrigger<CustomAdvancementTrigger.TriggerInstance>() {
     override fun codec(): Codec<TriggerInstance> = TriggerInstance.CODEC
 
     fun trigger(player: ServerPlayer, event: AdvancementEvent, detail: String = "", value: Int = 0) {
@@ -27,7 +19,7 @@ class McEndgameTrigger : SimpleCriterionTrigger<McEndgameTrigger.TriggerInstance
         val event: String,
         val detail: String = "",
         val value: Int = 0,
-    ) : SimpleCriterionTrigger.SimpleInstance {
+    ) : SimpleInstance {
         override fun player(): Optional<Holder<LootItemCondition>> = Optional.empty()
 
         fun matches(event: AdvancementEvent, detail: String, value: Int): Boolean =

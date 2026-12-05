@@ -23,7 +23,7 @@ object MCEndgameDataGenerator : DataGeneratorEntrypoint {
         pack.addProvider(::CustomDamageTypeTagProvider)
         pack.addProvider(::CustomWorldGeneratorProvider)
         pack.addProvider(::CustomRegistryProvider)
-        pack.addProvider(::AdvancementProvider)
+        pack.addProvider(::CustomAdvancementProvider)
     }
 
     override fun buildRegistry(registryBuilder: RegistrySetBuilder) {

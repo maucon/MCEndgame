@@ -145,7 +145,8 @@ tasks.register("runProductionClientGameTest", ClientProductionRunTask) {
     doFirst { disableAnalyticsConfig("run") }
 }
 
-tasks.register("runDatagenAndClient") {
+tasks.register("runDatagenAndClient", GradleBuild) {
     dependsOn "runDatagen"
-    finalizedBy "runClient"
+    dir = projectDir
+    setTasks(["runClient"])
 }
