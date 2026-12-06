@@ -1,4 +1,4 @@
-﻿package de.fuballer.mcendgame.client
+package de.fuballer.mcendgame.client
 
 import de.fuballer.mcendgame.client.component.datagen.*
 import de.fuballer.mcendgame.main.component.biome.CustomBiomes

@@ -11,7 +11,7 @@ data class CollectGenericIncreasedAndMoreDamageCommand (
     val attributes: Map<CustomAttributeType, List<CustomAttribute>> = entity.getAllCustomAttributes(),
     val increased: MutableList<Double> = mutableListOf(),
     val more: MutableList<Double> = mutableListOf(),
-){
+) {
     init {
         val genericIncreasedCommand = CollectGenericIncreasedDamageCommand(entity, attributes)
         increased.addAll(CommandGateway.apply(genericIncreasedCommand).increased)

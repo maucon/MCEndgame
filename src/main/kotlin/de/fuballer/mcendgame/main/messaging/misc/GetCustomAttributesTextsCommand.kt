@@ -7,7 +7,7 @@ data class GetCustomAttributesTextsCommand(
     val attributes: List<CustomAttribute>,
     val detailed: Boolean = false,
     var texts: List<Component> = listOf(),
-){
+) {
     constructor(
         attribute: CustomAttribute,
         detailed: Boolean = false,
