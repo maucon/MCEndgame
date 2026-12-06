@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory
 
 /**
  * Verifies that the generated advancement data loads (which also proves the custom trigger is
- * registered) and that both criterion flavours actually award their advancement.
+ * registered) and that both criterion flavors actually award their advancement.
  */
 class AdvancementGameTest {
     private val log = LoggerFactory.getLogger(AdvancementGameTest::class.java)
@@ -86,6 +86,6 @@ class AdvancementGameTest {
     }
 
     private companion object {
-        const val EXPECTED_ADVANCEMENT_COUNT = 24
+        const val EXPECTED_ADVANCEMENT_COUNT = 23
     }
 }

@@ -14,14 +14,9 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider
 import net.minecraft.advancements.Advancement
 import net.minecraft.advancements.AdvancementHolder
-import net.minecraft.advancements.AdvancementRequirements
 import net.minecraft.advancements.AdvancementType
 import net.minecraft.advancements.predicates.ItemPredicate
-import net.minecraft.advancements.triggers.CriteriaTriggers
-import net.minecraft.advancements.triggers.Criterion
-import net.minecraft.advancements.triggers.ImpossibleTrigger
-import net.minecraft.advancements.triggers.InventoryChangeTrigger
-import net.minecraft.advancements.triggers.PlayerTrigger
+import net.minecraft.advancements.triggers.*
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponentPatch
@@ -37,8 +32,6 @@ import net.minecraft.world.item.equipment.trim.TrimMaterials
 import net.minecraft.world.item.equipment.trim.TrimPatterns
 import java.util.concurrent.CompletableFuture
 import java.util.function.Consumer
-
-private const val DEBUG_INSTANT_COMPLETE = false
 
 class CustomAdvancementProvider(
     output: FabricPackOutput,
@@ -318,11 +311,6 @@ class CustomAdvancementProvider(
         id: String,
         builder: Advancement.Builder,
     ): AdvancementHolder {
-        if (DEBUG_INSTANT_COMPLETE) {
-            builder
-                .addCriterion("debug_instant", PlayerTrigger.TriggerInstance.tick())
-                .requirements(AdvancementRequirements.Strategy.OR)
-        }
         return builder.build(IdentifierUtil.default(id)).also { consumer.accept(it) }
     }
 }
