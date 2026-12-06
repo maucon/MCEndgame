@@ -568,7 +568,7 @@ class ElfDuelistEntity(
 
         return ProjectileDeflection.REVERSE
     }
-    
+
     override fun addAdditionalSaveData(output: ValueOutput) {
         super.addAdditionalSaveData(output)
         addAttackCooldownsSaveData(output)

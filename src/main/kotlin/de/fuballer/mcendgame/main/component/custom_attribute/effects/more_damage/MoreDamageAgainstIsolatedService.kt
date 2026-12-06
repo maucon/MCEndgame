@@ -3,7 +3,7 @@ package de.fuballer.mcendgame.main.component.custom_attribute.effects.more_damag
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributeUtil.isIsolated
 import de.fuballer.mcendgame.main.component.custom_attribute.data.DoubleRoll
 import de.fuballer.mcendgame.main.component.custom_attribute.types.CustomAttributeTypes
-import de.fuballer.mcendgame.main.component.damage.DamageCalculationCommand
+import de.fuballer.mcendgame.main.messaging.damage.DamageCalculationCommand
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 import net.minecraft.world.entity.LivingEntity

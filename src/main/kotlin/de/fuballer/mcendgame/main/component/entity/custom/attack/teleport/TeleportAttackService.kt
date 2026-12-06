@@ -2,6 +2,7 @@ package de.fuballer.mcendgame.main.component.entity.custom.attack.teleport
 
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.TeleportAttackMob
 import de.fuballer.mcendgame.main.functional.scheduler.Scheduler
+import de.fuballer.mcendgame.main.messaging.attack.TeleportAttackEvent
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.centerPos
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventSubscriber

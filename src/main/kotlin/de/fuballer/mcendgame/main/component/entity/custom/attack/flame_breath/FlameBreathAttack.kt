@@ -5,6 +5,7 @@ import de.fuballer.mcendgame.main.component.entity.custom.attack.Attack
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.AttackAnimationData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedAttackData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.TriggerCondition
+import de.fuballer.mcendgame.main.messaging.attack.FlameBreathAttackEvent
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob

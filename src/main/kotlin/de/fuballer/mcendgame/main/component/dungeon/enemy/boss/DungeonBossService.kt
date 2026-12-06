@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.main.component.dungeon.enemy.boss
 
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.addCustomAttribute
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEffectsCommand
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossKilledMessageCommand
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonEnemyDeathEvent

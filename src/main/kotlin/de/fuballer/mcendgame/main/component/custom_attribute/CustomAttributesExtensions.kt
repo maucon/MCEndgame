@@ -25,6 +25,15 @@ import kotlin.math.max
 
 @Injectable
 object CustomAttributesExtensions {
+    private val EQUIPMENT_SLOTS = listOf(
+        EquipmentSlot.FEET to EquipmentSlotGroup.FEET,
+        EquipmentSlot.LEGS to EquipmentSlotGroup.LEGS,
+        EquipmentSlot.CHEST to EquipmentSlotGroup.CHEST,
+        EquipmentSlot.HEAD to EquipmentSlotGroup.HEAD,
+        EquipmentSlot.MAINHAND to EquipmentSlotGroup.MAINHAND,
+        EquipmentSlot.OFFHAND to EquipmentSlotGroup.OFFHAND,
+    )
+
     fun ItemStack.setCustomAttributes(
         customAttributes: List<CustomAttribute>,
         slot: EquipmentSlotGroup,
@@ -47,7 +56,7 @@ object CustomAttributesExtensions {
         customAttributes: List<CustomAttribute>,
     ) {
         val slot = if (customAttributes.isEmpty()) EquipmentSlotGroup.ANY else customAttributes[0].slot
-        return setCustomAttributes(customAttributes, slot)
+        setCustomAttributes(customAttributes, slot)
     }
 
     fun ItemStack.getCustomAttributes(): List<CustomAttribute> {
@@ -71,31 +80,12 @@ object CustomAttributesExtensions {
             .groupBy { it.type as CustomAttributeType }
     }
 
-    private fun LivingEntity.getCustomAttributesOfItems(): List<CustomAttribute> {
-        val customAttributes = mutableListOf<CustomAttribute>()
-
-        val feetItem = this.getItemBySlot(EquipmentSlot.FEET)
-        val feetAttributes = feetItem.getCustomAttributes().filter { EquipmentSlotGroup.FEET.isOrIsChildOf(it.slot) }
-        customAttributes.addAll(feetAttributes)
-        val legsItem = this.getItemBySlot(EquipmentSlot.LEGS)
-        val legsAttributes = legsItem.getCustomAttributes().filter { EquipmentSlotGroup.LEGS.isOrIsChildOf(it.slot) }
-        customAttributes.addAll(legsAttributes)
-        val chestItem = this.getItemBySlot(EquipmentSlot.CHEST)
-        val chestAttributes = chestItem.getCustomAttributes().filter { EquipmentSlotGroup.CHEST.isOrIsChildOf(it.slot) }
-        customAttributes.addAll(chestAttributes)
-        val headItem = this.getItemBySlot(EquipmentSlot.HEAD)
-        val headAttributes = headItem.getCustomAttributes().filter { EquipmentSlotGroup.HEAD.isOrIsChildOf(it.slot) }
-        customAttributes.addAll(headAttributes)
-
-        val mainHandItem = this.getItemBySlot(EquipmentSlot.MAINHAND)
-        val mainHandAttributes = mainHandItem.getCustomAttributes().filter { EquipmentSlotGroup.MAINHAND.isOrIsChildOf(it.slot) }
-        customAttributes.addAll(mainHandAttributes)
-        val offHandItem = this.getItemBySlot(EquipmentSlot.OFFHAND)
-        val offHandAttributes = offHandItem.getCustomAttributes().filter { EquipmentSlotGroup.OFFHAND.isOrIsChildOf(it.slot) }
-        customAttributes.addAll(offHandAttributes)
-
-        return customAttributes.filter { it.type is CustomAttributeType }
-    }
+    private fun LivingEntity.getCustomAttributesOfItems(): List<CustomAttribute> =
+        EQUIPMENT_SLOTS
+            .flatMap { (slot, group) ->
+                getItemBySlot(slot).getCustomAttributes().filter { group.isOrIsChildOf(it.slot) }
+            }
+            .filter { it.type is CustomAttributeType }
 
     fun LivingEntity.isGhostly() = getAllCustomAttributes().contains(CustomAttributeTypes.GHOSTLY_APPEARANCE)
     fun LivingEntity.hasEntityPhasing() = getAllCustomAttributes().contains(CustomAttributeTypes.ENTITY_PHASING)

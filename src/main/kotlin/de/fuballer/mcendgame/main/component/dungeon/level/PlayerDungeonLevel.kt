@@ -42,7 +42,6 @@ data class PlayerDungeonLevel(
             }
         }
 
-
         fun write(dungeonLevel: PlayerDungeonLevel, view: ValueOutput) {
             view.store(DUNGEON_LEVEL_NBT, CODEC, dungeonLevel)
         }

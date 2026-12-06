@@ -59,7 +59,6 @@ class Scheduler(
         return taskRepo.save(task).id
     }
 
-
     fun delayed(delay: Int, runnable: (Int) -> Unit): UUID {
         val startTick = RuntimeConfig.SERVER.tickCount + delay
         val task = Task(runnable, startTick)

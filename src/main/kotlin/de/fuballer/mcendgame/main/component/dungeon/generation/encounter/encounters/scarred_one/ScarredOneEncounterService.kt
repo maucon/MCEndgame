@@ -1,13 +1,13 @@
 package de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one
 
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
-import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.messaging.CollectScarredOneEffectCountCommand
-import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.messaging.ScarredOneInteractEvent
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.networking.ScarredOneEffectsPayload
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.CollectDungeonEncountersCommand
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.GenerateDungeonEncountersEvent
 import de.fuballer.mcendgame.main.component.entity.custom.CustomEntities
 import de.fuballer.mcendgame.main.component.entity.custom.entities.scarred_one.ScarredOneEntity
+import de.fuballer.mcendgame.main.messaging.scarred_one.CollectScarredOneEffectCountCommand
+import de.fuballer.mcendgame.main.messaging.scarred_one.ScarredOneInteractEvent
 import de.fuballer.mcendgame.main.util.extension.Vec3iExtension.toVec3d
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.maucon.mauconframework.command.CommandGateway

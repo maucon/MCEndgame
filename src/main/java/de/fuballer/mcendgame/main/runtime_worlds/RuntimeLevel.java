@@ -1,7 +1,7 @@
 package de.fuballer.mcendgame.main.runtime_worlds;
 
 import com.google.common.collect.ImmutableList;
-import de.fuballer.mcendgame.main.mixin.runtime_worlds.MinecraftServerAccess;
+import de.fuballer.mcendgame.main.mixin.runtime_worlds.MinecraftServerAccessor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -34,7 +34,7 @@ public class RuntimeLevel extends ServerLevel {
         this.difficulty = config.getDifficulty();
 
         super(
-                server, Util.backgroundExecutor(), ((MinecraftServerAccess) server).getStorageSource(),
+                server, Util.backgroundExecutor(), ((MinecraftServerAccessor) server).getStorageSource(),
                 new DerivedLevelData(worldData, worldData.overworldData()),
                 dimension,
                 dimensionOptions,

@@ -1,6 +1,6 @@
 package de.fuballer.mcendgame.main.mixin.filter;
 
-import de.fuballer.mcendgame.main.component.item_filter.PlayerItemPickupCommand;
+import de.fuballer.mcendgame.main.messaging.misc.PlayerItemPickupCommand;
 import de.maucon.mauconframework.command.CommandGateway;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;

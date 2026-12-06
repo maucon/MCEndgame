@@ -8,6 +8,7 @@ import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedAtt
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.particle.ParticleData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.SoundData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.TriggerCondition
+import de.fuballer.mcendgame.main.messaging.attack.DebrisExplosionAttackEvent
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
