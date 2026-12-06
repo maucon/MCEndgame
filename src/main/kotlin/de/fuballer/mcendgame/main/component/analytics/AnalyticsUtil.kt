@@ -41,12 +41,15 @@ object AnalyticsUtil {
         return PayloadItem(id, enchants, customAttributes)
     }
 
-    fun getArmorItems(entity: LivingEntity): List<PayloadItem?> = listOf(
-        toPayloadItem(entity.getItemBySlot(EquipmentSlot.HEAD)),
-        toPayloadItem(entity.getItemBySlot(EquipmentSlot.CHEST)),
-        toPayloadItem(entity.getItemBySlot(EquipmentSlot.LEGS)),
-        toPayloadItem(entity.getItemBySlot(EquipmentSlot.FEET)),
+    private val ARMOR_SLOTS = listOf(
+        EquipmentSlot.HEAD,
+        EquipmentSlot.CHEST,
+        EquipmentSlot.LEGS,
+        EquipmentSlot.FEET,
     )
+
+    fun getArmorItems(entity: LivingEntity): List<PayloadItem?> =
+        ARMOR_SLOTS.map { toPayloadItem(entity.getItemBySlot(it)) }
 
     fun getMainhandItems(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.MAINHAND))
     fun getOffhandItems(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.OFFHAND))
