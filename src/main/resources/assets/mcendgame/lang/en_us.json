@@ -533,8 +533,8 @@
   "mcendgame.dungeon_tree.desc.duplicate_boss_crystals_probability": "%s%% chance to duplicate Crystals dropped by Bosses",
   "mcendgame.dungeon_tree.name.equipment_drop_rate": "Equipment Drop Rate",
   "mcendgame.dungeon_tree.desc.increased_equipment_drop_rate": "%s%% increased Equipment drop rate",
-  "mcendgame.dungeon_tree.name.equipment_material_upgrade": "Equipment Material Upgrade",
-  "mcendgame.dungeon_tree.desc.equipment_material_upgrade_probability": "%s%% chance to upgrade Material of enemy Equipment",
+  "mcendgame.dungeon_tree.name.blessed_armaments": "Blessed Armaments",
+  "mcendgame.dungeon_tree.desc.equipment_material_upgrade_probability": "%s%% chance to upgrade Material of Enemy Equipment",
   "mcendgame.dungeon_tree.name.equipment_drop_rate_totem_enemies": "Totem Equipment Drop Rate",
   "mcendgame.dungeon_tree.desc.increased_equipment_drop_rate_totem_enemies": "%s%% increased Equipment drop rate from Enemies spawned by Totems",
   "mcendgame.dungeon_tree.name.greater_opposition": "Greater Opposition",
@@ -565,7 +565,7 @@
   "mcendgame.dungeon_tree.desc.increased_boss_unique_probability": "Bosses have %s%% increased chance to drop Unique Items",
   "mcendgame.dungeon_tree.name.worthy_challenger": "Worthy Challenger",
   "mcendgame.dungeon_tree.desc.increased_boss_sigil_probability": "Bosses have %s%% increased chance to drop Sigils",
-  "mcendgame.dungeon_tree.desc.sigil_drop_restriction": "(Sigils can drop in at least Level %s)",
+  "mcendgame.dungeon_tree.desc.sigil_drop_restriction": "(Sigils can drop from Level %s)",
   "mcendgame.dungeon_tree.name.ruthless_outlaws": "Ruthless Outlaws",
   "mcendgame.dungeon_tree.desc.bandits_more_damage": "Bandits deal %s%% more Damage",
   "mcendgame.dungeon_tree.desc.bandits_less_damage_taken": "Bandits take %s%% less Damage",
@@ -575,5 +575,11 @@
   "mcendgame.dungeon_tree.name.profane_resolve": "Profane Resolve",
   "mcendgame.dungeon_tree.desc.allies_less_damage_taken": "Allies take %s%% less Damage",
   "mcendgame.dungeon_tree.name.growing_horde": "Growing Horde",
-  "mcendgame.dungeon_tree.desc.increased_enemies": "%s%% increased Enemies"
+  "mcendgame.dungeon_tree.desc.increased_enemies": "%s%% increased Enemies",
+  "mcendgame.dungeon_tree.name.legacy_of_greed": "Legacy of Greed",
+  "mcendgame.dungeon_tree.desc.magic_find_on_loot_goblin_killed": "Allies gain %s Magic Find on Loot Goblin Kill",
+  "mcendgame.dungeon_tree.name.bigger_threats": "Bigger Threats",
+  "mcendgame.dungeon_tree.desc.boss_elite_probability": "Bosses have a %s%% chance to be Elite",
+  "mcendgame.dungeon_tree.name.captives_gratitude": "Captive's Gratitude",
+  "mcendgame.dungeon_tree.desc.bandit_spawn_scarred_one_on_death_probability": "Killing Bandits has a %s%% chance to free a Scarred One"
 }

@@ -57,6 +57,14 @@ object DungeonTreeNodeSettings {
         Component.translatable(DESC_KEY + "additional_elite_probability", ValueFormats.formatDouble(ADDITIONAL_ELITE_PROBABILITY * 100)),
     )
 
+    const val BOSS_ELITE_PROBABILITY = 0.4
+    val BIGGER_THREATS_TEMPLATE = NodeTemplate(
+        Items.DRAGON_HEAD.defaultInstance,
+        Component.translatable(NAME_KEY + "bigger_threats"),
+        Component.translatable(DESC_KEY + "boss_elite_probability", ValueFormats.formatDoubleSigned(BOSS_ELITE_PROBABILITY * 100)),
+        type = NodeType.BIG,
+    )
+
     const val ELITE_SPAWN_ELITE_ON_DEATH_PROBABILITY = 0.3
     val ENDLESS_EVIL_TEMPLATE = NodeTemplate(
         Items.WITHER_SKELETON_SKULL.defaultInstance,
@@ -92,6 +100,14 @@ object DungeonTreeNodeSettings {
         Component.translatable(DESC_KEY + "increased_equipment_drop_rate", ValueFormats.formatDoubleSigned(INCREASED_EQUIPMENT_DROP_RATE * 100)),
     )
 
+    const val EQUIPMENT_MATERIAL_UPGRADE_PROBABILITY = 0.35
+    val BLESSED_ARMAMENTS_TEMPLATE = NodeTemplate(
+        Items.DIAMOND_CHESTPLATE.defaultInstance,
+        Component.translatable(NAME_KEY + "blessed_armaments"),
+        Component.translatable(DESC_KEY + "equipment_material_upgrade_probability", ValueFormats.formatDoubleSigned(EQUIPMENT_MATERIAL_UPGRADE_PROBABILITY * 100)),
+        type = NodeType.BIG,
+    )
+
     const val DUPLICATE_DROPPED_EQUIPMENT_PROBABILITY = 0.4
     val FORTUNES_ECHO_TEMPLATE = NodeTemplate(
         Items.RABBIT_FOOT.defaultInstance,
@@ -118,6 +134,14 @@ object DungeonTreeNodeSettings {
             Component.translatable(DESC_KEY + "bandits_less_damage_taken", ValueFormats.formatDouble(BANDIT_LESS_DAMAGE_TAKEN * 100)),
             Component.translatable(DESC_KEY + "duplicate_bandit_crystals_probability", ValueFormats.formatDoubleSigned(DUPLICATE_BANDIT_CRYSTALS_PROBABILITY * 100)),
         ),
+        type = NodeType.BIG,
+    )
+
+    const val BANDIT_SPAWN_SCARRED_ONE_ON_DEATH_PROBABILITY = 0.2
+    val CAPTIVES_GRATITUDE_TEMPLATE = NodeTemplate(
+        Items.IRON_BARS.defaultInstance,
+        Component.translatable(NAME_KEY + "captives_gratitude"),
+        Component.translatable(DESC_KEY + "bandit_spawn_scarred_one_on_death_probability", ValueFormats.formatDouble(BANDIT_SPAWN_SCARRED_ONE_ON_DEATH_PROBABILITY * 100)),
         type = NodeType.BIG,
     )
 
@@ -198,11 +222,12 @@ object DungeonTreeNodeSettings {
         Component.translatable(DESC_KEY + "additional_loot_goblin_probability", ValueFormats.formatDouble(ADDITIONAL_LOOT_GOBLIN_PROBABILITY * 100)),
     )
 
-    const val EQUIPMENT_MATERIAL_UPGRADE_PROBABILITY = 0.15
-    val EQUIPMENT_MATERIAL_UPGRADE_TEMPLATE = NodeTemplate(
-        Items.DIAMOND_CHESTPLATE.defaultInstance,
-        Component.translatable(NAME_KEY + "equipment_material_upgrade"),
-        Component.translatable(DESC_KEY + "equipment_material_upgrade_probability", ValueFormats.formatDoubleSigned(EQUIPMENT_MATERIAL_UPGRADE_PROBABILITY * 100)),
+    const val MAGIC_FIND_ON_LOOT_GOBLIN_KILLED = 10
+    val LEGACY_OF_GREED_TEMPLATE = NodeTemplate(
+        Items.GOLDEN_CHESTPLATE.defaultInstance,
+        Component.translatable(NAME_KEY + "legacy_of_greed"),
+        Component.translatable(DESC_KEY + "magic_find_on_loot_goblin_killed", "%+d".format(MAGIC_FIND_ON_LOOT_GOBLIN_KILLED)),
+        type = NodeType.BIG,
     )
 
     const val INCREASED_UNIQUE_EQUIPMENT_PROBABILITY = 0.5

@@ -52,6 +52,11 @@ enum class DungeonTreeNode(
         120, 60,
         DungeonTreeNodeSettings.ADDITIONAL_ELITE_TEMPLATE,
     ),
+    BIGGER_THREATS(
+        "bigger_threats",
+        150, 30,
+        DungeonTreeNodeSettings.BIGGER_THREATS_TEMPLATE,
+    ),
     TOTEMS_1(
         "totems_1",
         0, 30,
@@ -77,6 +82,21 @@ enum class DungeonTreeNode(
         -60, 0,
         DungeonTreeNodeSettings.INCREASED_EQUIPMENT_DROP_RATE_TEMPLATE,
     ),
+    EQUIPMENT_DROP_RATE_3(
+        "equipment_drop_rate_3",
+        -60, -30,
+        DungeonTreeNodeSettings.INCREASED_EQUIPMENT_DROP_RATE_TEMPLATE,
+    ),
+    EQUIPMENT_DROP_RATE_4(
+        "equipment_drop_rate_4",
+        -120, -30,
+        DungeonTreeNodeSettings.INCREASED_EQUIPMENT_DROP_RATE_TEMPLATE,
+    ),
+    EQUIPMENT_DROP_RATE_5(
+        "equipment_drop_rate_5",
+        -120, -60,
+        DungeonTreeNodeSettings.INCREASED_EQUIPMENT_DROP_RATE_TEMPLATE,
+    ),
     FORTUNES_ECHO(
         "fortunes_echo",
         -90, 0,
@@ -96,6 +116,11 @@ enum class DungeonTreeNode(
         "bandits_3",
         60, -120,
         DungeonTreeNodeSettings.ADDITIONAL_BANDIT_TEMPLATE,
+    ),
+    CAPTIVES_GRATITUDE(
+        "captives_gratitude",
+        120, -120,
+        DungeonTreeNodeSettings.CAPTIVES_GRATITUDE_TEMPLATE,
     ),
     RUTHLESS_OUTLAWS(
         "ruthless_outlaws",
@@ -202,20 +227,15 @@ enum class DungeonTreeNode(
         -120, 60,
         DungeonTreeNodeSettings.ADDITIONAL_LOOT_GOBLIN_TEMPLATE,
     ),
-    EQUIPMENT_MATERIAL_UPGRADE_1(
-        "equipment_material_upgrade_1",
-        -60, -30,
-        DungeonTreeNodeSettings.EQUIPMENT_MATERIAL_UPGRADE_TEMPLATE,
+    LEGACY_OF_GREED(
+        "legacy_of_greed",
+        -150, 30,
+        DungeonTreeNodeSettings.LEGACY_OF_GREED_TEMPLATE,
     ),
-    EQUIPMENT_MATERIAL_UPGRADE_2(
-        "equipment_material_upgrade_2",
-        -120, -30,
-        DungeonTreeNodeSettings.EQUIPMENT_MATERIAL_UPGRADE_TEMPLATE,
-    ),
-    EQUIPMENT_MATERIAL_UPGRADE_3(
-        "equipment_material_upgrade_2",
-        -120, -60,
-        DungeonTreeNodeSettings.EQUIPMENT_MATERIAL_UPGRADE_TEMPLATE,
+    BLESSED_ARMAMENTS(
+        "blessed_armaments",
+        -120, 120,
+        DungeonTreeNodeSettings.BLESSED_ARMAMENTS_TEMPLATE,
     ),
     FABLED_GEAR(
         "fabled_gear",
