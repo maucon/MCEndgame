@@ -8,9 +8,7 @@ import net.minecraft.world.item.equipment.ArmorType
 
 object UniqueItemRegistry {
     val ENTRIES: Map<String, Item>
-        get() = _entries
-
-    private val _entries = mutableMapOf<String, Item>()
+        field = mutableMapOf<String, Item>()
 
     fun registerArmorItem(
         factory: (Item.Properties) -> Item,
@@ -19,7 +17,7 @@ object UniqueItemRegistry {
         itemKey: ResourceKey<Item>
     ): Item {
         val item = RegistryUtil.registerArmorItem(factory, material, type, itemKey)
-        _entries[itemKey.identifier().path] = item
+        ENTRIES[itemKey.identifier().path] = item
         return item
     }
 
@@ -29,7 +27,7 @@ object UniqueItemRegistry {
         itemKey: ResourceKey<Item>
     ): Item {
         val item = RegistryUtil.registerItem(factory, settings, itemKey)
-        _entries[itemKey.identifier().path] = item
+        ENTRIES[itemKey.identifier().path] = item
         return item
     }
 
