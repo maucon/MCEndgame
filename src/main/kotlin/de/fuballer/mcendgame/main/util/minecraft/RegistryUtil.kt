@@ -5,6 +5,7 @@ import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItem
 import de.fuballer.mcendgame.main.component.item.custom.totem.TotemItem
 import net.fabricmc.fabric.api.`object`.builder.v1.block.entity.FabricBlockEntityTypeBuilder
+import net.minecraft.advancements.triggers.CriterionTrigger
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.Registry
@@ -137,4 +138,7 @@ object RegistryUtil {
         val id = IdentifierUtil.default(name)
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id))
     }
+
+    fun <T : CriterionTrigger<*>> registerCriterionTrigger(name: String, trigger: T): T =
+        Registry.register(BuiltInRegistries.TRIGGER_TYPES, IdentifierUtil.default(name), trigger)
 }
