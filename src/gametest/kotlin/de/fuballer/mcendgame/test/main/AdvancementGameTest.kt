@@ -86,6 +86,6 @@ class AdvancementGameTest {
     }
 
     private companion object {
-        const val EXPECTED_ADVANCEMENT_COUNT = 23
+        const val EXPECTED_ADVANCEMENT_COUNT = 24
     }
 }
