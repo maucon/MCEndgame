@@ -1,10 +1,10 @@
 package de.fuballer.mcendgame.client.component.screen.dungeon_enhancement_tree
 
-import de.fuballer.mcendgame.main.component.dungeon.tree.DungeonTreeNode
-import de.fuballer.mcendgame.main.component.dungeon.tree.DungeonTreeNodeSettings
 import de.fuballer.mcendgame.main.component.dungeon.tree.DungeonTreeSettings
 import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
 import de.fuballer.mcendgame.main.component.dungeon.tree.networking.DungeonTreeClickedPayload
+import de.fuballer.mcendgame.main.component.dungeon.tree.node.DungeonTreeNode
+import de.fuballer.mcendgame.main.component.dungeon.tree.node.NodeType
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.ChatFormatting
@@ -28,7 +28,7 @@ class DungeonTreeScreen(
         private val TITLE = Component.translatable("container.mcendgame.dungeon_tree.title")
 
         private val FRAME = IdentifierUtil.default("textures/gui/dungeon_tree/window.png")
-        private val BACKGROUND: Identifier = Identifier.withDefaultNamespace("textures/block/stone.png")
+        private val BACKGROUND: Identifier = IdentifierUtil.default("textures/gui/advancements/backgrounds/dungeon.png")
 
         private val NODE_START: Identifier = IdentifierUtil.default("dungeon_tree/start")
         private val NODE_SMALL_INACTIVE: Identifier = IdentifierUtil.default("dungeon_tree/small_inactive")
@@ -38,8 +38,10 @@ class DungeonTreeScreen(
         private const val NODE_SIZE = 26
         private const val NODE_ICON_OFFSET = 5
 
-        private val NODE_NAME_COLOR = ChatFormatting.DARK_PURPLE
+        private val BIG_NODE_NAME_COLOR = ChatFormatting.DARK_PURPLE
+        private val SMALL_NODE_NAME_COLOR = ChatFormatting.BLUE
         private val NODE_DESCRIPTION_COLOR = ChatFormatting.GRAY
+        private val NODE_INFO_TEXT_COLOR = ChatFormatting.DARK_GRAY
 
         private const val WINDOW_WIDTH = 378
         private const val WINDOW_HEIGHT = 210
@@ -224,9 +226,9 @@ class DungeonTreeScreen(
         val active = hasPlayerActive(node)
         val template = node.template
         val sprite = when (template.type) {
-            DungeonTreeNodeSettings.NodeType.START -> NODE_START
-            DungeonTreeNodeSettings.NodeType.SMALL -> if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
-            DungeonTreeNodeSettings.NodeType.BIG -> if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE
+            NodeType.START -> NODE_START
+            NodeType.SMALL -> if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
+            NodeType.BIG -> if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE
         }
 
         val xPos = node.xPos + xOffset - NODE_SIZE / 2
@@ -284,7 +286,10 @@ class DungeonTreeScreen(
         graphics.disableScissor()
 
         val template = node.template
-        val lore = listOf(template.displayName.copy().withStyle(NODE_NAME_COLOR)) + template.description.map { line -> line.copy().withStyle(NODE_DESCRIPTION_COLOR) }
+        val color = if (template.type == NodeType.BIG) BIG_NODE_NAME_COLOR else SMALL_NODE_NAME_COLOR
+        val lore = listOf(template.displayName.copy().withStyle(color)) +
+                template.description.map { line -> line.copy().withStyle(NODE_DESCRIPTION_COLOR) } +
+                template.infoText.map { line -> line.copy().withStyle(NODE_INFO_TEXT_COLOR) }
         graphics.setTooltipForNextFrame(
             font,
             lore,

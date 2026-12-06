@@ -1,22 +1,20 @@
 package de.fuballer.mcendgame.main.component.dungeon.loot
 
+import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.getCopyWithCustomAttributes
 import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.BanditEntity
 import de.fuballer.mcendgame.main.component.item.custom.UniqueAttributesItemInterface
 import de.fuballer.mcendgame.main.component.tags.CustomTags
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossCrystalDropCommand
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonEnemyDeathEvent
-import de.fuballer.mcendgame.main.messaging.dungeon.EliteAspectDropCommand
+import de.fuballer.mcendgame.main.messaging.dungeon.*
 import de.fuballer.mcendgame.main.messaging.misc.LivingEntityDropCommand
 import de.fuballer.mcendgame.main.messaging.misc.MagicFindCommand
-import de.fuballer.mcendgame.main.util.extension.EntityExtension.getTotalCustomAttributeLootMultiplier
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isDungeonBoss
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isElite
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isLootGoblin
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import de.fuballer.mcendgame.main.util.random.RandomUtil
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.command.CommandHandler
@@ -55,37 +53,48 @@ class LootService {
 
         if (enemyEntity.isElite()) dropEliteLoot(serverWorld, enemyEntity)
 
+        val cmd = CommandGateway.apply(DungeonEnemyDropEquipmentCommand(enemyEntity, serverWorld.getDungeonTree()))
+
         EquipmentSlot.VALUES
             .map { enemyEntity.getItemBySlot(it) }
             .filter {
                 val baseDropProbability = getDropProbability(it, enemyEntity.isLootGoblin())
                 var dropProbability = baseDropProbability * getMagicFindFactor(event.killer)
-                dropProbability *= enemyEntity.getTotalCustomAttributeLootMultiplier()
+                dropProbability *= cmd.getTotalMultiplier()
 
                 Random.nextDouble() <= dropProbability
             }
             .onEach { setRandomDurability(it) }
-            .forEach { RuntimeConfig.SERVER.execute { enemyEntity.spawnAtLocation(serverWorld, it) } }
+            .forEach {
+                RuntimeConfig.SERVER.execute {
+                    enemyEntity.spawnAtLocation(serverWorld, it)
+                    if (it.item !is UniqueAttributesItemInterface && Random.nextDouble() <= cmd.duplicateNormalProbability)
+                        enemyEntity.spawnAtLocation(serverWorld, it.getCopyWithCustomAttributes())
+                }
+            }
     }
 
     @EventSubscriber(sync = true)
     fun dropBossCrystals(event: DungeonBossDeathEvent) {
         val serverLevel = event.world as? ServerLevel ?: return
-
         val dungeonLevel = serverLevel.getDungeonLevel()
-        val baseCrystalCount = LootSettings.getBossBaseCrystalCount(dungeonLevel)
 
-        val bossEntity = event.bossEntity
-        val lootMultiplier = bossEntity.getTotalCustomAttributeLootMultiplier()
-        val empoweredCrystalCount = baseCrystalCount * lootMultiplier
-        val finalCrystalCount = RandomUtil.rollCount(empoweredCrystalCount)
-
-        val crystalItems = RandomUtil.pickLevelRestrictedWithRepeats(LootSettings.CRYSTALS, 1, dungeonLevel, finalCrystalCount).toMutableList()
-        val command = DungeonBossCrystalDropCommand(dungeonLevel, serverLevel.getDungeonAspects(), crystalItems, lootMultiplier, event.final)
+        val command = DungeonBossCrystalDropCommand(dungeonLevel, serverLevel.getDungeonAspects(), serverLevel.getDungeonTree(), event.bossEntity, event.final)
         val cmd = CommandGateway.apply(command)
-        val itemStacks = cmd.crystalItems.map { it.defaultInstance }
 
-        RuntimeConfig.SERVER.execute { itemStacks.forEach { bossEntity.spawnAtLocation(serverLevel, it) } }
+        val crystalItems = cmd.additionalCrystalItems.toMutableList()
+
+        if (cmd.shouldDropBaseCrystals) {
+            val baseCrystalCount = LootSettings.getBossBaseCrystalCount(dungeonLevel)
+            val empoweredCrystalCount = baseCrystalCount * cmd.getTotalMultiplier()
+            val finalCrystalCount = RandomUtil.rollCount(empoweredCrystalCount)
+
+            crystalItems.addAll(RandomUtil.pickLevelRestrictedWithRepeats(LootSettings.CRYSTALS, 1, dungeonLevel, finalCrystalCount))
+        }
+
+        val stackSize = if (Random.nextDouble() < cmd.duplicateProbability) 2 else 1
+        val itemStacks = crystalItems.map { it.defaultInstance.copyWithCount(stackSize) }
+        RuntimeConfig.SERVER.execute { itemStacks.forEach { event.bossEntity.spawnAtLocation(serverLevel, it) } }
     }
 
     @EventSubscriber(sync = true)
@@ -95,7 +104,11 @@ class LootService {
 
         val type = event.bossEntity.type
         val uniqueDrops = LootSettings.BOSS_UNIQUES[type] ?: return
-        if (Random.nextDouble() > uniqueDrops.probability) return
+
+        val cmd = CommandGateway.apply(DungeonBossUniqueDropCommand(serverWorld.getDungeonTree()))
+        val probability = uniqueDrops.probability * cmd.getTotalMultiplier()
+
+        if (Random.nextDouble() > probability) return
 
         val uniqueItemDrop = RandomUtil.pickOne(uniqueDrops.items).option
         val item = uniqueItemDrop.first

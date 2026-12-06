@@ -1,5 +1,7 @@
 package de.fuballer.mcendgame.main.component.dungeon.tree
 
+import de.fuballer.mcendgame.main.component.dungeon.tree.node.DungeonTreeNode
+
 object DungeonTreeSettings {
     val CONNECTIONS = listOf(
         DungeonTreeNode.START to DungeonTreeNode.BOSS_CRYSTALS_1,

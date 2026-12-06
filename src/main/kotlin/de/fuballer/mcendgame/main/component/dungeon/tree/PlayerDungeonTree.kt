@@ -2,6 +2,7 @@ package de.fuballer.mcendgame.main.component.dungeon.tree
 
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import de.fuballer.mcendgame.main.component.dungeon.tree.node.DungeonTreeNode
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec

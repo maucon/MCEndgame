@@ -37,7 +37,7 @@ class EquipmentGenerationService(
         generateEnemiesCommand: DungeonGenerateEnemiesCommand,
     ) {
         val equipmentData = EquipmentGenerationData(
-            generateEnemiesCommand.uniqueEquipmentProbability,
+            generateEnemiesCommand.getUniqueEquipmentProbability(),
             isLootGoblin && generateEnemiesCommand.lootGoblinLuckyAttributes,
             generateEnemiesCommand.additionalAttributeProbabilities,
             if (isLootGoblin) getArmorTrim(server, random) else null

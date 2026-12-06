@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.main.component.dungeon.tree
 
 import de.fuballer.mcendgame.main.component.dungeon.tree.networking.DungeonTreePayload
+import de.fuballer.mcendgame.main.component.dungeon.tree.node.DungeonTreeNode
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonTree
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import de.maucon.mauconframework.di.annotation.Injectable
