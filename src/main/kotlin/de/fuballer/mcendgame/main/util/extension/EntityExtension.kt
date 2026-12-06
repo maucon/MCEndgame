@@ -43,7 +43,6 @@ import net.minecraft.world.phys.shapes.Shapes
 import kotlin.math.atan2
 import kotlin.math.cos
 
-
 object EntityExtension {
     fun LivingEntity.isAlly(entity: Entity): Boolean {
         if (this == entity) return true

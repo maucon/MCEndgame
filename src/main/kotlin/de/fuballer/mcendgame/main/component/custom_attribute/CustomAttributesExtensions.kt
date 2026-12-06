@@ -56,7 +56,7 @@ object CustomAttributesExtensions {
         customAttributes: List<CustomAttribute>,
     ) {
         val slot = if (customAttributes.isEmpty()) EquipmentSlotGroup.ANY else customAttributes[0].slot
-        return setCustomAttributes(customAttributes, slot)
+        setCustomAttributes(customAttributes, slot)
     }
 
     fun ItemStack.getCustomAttributes(): List<CustomAttribute> {

@@ -98,7 +98,6 @@ object MigrationService {
         if (changed) syncInventory(player)
     }
 
-
     /**
      * Replaces a single legacy stack in the slot it currently occupies.
      */
