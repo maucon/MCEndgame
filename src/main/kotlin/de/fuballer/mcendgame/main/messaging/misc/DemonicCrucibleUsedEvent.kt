@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.block.blocks.demonic_crucible
+package de.fuballer.mcendgame.main.messaging.misc
 
 import net.minecraft.world.entity.player.Player
 

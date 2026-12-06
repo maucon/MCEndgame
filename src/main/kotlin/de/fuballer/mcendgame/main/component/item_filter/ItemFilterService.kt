@@ -2,6 +2,7 @@ package de.fuballer.mcendgame.main.component.item_filter
 
 import de.fuballer.mcendgame.main.component.item_filter.db.ItemFilterEntity
 import de.fuballer.mcendgame.main.component.item_filter.db.ItemFilterRepository
+import de.fuballer.mcendgame.main.messaging.misc.PlayerItemPickupCommand
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable

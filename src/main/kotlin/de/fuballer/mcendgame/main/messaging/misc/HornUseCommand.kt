@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.item.custom.misc.horn.command
+package de.fuballer.mcendgame.main.messaging.misc
 
 import net.minecraft.world.entity.LivingEntity
 

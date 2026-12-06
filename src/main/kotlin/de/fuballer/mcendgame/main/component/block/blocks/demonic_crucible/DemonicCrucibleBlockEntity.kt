@@ -5,6 +5,7 @@ import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
 import de.fuballer.mcendgame.main.component.corruption.CorruptionExtensions.isCorrupted
 import de.fuballer.mcendgame.main.component.corruption.CorruptionService
 import de.fuballer.mcendgame.main.component.particle.CustomParticleTypes
+import de.fuballer.mcendgame.main.messaging.misc.DemonicCrucibleUsedEvent
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.setAndSyncVelocity
 import de.fuballer.mcendgame.main.util.extension.ItemStackExtension.isForgeable
 import de.maucon.mauconframework.event.EventGateway

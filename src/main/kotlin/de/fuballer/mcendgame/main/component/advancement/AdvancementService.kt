@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.main.component.advancement
 
-import de.fuballer.mcendgame.main.component.block.blocks.demonic_crucible.DemonicCrucibleUsedEvent
 import de.fuballer.mcendgame.main.component.dungeon.type.DungeonType
 import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.BanditEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.scarred_one.ScarredOneDespawnEvent
@@ -9,6 +8,7 @@ import de.fuballer.mcendgame.main.messaging.crystals.CrystalForgeUsedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonEnemyDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGeneratingEvent
+import de.fuballer.mcendgame.main.messaging.misc.DemonicCrucibleUsedEvent
 import de.fuballer.mcendgame.main.messaging.misc.PlayerAfterDimensionChangeEvent
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterActivatedEvent
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld

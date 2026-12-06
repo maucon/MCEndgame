@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.item_filter
+package de.fuballer.mcendgame.main.messaging.misc
 
 import de.maucon.mauconframework.command.cancellable.CancellableCommand
 import net.minecraft.world.entity.player.Player
