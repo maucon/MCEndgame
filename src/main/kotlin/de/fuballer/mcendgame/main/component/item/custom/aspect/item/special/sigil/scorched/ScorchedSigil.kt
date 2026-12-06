@@ -4,6 +4,7 @@ import de.fuballer.mcendgame.main.component.dungeon.type.DungeonType
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.particle.ParticleData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.RangeDefinedSoundData
 import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.sigil.SigilItem
+import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.sigil.SigilSettings
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -18,7 +19,7 @@ class ScorchedSigil(
     }
 
     override val minBossLevel = 10
-    override val minDropLevel = 10
+    override val minDropLevel = SigilSettings.SCORCHED_SIGIL_DROP_MIN_LEVEL
     override fun getDropProbability(level: Int) = if (level < minDropLevel) 0.0 else BASE_DROP_PROBABILITY + DROP_PROBABILITY_PER_LEVEL * (level - minDropLevel)
 
     override val dungeonType = DungeonType.BURNING_CATHEDRAL

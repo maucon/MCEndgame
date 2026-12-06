@@ -2,7 +2,9 @@ package de.fuballer.mcendgame.main.component.dungeon.tree
 
 import de.fuballer.mcendgame.main.component.block.CustomBlocks
 import de.fuballer.mcendgame.main.component.custom_attribute.data.ValueFormats
+import de.fuballer.mcendgame.main.component.item.custom.armor.CustomArmorItems
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItems
+import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.sigil.SigilSettings
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItems
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.ItemStack
@@ -105,11 +107,36 @@ object DungeonTreeNodeSettings {
         Component.translatable(DESC_KEY + "additional_bandit_probability", ValueFormats.formatDouble(ADDITIONAL_BANDIT_PROBABILITY * 100)),
     )
 
+    const val BANDIT_MORE_DAMAGE = 0.2
+    const val BANDIT_LESS_DAMAGE_TAKEN = 0.2
+    const val DUPLICATE_BANDIT_CRYSTALS_PROBABILITY = 0.4
+    val RUTHLESS_OUTLAWS_TEMPLATE = NodeTemplate(
+        Items.NETHERITE_AXE.defaultInstance,
+        Component.translatable(NAME_KEY + "ruthless_outlaws"),
+        listOf(
+            Component.translatable(DESC_KEY + "bandits_more_damage", ValueFormats.formatDouble(BANDIT_MORE_DAMAGE * 100)),
+            Component.translatable(DESC_KEY + "bandits_less_damage_taken", ValueFormats.formatDouble(BANDIT_LESS_DAMAGE_TAKEN * 100)),
+            Component.translatable(DESC_KEY + "duplicate_bandit_crystals_probability", ValueFormats.formatDoubleSigned(DUPLICATE_BANDIT_CRYSTALS_PROBABILITY * 100)),
+        ),
+        type = NodeType.BIG,
+    )
+
     const val DUPLICATE_BOSS_CRYSTALS_PROBABILITY = 0.2
     val DUPLICATE_BOSS_CRYSTALS_TEMPLATE = NodeTemplate(
         CrystalItems.REFORGE_CRYSTAL.defaultInstance,
         Component.translatable(NAME_KEY + "duplicate_boss_crystals"),
         Component.translatable(DESC_KEY + "duplicate_boss_crystals_probability", ValueFormats.formatDoubleSigned(DUPLICATE_BOSS_CRYSTALS_PROBABILITY * 100)),
+    )
+
+    const val INCREASED_BOSS_SIGIL_PROBABILITY = 0.5
+    val WORTHY_CHALLENGER_TEMPLATE = NodeTemplate(
+        AspectItems.DEMONIC_KEY.defaultInstance,
+        Component.translatable(NAME_KEY + "worthy_challenger"),
+        listOf(
+            Component.translatable(DESC_KEY + "increased_boss_sigil_probability", ValueFormats.formatDoubleSigned(INCREASED_BOSS_SIGIL_PROBABILITY * 100)),
+            Component.translatable(DESC_KEY + "sigil_drop_restriction", SigilSettings.getMinDropLevel()),
+        ),
+        type = NodeType.BIG,
     )
 
     const val INCREASED_SCARRED_ONE_PROBABILITY = 0.5
@@ -133,11 +160,35 @@ object DungeonTreeNodeSettings {
         Component.translatable(DESC_KEY + "additional_totem_enemy"),
     )
 
+    const val INCREASED_ENEMIES = 0.25
+    val GROWING_HORDE_TEMPLATE = NodeTemplate(
+        Items.SKELETON_SPAWN_EGG.defaultInstance,
+        Component.translatable(NAME_KEY + "growing_horde"),
+        Component.translatable(DESC_KEY + "increased_enemies", ValueFormats.formatDoubleSigned(INCREASED_ENEMIES * 100)),
+        type = NodeType.BIG,
+    )
+
+    const val ALLIES_MORE_DAMAGE = 0.25
+    val PROFANE_MIGHT_TEMPLATE = NodeTemplate(
+        Items.NETHERITE_SWORD.defaultInstance,
+        Component.translatable(NAME_KEY + "profane_might"),
+        Component.translatable(DESC_KEY + "allies_more_damage", ValueFormats.formatDouble(ALLIES_MORE_DAMAGE * 100)),
+        type = NodeType.BIG,
+    )
+
     const val INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES = 1.0
     val TOTEM_INCREASED_EQUIPMENT_DROP_RATE_TEMPLATE = NodeTemplate(
         Items.CHAINMAIL_CHESTPLATE.defaultInstance,
         Component.translatable(NAME_KEY + "equipment_drop_rate_totem_enemies"),
         Component.translatable(DESC_KEY + "increased_equipment_drop_rate_totem_enemies", ValueFormats.formatDoubleSigned(INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES * 100)),
+    )
+
+    const val ALLIES_LESS_DAMAGE_TAKEN = 0.15
+    val PROFANE_RESOLVE_TEMPLATE = NodeTemplate(
+        Items.SHIELD.defaultInstance,
+        Component.translatable(NAME_KEY + "profane_resolve"),
+        Component.translatable(DESC_KEY + "allies_less_damage_taken", ValueFormats.formatDouble(ALLIES_LESS_DAMAGE_TAKEN * 100)),
+        type = NodeType.BIG,
     )
 
     const val ADDITIONAL_LOOT_GOBLIN_PROBABILITY = 0.2
@@ -152,6 +203,22 @@ object DungeonTreeNodeSettings {
         Items.DIAMOND_CHESTPLATE.defaultInstance,
         Component.translatable(NAME_KEY + "equipment_material_upgrade"),
         Component.translatable(DESC_KEY + "equipment_material_upgrade_probability", ValueFormats.formatDoubleSigned(EQUIPMENT_MATERIAL_UPGRADE_PROBABILITY * 100)),
+    )
+
+    const val INCREASED_UNIQUE_EQUIPMENT_PROBABILITY = 0.5
+    val FABLED_GEAR_TEMPLATE = NodeTemplate(
+        CustomArmorItems.VOIDWEAVER.defaultInstance,
+        Component.translatable(NAME_KEY + "fabled_gear"),
+        Component.translatable(DESC_KEY + "increased_unique_equipment_probability", ValueFormats.formatDoubleSigned(INCREASED_UNIQUE_EQUIPMENT_PROBABILITY * 100)),
+        type = NodeType.BIG,
+    )
+
+    const val INCREASED_BOSS_UNIQUE_PROBABILITY = 0.5
+    val REMNANTS_OF_POWER_TEMPLATE = NodeTemplate(
+        CustomArmorItems.BROODMOTHER.defaultInstance,
+        Component.translatable(NAME_KEY + "remnants_of_power"),
+        Component.translatable(DESC_KEY + "increased_boss_unique_probability", ValueFormats.formatDoubleSigned(INCREASED_BOSS_UNIQUE_PROBABILITY * 100)),
+        type = NodeType.BIG,
     )
 
     const val INC_DAMAGE_ON_BANDIT_KILLED = 0.1

@@ -49,7 +49,7 @@ enum class DungeonTreeNode(
     ),
     ELITES_5(
         "elites_5",
-        120, 90,
+        120, 60,
         DungeonTreeNodeSettings.ADDITIONAL_ELITE_TEMPLATE,
     ),
     TOTEMS_1(
@@ -94,8 +94,13 @@ enum class DungeonTreeNode(
     ),
     BANDITS_3(
         "bandits_3",
-        90, -120,
+        60, -120,
         DungeonTreeNodeSettings.ADDITIONAL_BANDIT_TEMPLATE,
+    ),
+    RUTHLESS_OUTLAWS(
+        "ruthless_outlaws",
+        30, -150,
+        DungeonTreeNodeSettings.RUTHLESS_OUTLAWS_TEMPLATE,
     ),
     DUPLICATE_BOSS_CRYSTALS_1(
         "duplicate_boss_crystals_1",
@@ -109,8 +114,13 @@ enum class DungeonTreeNode(
     ),
     DUPLICATE_BOSS_CRYSTALS_3(
         "duplicate_boss_crystals_3",
-        -90, -120,
+        -60, -120,
         DungeonTreeNodeSettings.DUPLICATE_BOSS_CRYSTALS_TEMPLATE,
+    ),
+    WORTHY_CHALLENGER(
+        "worthy_challenger",
+        -30, -150,
+        DungeonTreeNodeSettings.WORTHY_CHALLENGER_TEMPLATE,
     ),
     SCARRED_ONE_1(
         "scarred_one_1",
@@ -124,7 +134,7 @@ enum class DungeonTreeNode(
     ),
     SCARRED_ONE_3(
         "scarred_one_3",
-        120, -90,
+        120, -60,
         DungeonTreeNodeSettings.INCREASED_SCARRED_ONE_PROBABILITY_TEMPLATE,
     ),
     SWEETENED_DEAL(
@@ -144,8 +154,18 @@ enum class DungeonTreeNode(
     ),
     ADDITIONAL_TOTEM_ENEMY_3(
         "additional_totem_enemy_3",
-        90, 120,
+        60, 120,
         DungeonTreeNodeSettings.ADDITIONAL_TOTEM_ENEMY_TEMPLATE,
+    ),
+    PROFANE_MIGHT(
+        "profane_might",
+        30, 150,
+        DungeonTreeNodeSettings.PROFANE_MIGHT_TEMPLATE,
+    ),
+    GROWING_HORDE(
+        "growing_horde",
+        120, 120,
+        DungeonTreeNodeSettings.GROWING_HORDE_TEMPLATE,
     ),
     EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_1(
         "equipment_drop_rate_totem_enemies_1",
@@ -159,8 +179,13 @@ enum class DungeonTreeNode(
     ),
     EQUIPMENT_DROP_RATE_TOTEM_ENEMIES_3(
         "equipment_drop_rate_totem_enemies_3",
-        -90, 120,
+        -60, 120,
         DungeonTreeNodeSettings.TOTEM_INCREASED_EQUIPMENT_DROP_RATE_TEMPLATE,
+    ),
+    PROFANE_RESOLVE(
+        "profane_resolve",
+        -30, 150,
+        DungeonTreeNodeSettings.PROFANE_RESOLVE_TEMPLATE,
     ),
     LOOT_GOBLINS_1(
         "loot_goblins_1",
@@ -174,7 +199,7 @@ enum class DungeonTreeNode(
     ),
     LOOT_GOBLINS_3(
         "loot_goblins_3",
-        -120, 90,
+        -120, 60,
         DungeonTreeNodeSettings.ADDITIONAL_LOOT_GOBLIN_TEMPLATE,
     ),
     EQUIPMENT_MATERIAL_UPGRADE_1(
@@ -189,8 +214,18 @@ enum class DungeonTreeNode(
     ),
     EQUIPMENT_MATERIAL_UPGRADE_3(
         "equipment_material_upgrade_2",
-        -120, -90,
+        -120, -60,
         DungeonTreeNodeSettings.EQUIPMENT_MATERIAL_UPGRADE_TEMPLATE,
+    ),
+    FABLED_GEAR(
+        "fabled_gear",
+        -150, -30,
+        DungeonTreeNodeSettings.FABLED_GEAR_TEMPLATE,
+    ),
+    REMNANTS_OF_POWER(
+        "remnants_of_power",
+        -120, -120,
+        DungeonTreeNodeSettings.REMNANTS_OF_POWER_TEMPLATE,
     ),
     RAMPAGE(
         "rampage",

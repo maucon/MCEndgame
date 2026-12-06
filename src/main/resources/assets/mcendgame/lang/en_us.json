@@ -558,5 +558,22 @@
   "mcendgame.dungeon_tree.desc.gain_increased_movement_speed_on_elite_killed": "Allies gain %s%% increased Movement Speed on Elite Kill",
   "mcendgame.dungeon_tree.desc.gain_less_damage_taken_on_boss_killed": "Allies gain %s%% less Damage taken on Boss Kill",
   "mcendgame.dungeon_tree.name.sweetened_deal": "Sweetened Deal",
-  "mcendgame.dungeon_tree.desc.scarred_one_additional_positive": "Scarred One offers Pacts with %s additional positive effects"
+  "mcendgame.dungeon_tree.desc.scarred_one_additional_positive": "Scarred One offers Pacts with %s additional positive effects",
+  "mcendgame.dungeon_tree.name.fabled_gear": "Fabled Gear",
+  "mcendgame.dungeon_tree.desc.increased_unique_equipment_probability": "Enemies spawn with %s%% increased Unique Items",
+  "mcendgame.dungeon_tree.name.remnants_of_power": "Remnants of Power",
+  "mcendgame.dungeon_tree.desc.increased_boss_unique_probability": "Bosses have %s%% increased chance to drop Unique Items",
+  "mcendgame.dungeon_tree.name.worthy_challenger": "Worthy Challenger",
+  "mcendgame.dungeon_tree.desc.increased_boss_sigil_probability": "Bosses have %s%% increased chance to drop Sigils",
+  "mcendgame.dungeon_tree.desc.sigil_drop_restriction": "(Sigils can drop in at least Level %s)",
+  "mcendgame.dungeon_tree.name.ruthless_outlaws": "Ruthless Outlaws",
+  "mcendgame.dungeon_tree.desc.bandits_more_damage": "Bandits deal %s%% more Damage",
+  "mcendgame.dungeon_tree.desc.bandits_less_damage_taken": "Bandits take %s%% less Damage",
+  "mcendgame.dungeon_tree.desc.duplicate_bandit_crystals_probability": "%s%% chance to duplicate Crystals dropped by Bandits",
+  "mcendgame.dungeon_tree.name.profane_might": "Profane Might",
+  "mcendgame.dungeon_tree.desc.allies_more_damage": "Allies deal %s%% more Damage",
+  "mcendgame.dungeon_tree.name.profane_resolve": "Profane Resolve",
+  "mcendgame.dungeon_tree.desc.allies_less_damage_taken": "Allies take %s%% less Damage",
+  "mcendgame.dungeon_tree.name.growing_horde": "Growing Horde",
+  "mcendgame.dungeon_tree.desc.increased_enemies": "%s%% increased Enemies"
 }

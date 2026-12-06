@@ -4,6 +4,7 @@ import de.fuballer.mcendgame.main.component.dungeon.type.DungeonType
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.particle.ParticleData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.RangeDefinedSoundData
 import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.sigil.SigilItem
+import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.sigil.SigilSettings
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItem
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItems
 import de.fuballer.mcendgame.main.util.random.RandomUtil
@@ -21,7 +22,7 @@ class VerdantSigil(
     }
 
     override val minBossLevel = 10
-    override val minDropLevel = 10
+    override val minDropLevel = SigilSettings.VERDANT_SIGIL_DROP_MIN_LEVEL
     override fun getDropProbability(level: Int) = if (level < minDropLevel) 0.0 else BASE_DROP_PROBABILITY + DROP_PROBABILITY_PER_LEVEL * (level - minDropLevel)
 
     override val dungeonType = DungeonType.BEASTWEAVERS_GROVE
@@ -32,7 +33,7 @@ class VerdantSigil(
         finalBoss: Boolean,
     ): List<CrystalItem> {
         val probability = level / 10.0 * lootMultiplier
-        val count  = RandomUtil.rollCount(probability)
+        val count = RandomUtil.rollCount(probability)
         return List(count) { CrystalItems.IMITATION_CRYSTAL }
     }
 
