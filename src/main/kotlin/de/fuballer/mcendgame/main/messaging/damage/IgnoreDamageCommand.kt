@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.damage.ignore_damage
+package de.fuballer.mcendgame.main.messaging.damage
 
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.LivingEntity

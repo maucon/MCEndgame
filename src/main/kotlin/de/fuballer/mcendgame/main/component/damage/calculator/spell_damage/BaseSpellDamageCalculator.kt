@@ -1,8 +1,8 @@
 package de.fuballer.mcendgame.main.component.damage.calculator.spell_damage
 
-import de.fuballer.mcendgame.main.component.damage.DamageCalculationCommand
 import de.fuballer.mcendgame.main.component.damage.DamageUtil
 import de.fuballer.mcendgame.main.component.damage.calculator.DamageCalculator
+import de.fuballer.mcendgame.main.messaging.damage.DamageCalculationCommand
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.LivingEntity
 
