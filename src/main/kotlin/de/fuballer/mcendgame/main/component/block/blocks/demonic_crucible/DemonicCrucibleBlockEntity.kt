@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.main.component.block.blocks.demonic_crucible
 
-import com.mojang.logging.LogUtils
 import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
 import de.fuballer.mcendgame.main.component.corruption.CorruptionExtensions.isCorrupted
 import de.fuballer.mcendgame.main.component.corruption.CorruptionService
@@ -19,8 +18,6 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.Prediction
-import net.minecraft.util.ProblemReporter.ScopedCollector
-import net.minecraft.world.entity.EntityReference
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -28,11 +25,9 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.storage.TagValueOutput
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
-import org.slf4j.Logger
 import java.util.*
 import kotlin.jvm.optionals.getOrDefault
 import kotlin.math.min
@@ -43,7 +38,6 @@ class DemonicCrucibleBlockEntity(
     blockState: BlockState,
 ) : BlockEntity(CustomBlockEntityTypes.DEMONIC_CRUCIBLE, blockPos, blockState) {
     companion object {
-        val LOGGER: Logger = LogUtils.getLogger()
         const val PROGRESS_DURATION = 200
         private const val PARTICLE_LIFETIME = 30
         private val DROPPED_ITEM_VELOCITY = Vec3(0.0, 0.2, 0.0)
@@ -179,13 +173,7 @@ class DemonicCrucibleBlockEntity(
 
     override fun getUpdatePacket(): Packet<ClientGamePacketListener> = ClientboundBlockEntityDataPacket.create(this)
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag {
-        ScopedCollector(problemPath(), LOGGER).use { reporter ->
-            val output = TagValueOutput.createWithContext(reporter, registries)
-            saveAdditional(output)
-            return output.buildResult()
-        }
-    }
+    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
 
     private fun getStackOwner(): Player? = stackOwner?.let { uuid -> (level as? ServerLevel)?.server?.playerList?.getPlayer(uuid) }
 

@@ -38,7 +38,8 @@ class DungeonGenerationService(
         log.info("Dungeon opened by ${player.gameProfile.name}")
 
         val originWorld = player.level()
-        val dungeonDevicePos = event.dungeonDeviceBlockEntity.blockPos
+        val dungeonDeviceBlockEntity = event.dungeonDeviceBlockEntity
+        val dungeonDevicePos = dungeonDeviceBlockEntity.blockPos
         val dungeonDeviceGlobalPos = GlobalPos(originWorld.dimension(), dungeonDevicePos)
         val affectingAspects = getAffectingAspects(event.dungeonDeviceBlockEntity)
         val playerSeed = dungeonSeedService.rollSeed(player)
@@ -71,7 +72,7 @@ class DungeonGenerationService(
             enemyGenerationService.generate(dungeonWorld, !playerSeed.hasBeenUsed, dungeonLevel, enemyTypes, applyMisc, layout.enemySpawnPos)
             bossGenerationService.generate(dungeonWorld, bossTypes, applyMisc, layout.bossSpawnPos)
 
-            val dungeonGeneratedEvent = DungeonGeneratedEvent(player, originWorld, dungeonWorld, layout.spawnPos, dungeonDevicePos)
+            val dungeonGeneratedEvent = DungeonGeneratedEvent(player, originWorld, dungeonWorld, layout.spawnPos, dungeonDevicePos, dungeonDeviceBlockEntity)
             EventGateway.publish(dungeonGeneratedEvent)
         }
     }
