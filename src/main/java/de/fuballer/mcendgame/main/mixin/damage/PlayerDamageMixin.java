@@ -48,9 +48,7 @@ public abstract class PlayerDamageMixin extends LivingEntity {
             } else {
                 ((PlayerAccessMixin) this).invokeRemoveEntitiesOnShoulder();
 
-                //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
                 var difficultyScaling = DifficultyScaling.NONE;
-                //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
                 if (source.scalesWithDifficulty()) {
                     if (level.getDifficulty() == Difficulty.PEACEFUL) {
@@ -59,18 +57,12 @@ public abstract class PlayerDamageMixin extends LivingEntity {
 
                     if (level.getDifficulty() == Difficulty.EASY) {
                         // skip damage scaling here, since we do it custom
-                        //damage = Math.min(damage / 2.0F + 1.0F, damage);
-                        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
                         difficultyScaling = DifficultyScaling.EASY;
-                        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
                     }
 
                     if (level.getDifficulty() == Difficulty.HARD) {
                         // skip damage scaling here, since we do it custom
-                        //damage = damage * 3.0F / 2.0F;
-                        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
                         difficultyScaling = DifficultyScaling.HARD;
-                        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
                     }
                 }
 
@@ -78,13 +70,9 @@ public abstract class PlayerDamageMixin extends LivingEntity {
                     return false;
                 }
 
-                //return damage == 0.0F ? false : super.hurtServer(level, source, damage);
-                // ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-                // Make source a DamageSourceDraft if not already
                 var draftSource = source instanceof DamageSourceDraft d ? d : new DamageSourceDraft(source);
                 draftSource.getVanillaDamageContext().setDifficultyScaling(difficultyScaling);
                 return super.hurtServer(level, draftSource, damage);
-                // ↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
             }
         }
 
@@ -105,14 +93,12 @@ public abstract class PlayerDamageMixin extends LivingEntity {
         Player this_ = (Player) (Object) this;
 
         if (!this.isInvulnerableTo(level, source)) {
-            //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
             var damageOptional = DamageService.INSTANCE.applyDamage(this_, source);
             if (damageOptional.isEmpty()) {
                 return;
             }
 
             dmg = damageOptional.get();
-            //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
             //dmg = this.getDamageAfterArmorAbsorb(source, dmg);
             //dmg = this.getDamageAfterMagicAbsorb(source, dmg);
             float originalDamage = dmg;

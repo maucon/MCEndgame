@@ -77,10 +77,7 @@ public abstract class LivingEntityDamageMixin {
 
         EntityMixinExtension.INSTANCE.clearPendingDamageEvent(this_);
 
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-        // Make source a DamageSourceDraft if not already
         var draftSource = source instanceof DamageSourceDraft d ? d : new DamageSourceDraft(source);
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
         Entity entity;
         boolean success;
@@ -94,12 +91,10 @@ public abstract class LivingEntityDamageMixin {
         if (source.is(DamageTypeTags.IS_FIRE) && this_.hasEffect(MobEffects.FIRE_RESISTANCE)) {
             return false;
         }
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         // Fabric fires ALLOW_DAMAGE right before the sleeping check.
         if (!ServerLivingEntityEvents.ALLOW_DAMAGE.invoker().allowDamage(this_, source, damage)) {
             return false;
         }
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
         if (this_.isSleeping()) {
             this_.stopSleeping();
         }
@@ -112,27 +107,18 @@ public abstract class LivingEntityDamageMixin {
         float damageBlocked = this_.applyItemBlocking(level, source, damage);
         damage -= damageBlocked;
         boolean bl = blocked = damageBlocked > 0.0f;
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         draftSource.getVanillaDamageContext().setBlocked(blocked);
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
         if (source.is(DamageTypeTags.IS_FREEZING) && this_.is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)) {
-            //damage *= 5.0f;
-            //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
             draftSource.getVanillaDamageContext().addVictimMoreDamageTaken(4);
-            //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
         }
         if (source.is(DamageTypeTags.DAMAGES_HELMET) && !this_.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
             this_.hurtHelmet(source, damage);
-            //damage *= 0.75f;
-            //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
             draftSource.getVanillaDamageContext().addVictimMoreDamageTaken(-0.25);
-            //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
         }
         if (Float.isNaN(damage) || Float.isInfinite(damage)) {
             damage = Float.MAX_VALUE;
         }
 
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         var finalSource = DamageService.INSTANCE.createDamageSourceResult(this_, level, draftSource, damage);
         source = finalSource;
 
@@ -162,22 +148,6 @@ public abstract class LivingEntityDamageMixin {
             this_.hurtTime = this_.hurtDuration;
         }
 
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
-
-//        boolean tookFullDamage = true;
-//        if ((float)this.damageCooldownTime > 10.0f && !source.is(DamageTypeTags.BYPASSES_COOLDOWN)) {
-//            if (damage <= this.lastHurt) {
-//                return false;
-//            }
-//            this.actuallyHurt(level, source, damage - this.lastHurt);
-//            this.lastHurt = damage;
-//            tookFullDamage = false;
-//        } else {
-//            this.lastHurt = damage;
-//            this.damageCooldownTime = 20;
-//            this.actuallyHurt(level, source, damage);
-//            this.hurtTime = this.hurtDuration = 10;
-//        }
         this.resolveMobResponsibleForDamage(source);
         this.resolvePlayerResponsibleForDamage(source);
         if (tookFullDamage) {
@@ -231,12 +201,10 @@ public abstract class LivingEntityDamageMixin {
             EntityMixinExtension.INSTANCE.clearPendingDamageEvent(this_);
             EventGateway.INSTANCE.publish(new LivingEntityDamagedEvent(this_, source, eventDamage));
         }
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         // Fabric fires AFTER_DAMAGE from the tail of hurtServer (only while the entity survived).
         if (!this_.isDeadOrDying()) {
             ServerLivingEntityEvents.AFTER_DAMAGE.invoker().afterDamage(this_, source, originalDamage, damage, blocked);
         }
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
         return success;
     }
 
@@ -255,14 +223,12 @@ public abstract class LivingEntityDamageMixin {
             return;
         }
 
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         var damageOptional = DamageService.INSTANCE.applyDamage(this_, source);
         if (damageOptional.isEmpty()) {
             return;
         }
 
         dmg = damageOptional.get();
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
         //dmg = this_.getDamageAfterArmorAbsorb(source, dmg);
         //float originalDamage = dmg = this_.getDamageAfterMagicAbsorb(source, dmg);
