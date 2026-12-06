@@ -20,7 +20,6 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.Prediction
 import net.minecraft.util.ProblemReporter.ScopedCollector
-import net.minecraft.world.entity.EntityReference
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
