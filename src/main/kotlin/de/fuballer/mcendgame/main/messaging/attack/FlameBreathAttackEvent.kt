@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.entity.custom.attack.flame_breath
+package de.fuballer.mcendgame.main.messaging.attack
 
 import net.minecraft.world.entity.Entity
 

@@ -6,6 +6,7 @@ import de.fuballer.mcendgame.main.component.entity.custom.attack.data.AttackAnim
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedAttackData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.TriggerCondition
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.TeleportAttackMob
+import de.fuballer.mcendgame.main.messaging.attack.TeleportAttackEvent
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob

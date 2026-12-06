@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.main.component.entity.custom.attack.flame_breath
 import de.fuballer.mcendgame.main.component.damage.dealing.DamageDealing.dealSpellDamage
 import de.fuballer.mcendgame.main.component.particle.HorizontalFlameBreathParticleEffect
 import de.fuballer.mcendgame.main.functional.scheduler.Scheduler
+import de.fuballer.mcendgame.main.messaging.attack.FlameBreathAttackEvent
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventSubscriber
 import net.minecraft.server.level.ServerLevel

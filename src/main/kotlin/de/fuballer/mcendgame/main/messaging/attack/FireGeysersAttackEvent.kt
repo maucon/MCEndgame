@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.entity.custom.attack.fire_geysers
+package de.fuballer.mcendgame.main.messaging.attack
 
 import net.minecraft.world.entity.Entity
 
