@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import java.util.Map;
 
 @Mixin(MinecraftServer.class)
-public interface MinecraftServerAccess {
+public interface MinecraftServerAccessor {
     @Accessor
     Map<ResourceKey<Level>, ServerLevel> getLevels();
 

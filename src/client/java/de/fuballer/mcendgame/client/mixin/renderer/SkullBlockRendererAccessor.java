@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import java.util.Map;
 
 @Mixin(SkullBlockRenderer.class)
-public interface SkullBlockRendererAccessorMixin {
+public interface SkullBlockRendererAccessor {
     @Accessor("SKIN_BY_TYPE")
     static Map<SkullBlock.Type, Identifier> getTextures() {
         throw new UnsupportedOperationException();

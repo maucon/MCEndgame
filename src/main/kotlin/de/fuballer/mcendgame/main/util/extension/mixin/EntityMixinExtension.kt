@@ -4,7 +4,7 @@ import de.fuballer.mcendgame.main.accessor.*
 import de.fuballer.mcendgame.main.component.custom_attribute.effects.data.AuraStatusEffect
 import de.fuballer.mcendgame.main.component.dungeon.generation.data.SpawnPosition
 import de.fuballer.mcendgame.main.mixin.living_entity.LivingEntityAccessor
-import de.fuballer.mcendgame.main.mixin.living_entity.LivingEntityLastDamageTimeAccessorMixin
+import de.fuballer.mcendgame.main.mixin.living_entity.LivingEntityLastDamageTimeAccessor
 import de.fuballer.mcendgame.main.mixin.mob_entity.MobAccessor
 import net.minecraft.core.Holder
 import net.minecraft.core.Vec3i
@@ -131,7 +131,7 @@ object EntityMixinExtension {
     }
 
     fun LivingEntity.getLastDamageTime(): Long {
-        val accessor = this as LivingEntityLastDamageTimeAccessorMixin
+        val accessor = this as LivingEntityLastDamageTimeAccessor
         return accessor.lastDamageStamp
     }
 
