@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.messaging
+package de.fuballer.mcendgame.main.messaging.scarred_one
 
 import net.minecraft.server.level.ServerLevel
 
