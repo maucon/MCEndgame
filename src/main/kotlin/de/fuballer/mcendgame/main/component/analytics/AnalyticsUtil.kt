@@ -51,8 +51,8 @@ object AnalyticsUtil {
     fun getArmorItems(entity: LivingEntity): List<PayloadItem?> =
         ARMOR_SLOTS.map { toPayloadItem(entity.getItemBySlot(it)) }
 
-    fun getMainhandItems(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.MAINHAND))
-    fun getOffhandItems(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.OFFHAND))
+    fun getMainhandItem(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.MAINHAND))
+    fun getOffhandItem(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.OFFHAND))
 
     fun getHotbarItems(player: Player) = (0..8).map { toPayloadItem(player.inventory.getItem(it)) }
 
@@ -84,8 +84,8 @@ object AnalyticsUtil {
         playerTotemsRepository: PlayerTotemsRepository
     ) = PlayerLoadoutPayload(
         armor = getArmorItems(player),
-        mainhand = getMainhandItems(player),
-        offhand = getOffhandItems(player),
+        mainhand = getMainhandItem(player),
+        offhand = getOffhandItem(player),
         hotbar = getHotbarItems(player),
         effects = getActiveEffects(player),
         totems = getPlayerTotems(player, playerTotemsRepository),
@@ -96,8 +96,8 @@ object AnalyticsUtil {
         entity = BuiltInRegistries.ENTITY_TYPE.getKey(killer.type).toString(),
         customName = if (killer is Player) null else killer.customName?.string,
         armor = getArmorItems(killer),
-        mainhand = getMainhandItems(killer),
-        offhand = getOffhandItems(killer),
+        mainhand = getMainhandItem(killer),
+        offhand = getOffhandItem(killer),
         effects = getActiveEffects(killer),
     )
 
