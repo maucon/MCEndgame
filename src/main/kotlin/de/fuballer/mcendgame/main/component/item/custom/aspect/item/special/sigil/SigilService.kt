@@ -1,9 +1,9 @@
 package de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.sigil
 
-import de.fuballer.mcendgame.main.component.dungeon.enemy.boss.DungeonBossDeathEffectsCommand
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItems
 import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.key.KeyItem
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossCrystalDropCommand
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEffectsCommand
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGenerateCommand
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects

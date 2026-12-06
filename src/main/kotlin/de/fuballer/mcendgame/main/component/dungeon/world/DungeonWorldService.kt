@@ -6,6 +6,7 @@ import de.fuballer.mcendgame.main.component.dungeon.world.db.DungeonWorldReposit
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
 import de.fuballer.mcendgame.main.functional.scheduler.Scheduler
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonWorldClosedEvent
 import de.fuballer.mcendgame.main.messaging.server.ServerStartedEvent
 import de.fuballer.mcendgame.main.messaging.server.ServerStoppingEvent
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonTree

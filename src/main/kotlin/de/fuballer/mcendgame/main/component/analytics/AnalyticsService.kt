@@ -4,12 +4,12 @@ import com.google.gson.Gson
 import de.fuballer.mcendgame.main.MCEndgame
 import de.fuballer.mcendgame.main.component.config.UserConfig
 import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.BanditEntity
-import de.fuballer.mcendgame.main.component.entity.custom.entities.scarred_one.ScarredOneDespawnEvent
 import de.fuballer.mcendgame.main.component.totem.db.PlayerTotemsRepository
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonEnemyDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerDeathEvent
 import de.fuballer.mcendgame.main.messaging.misc.PlayerAfterDimensionChangeEvent
+import de.fuballer.mcendgame.main.messaging.scarred_one.ScarredOneDespawnEvent
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterActivatedEvent
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isElite

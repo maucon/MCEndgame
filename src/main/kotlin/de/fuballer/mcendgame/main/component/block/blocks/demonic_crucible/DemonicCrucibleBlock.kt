@@ -3,7 +3,6 @@ package de.fuballer.mcendgame.main.component.block.blocks.demonic_crucible
 import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.util.RandomSource
 import net.minecraft.util.Util
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult

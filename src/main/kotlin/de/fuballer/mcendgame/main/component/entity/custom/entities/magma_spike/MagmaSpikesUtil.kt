@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.main.component.entity.custom.entities.magma_spike
 
-
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel

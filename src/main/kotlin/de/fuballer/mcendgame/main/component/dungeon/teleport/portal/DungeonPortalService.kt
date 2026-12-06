@@ -1,7 +1,5 @@
 package de.fuballer.mcendgame.main.component.dungeon.teleport.portal
 
-import de.fuballer.mcendgame.main.component.block.blocks.dungeon_device.DungeonDeviceBrokenEvent
-import de.fuballer.mcendgame.main.component.dungeon.world.DungeonWorldClosedEvent
 import de.fuballer.mcendgame.main.component.portal.PortalEntity
 import de.fuballer.mcendgame.main.component.portal.Portals
 import de.fuballer.mcendgame.main.component.portal.teleport.TeleportLocation
@@ -9,6 +7,8 @@ import de.fuballer.mcendgame.main.component.portal.type.DefaultPortalType
 import de.fuballer.mcendgame.main.component.portal.type.PortalType
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
 import de.fuballer.mcendgame.main.messaging.dungeon.*
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonDeviceBrokenEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonWorldClosedEvent
 import de.fuballer.mcendgame.main.messaging.portal.PortalUsedEvent
 import de.fuballer.mcendgame.main.messaging.portal.ResolvePortalTeleportLocationCommand
 import de.fuballer.mcendgame.main.util.extension.BlockPosExtension.toVec3d

@@ -1,6 +1,9 @@
 package de.fuballer.mcendgame.main.util.extension.mixin
 
-import de.fuballer.mcendgame.main.accessor.*
+import de.fuballer.mcendgame.main.accessor.PlayerEntityDungeonLevelAccessor
+import de.fuballer.mcendgame.main.accessor.PlayerEntityDungeonSeedAccessor
+import de.fuballer.mcendgame.main.accessor.PlayerEntityInsideDungeonAccessor
+import de.fuballer.mcendgame.main.accessor.PlayerEntityAttackAccessor
 import de.fuballer.mcendgame.main.component.dungeon.level.PlayerDungeonLevel
 import de.fuballer.mcendgame.main.component.dungeon.seed.PlayerDungeonSeed
 import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
@@ -33,17 +36,17 @@ object PlayerEntityMixinExtension {
     }
 
     fun Player.getAttackCooldownMultiplier(): Float {
-        val accessor = this as PlayerEntityMixinAccessor
+        val accessor = this as PlayerEntityAttackAccessor
         return accessor.`mcendgame$getLastAttackCharge`()
     }
 
     fun Player.wasLastAttackCritical(): Boolean {
-        val accessor = this as PlayerEntityMixinAccessor
+        val accessor = this as PlayerEntityAttackAccessor
         return accessor.`mcendgame$getLastAttackWasCritical`()
     }
 
     fun Player.wasLastAttackSweeping(): Boolean {
-        val accessor = this as PlayerEntityMixinAccessor
+        val accessor = this as PlayerEntityAttackAccessor
         return accessor.`mcendgame$getLastAttackWasSweeping`()
     }
 

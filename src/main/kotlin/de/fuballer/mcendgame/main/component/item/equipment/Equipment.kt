@@ -39,7 +39,5 @@ interface Equipment {
             }
 
         fun fromItem(item: Item) = materialToEquipment[item]
-
-        fun existsByMaterial(item: Item) = materialToEquipment.containsKey(item)
     }
 }

@@ -1,19 +1,19 @@
 package de.fuballer.mcendgame.main.component.stats
 
 import com.mojang.logging.LogUtils
-import de.fuballer.mcendgame.main.component.block.blocks.demonic_crucible.DemonicCrucibleUsedEvent
-import de.fuballer.mcendgame.main.component.dungeon.completion.DungeonCompletedEvent
-import de.fuballer.mcendgame.main.component.entity.custom.entities.scarred_one.ScarredOneDespawnEvent
 import de.fuballer.mcendgame.main.component.entity.custom.entities.training_dummy.TrainingDummyEntity
 import de.fuballer.mcendgame.main.component.item.custom.crystal.item.*
 import de.fuballer.mcendgame.main.component.item.custom.crystal.item.synthesized.*
 import de.fuballer.mcendgame.main.messaging.crystals.CrystalForgeUsedEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonCompletedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonEnemyDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGeneratingEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerDeathEvent
+import de.fuballer.mcendgame.main.messaging.misc.DemonicCrucibleUsedEvent
 import de.fuballer.mcendgame.main.messaging.misc.LivingEntityDamagedEvent
 import de.fuballer.mcendgame.main.messaging.misc.PlayerAfterDimensionChangeEvent
 import de.fuballer.mcendgame.main.messaging.portal.PortalUsedEvent
+import de.fuballer.mcendgame.main.messaging.scarred_one.ScarredOneDespawnEvent
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterActivatedEvent
 import de.fuballer.mcendgame.main.util.extension.DamageTypeExtension.isOf
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld

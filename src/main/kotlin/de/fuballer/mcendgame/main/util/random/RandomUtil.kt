@@ -81,19 +81,6 @@ object RandomUtil {
     }
 
     /**
-     * Picks multiple weighted options, allowing repeats freely.
-     *
-     * @param options Weighted options list.
-     * @param amount How many to pick.
-     */
-    fun <T> pickWithRepeats(
-        options: List<RandomOption<T>>,
-        amount: Int,
-        random: Random = Random,
-    ): List<T> =
-        List(amount) { pickOne(options, random).option }
-
-    /**
      * Performs a weighted selection with multiple rolls, keeping the best roll.
      *
      * Higher rolls increase the chance of selecting higher-tier items.

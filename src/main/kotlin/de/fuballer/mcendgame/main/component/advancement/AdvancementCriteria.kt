@@ -5,7 +5,6 @@ import de.maucon.mauconframework.di.annotation.Injectable
 import net.minecraft.advancements.triggers.Criterion
 import net.minecraft.server.level.ServerPlayer
 
-
 @Injectable
 object AdvancementCriteria {
     private val EVENT = RegistryUtil.registerCriterionTrigger("event", CustomAdvancementTrigger())

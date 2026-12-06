@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.test.main
 
-import de.fuballer.mcendgame.main.component.custom_attribute.CreativeAttributeTemplate
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.getCustomAttributes
 import de.fuballer.mcendgame.main.component.data_component_type.CustomDataComponentType
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
