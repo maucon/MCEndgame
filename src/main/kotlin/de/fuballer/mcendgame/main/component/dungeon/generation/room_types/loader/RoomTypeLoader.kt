@@ -39,7 +39,17 @@ object RoomTypeLoader {
         return RoomType(path, template, markerPoints, size, extensions)
     }
 
-    fun loadWithMirrored(
+    fun loadRoom(
+        weight: Int,
+        templateManager: StructureTemplateManager,
+        path: String,
+    ): List<RandomOption<RoomType>> {
+        return loadWithMirrored(templateManager, path).map {
+            RandomOption(weight, it)
+        }
+    }
+
+    private fun loadWithMirrored(
         templateManager: StructureTemplateManager,
         path: String,
     ): List<RoomType> {
@@ -55,16 +65,6 @@ object RoomTypeLoader {
         )
 
         return listOf(original, mirrored)
-    }
-
-    fun loadRoom(
-        weight: Int,
-        templateManager: StructureTemplateManager,
-        path: String,
-    ): List<RandomOption<RoomType>> {
-        return loadWithMirrored(templateManager, path).map {
-            RandomOption(weight, it)
-        }
     }
 
     private fun loadTemplate(

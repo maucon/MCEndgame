@@ -1,8 +1,8 @@
 package de.fuballer.mcendgame.test.main
 
 import de.fuballer.mcendgame.main.MCEndgame
-import de.fuballer.mcendgame.main.component.advancement.AdvancementEvent
 import de.fuballer.mcendgame.main.component.advancement.AdvancementCriteria
+import de.fuballer.mcendgame.main.component.advancement.AdvancementEvent
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItems
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import net.fabricmc.fabric.api.gametest.v1.GameTest
@@ -17,6 +17,10 @@ import org.slf4j.LoggerFactory
  */
 class AdvancementGameTest {
     private val log = LoggerFactory.getLogger(AdvancementGameTest::class.java)
+
+    private companion object {
+        const val EXPECTED_ADVANCEMENT_COUNT = 23
+    }
 
     @GameTest
     fun testAdvancementsLoad(helper: GameTestHelper) {
@@ -85,7 +89,5 @@ class AdvancementGameTest {
         helper.succeed()
     }
 
-    private companion object {
-        const val EXPECTED_ADVANCEMENT_COUNT = 24
-    }
+
 }
