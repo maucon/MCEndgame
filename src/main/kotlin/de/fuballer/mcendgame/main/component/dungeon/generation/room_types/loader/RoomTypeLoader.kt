@@ -5,6 +5,7 @@ import de.fuballer.mcendgame.main.component.dungeon.generation.data.*
 import de.fuballer.mcendgame.main.util.extension.Vec3iExtension.clone
 import de.fuballer.mcendgame.main.util.extension.Vec3iExtension.max
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
+import de.fuballer.mcendgame.main.util.random.RandomOption
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Vec3i
 import net.minecraft.world.level.block.Block
@@ -54,6 +55,16 @@ object RoomTypeLoader {
         )
 
         return listOf(original, mirrored)
+    }
+
+    fun loadRoom(
+        weight: Int,
+        templateManager: StructureTemplateManager,
+        path: String,
+    ): List<RandomOption<RoomType>> {
+        return loadWithMirrored(templateManager, path).map {
+            RandomOption(weight, it)
+        }
     }
 
     private fun loadTemplate(
