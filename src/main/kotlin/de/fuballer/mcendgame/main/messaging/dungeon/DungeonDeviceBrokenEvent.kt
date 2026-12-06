@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.block.blocks.dungeon_device
+package de.fuballer.mcendgame.main.messaging.dungeon
 
 import net.minecraft.world.level.block.entity.BlockEntity
 

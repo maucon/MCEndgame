@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.dungeon.enemy.boss
+package de.fuballer.mcendgame.main.messaging.dungeon
 
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.particle.ParticleData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.SoundData

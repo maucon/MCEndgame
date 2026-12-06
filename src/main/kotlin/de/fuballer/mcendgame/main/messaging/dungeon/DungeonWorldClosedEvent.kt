@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.main.component.dungeon.world
+package de.fuballer.mcendgame.main.messaging.dungeon
 
 import net.minecraft.server.level.ServerLevel
 
