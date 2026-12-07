@@ -209,7 +209,7 @@ object DungeonTreeNodeTemplates {
             ValueFormats.formatDoubleSigned(TotemIncreasedEquipmentDropRate.INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES * 100)
         ),
     ) {
-        const val INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES = 1.0
+        const val INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES = 100.0
     }
 
     object ProfaneResolve : NodeTemplate(

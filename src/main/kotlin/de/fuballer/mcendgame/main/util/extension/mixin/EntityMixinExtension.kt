@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.main.util.extension.mixin
 import de.fuballer.mcendgame.main.accessor.*
 import de.fuballer.mcendgame.main.component.custom_attribute.effects.data.AuraStatusEffect
 import de.fuballer.mcendgame.main.component.dungeon.generation.data.SpawnPosition
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
 import de.fuballer.mcendgame.main.mixin.living_entity.LivingEntityAccessor
 import de.fuballer.mcendgame.main.mixin.living_entity.LivingEntityLastDamageTimeAccessor
 import de.fuballer.mcendgame.main.mixin.mob_entity.MobAccessor
@@ -48,6 +49,16 @@ object EntityMixinExtension {
     fun LivingEntity.isDungeonEnemy(): Boolean {
         val enemyAccessor = this as LivingEntityDungeonEnemyAccessor
         return enemyAccessor.`mcendgame$isDungeonEnemy`()
+    }
+
+    fun LivingEntity.setSpawnedByEncounter(encounterType: EncounterType) {
+        val accessor = this as LivingEntityDungeonEnemyAccessor
+        return accessor.`mcendgame$setSpawnedByEncounter`(encounterType)
+    }
+
+    fun LivingEntity.getSpawnedByEncounterType(): EncounterType {
+        val enemyAccessor = this as LivingEntityDungeonEnemyAccessor
+        return enemyAccessor.`mcendgame$getSpawnedByEncounter`()
     }
 
     fun LivingEntity.setDropsAspectOfGhosts(drops: Boolean = true) {

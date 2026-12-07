@@ -16,6 +16,7 @@ import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGenerateEnemiesComman
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setDungeonEnemy
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setElite
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setLootGoblin
+import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setSpawnedByEncounter
 import de.fuballer.mcendgame.main.util.minecraft.EntityUtil
 import de.fuballer.mcendgame.main.util.random.RandomOption
 import de.fuballer.mcendgame.main.util.random.RandomUtil
@@ -72,6 +73,8 @@ class EnemyGenerationService(
             )
         )
 
+        if (encounterType != EncounterType.NONE) entities.forEach { it.setSpawnedByEncounter(encounterType) }
+
         applyMisc(entities)
 
         val command = DungeonEnemiesGeneratedCommand.of(dungeonWorld, entities)
@@ -115,17 +118,17 @@ class EnemyGenerationService(
             )
         })
 
-        if (!cmd.isEncounter()) {
-            specialEnemies.addAll(
-                spawnBandits(
-                    dungeonWorld,
-                    seedFirstTime,
-                    level,
-                    spawnPositions,
-                    random,
-                )
+        specialEnemies.addAll(
+            spawnBandits(
+                dungeonWorld,
+                seedFirstTime,
+                cmd.encounterType,
+                level,
+                spawnPositions,
+                random,
             )
-        }
+        )
+
 
         return specialEnemies
     }
@@ -202,12 +205,13 @@ class EnemyGenerationService(
     private fun spawnBandits(
         dungeonWorld: ServerLevel,
         seedFirstTime: Boolean,
+        encounterType: EncounterType,
         level: Int,
         spawnPositions: List<SpawnPosition>,
         random: Random,
     ): Iterable<BanditEntity> {
-        val generateBanditsCommand = DungeonGenerateBanditsCommand(dungeonWorld, spawnPositions.toMutableList())
-        if (seedFirstTime) generateBanditsCommand.addBandits(EnemyGenerationSettings.randomBanditCount(level, random))
+        val generateBanditsCommand = DungeonGenerateBanditsCommand(dungeonWorld, spawnPositions.toMutableList(), encounterType)
+        if (seedFirstTime && encounterType == EncounterType.NONE) generateBanditsCommand.addBandits(EnemyGenerationSettings.randomBanditCount(level, random))
         val cmd = CommandGateway.apply(generateBanditsCommand)
 
         return if (cmd.pairs) cmd.chosenSpawnPositions.flatMap { spawnBanditPair(dungeonWorld, it, level, random) }

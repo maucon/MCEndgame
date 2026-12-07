@@ -4,6 +4,7 @@ import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.Encount
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.TotemEncounterProbabilityCommand
 import de.fuballer.mcendgame.main.messaging.dungeon.*
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterPreparationCommand
+import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.getSpawnedByEncounterType
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 import kotlin.random.Random
@@ -26,6 +27,10 @@ object DungeonTreeNodeService {
 
         val duplicateCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.FortunesEcho }
         cmd.duplicateNormalProbability += duplicateCount * DungeonTreeNodeTemplates.FortunesEcho.DUPLICATE_DROPPED_EQUIPMENT_PROBABILITY
+
+        if (cmd.entity.getSpawnedByEncounterType() != EncounterType.TOTEM) return
+        val totemIncCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.TotemIncreasedEquipmentDropRate }
+        cmd.increased.add(totemIncCount * DungeonTreeNodeTemplates.TotemIncreasedEquipmentDropRate.INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES)
     }
 
     @CommandHandler
@@ -90,5 +95,29 @@ object DungeonTreeNodeService {
     fun increaseTotemEncounterProbability(cmd: TotemEncounterProbabilityCommand) {
         val count = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.IncreasedTotemProbability }
         cmd.increased.add(count * DungeonTreeNodeTemplates.IncreasedTotemProbability.INCREASED_TOTEM_PROBABILITY)
+    }
+
+    @CommandHandler
+    fun addSpecialEnemies(cmd: DungeonGenerateEnemiesCommand) {
+        if (cmd.isEncounter()) return
+
+        val eliteProbabilityCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.AdditionalElite }
+        val eliteCount = (1..eliteProbabilityCount).count { Random.nextDouble() <= DungeonTreeNodeTemplates.AdditionalElite.ADDITIONAL_ELITE_PROBABILITY }
+        val eliteSpawnPositions = cmd.spawnPositions.shuffled().take(eliteCount)
+        cmd.eliteSpawnPositions.addAll(eliteSpawnPositions)
+
+        val lootGoblinProbabilityCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.AdditionalLootGoblin }
+        val lootGoblinCount = (1..lootGoblinProbabilityCount).count { Random.nextDouble() <= DungeonTreeNodeTemplates.AdditionalLootGoblin.ADDITIONAL_LOOT_GOBLIN_PROBABILITY }
+        val lootGoblinSpawnPositions = cmd.spawnPositions.shuffled().take(lootGoblinCount)
+        cmd.lootGoblinSpawnPositions.addAll(lootGoblinSpawnPositions)
+    }
+
+    @CommandHandler
+    fun addBandits(cmd: DungeonGenerateBanditsCommand) {
+        if (cmd.isEncounter()) return
+
+        val banditProbabilityCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.AdditionalBandit }
+        val banditCount = (1..banditProbabilityCount).count { Random.nextDouble() <= DungeonTreeNodeTemplates.AdditionalBandit.ADDITIONAL_BANDIT_PROBABILITY }
+        cmd.addBandits(banditCount)
     }
 }
