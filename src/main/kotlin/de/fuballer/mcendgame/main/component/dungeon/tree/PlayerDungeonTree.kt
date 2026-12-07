@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.main.component.dungeon.tree
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import de.fuballer.mcendgame.main.component.dungeon.tree.node.DungeonTreeNode
+import de.fuballer.mcendgame.main.component.dungeon.tree.node.NodeTemplate
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
@@ -13,7 +14,7 @@ private const val DUNGEON_TREE_NBT = "PlayerDungeonTree"
 
 data class PlayerDungeonTree(
     var unlockedPoints: Int = 0,
-    val activeNodes: MutableSet<DungeonTreeNode> = mutableSetOf(DungeonTreeNode.START),
+    val activeNodes: MutableSet<DungeonTreeNode> = mutableSetOf(DungeonTreeSettings.LAYOUT.start),
 ) {
     companion object {
         val PACKET_CODEC: StreamCodec<RegistryFriendlyByteBuf, PlayerDungeonTree> =
@@ -23,7 +24,7 @@ data class PlayerDungeonTree(
                 { unlockedPoints, activeNodeIds ->
                     PlayerDungeonTree(
                         unlockedPoints,
-                        activeNodeIds.mapNotNull { id -> DungeonTreeNode.fromId(id) }.toMutableSet(),
+                        activeNodeIds.mapNotNull { id -> DungeonTreeSettings.LAYOUT.fromId(id) }.toMutableSet(),
                     )
                 },
             )
@@ -35,7 +36,7 @@ data class PlayerDungeonTree(
             ).apply(instance) { level, activeNodeIds ->
                 PlayerDungeonTree(
                     level,
-                    activeNodeIds.mapNotNull { id -> DungeonTreeNode.fromId(id) }.toMutableSet(),
+                    activeNodeIds.mapNotNull { id -> DungeonTreeSettings.LAYOUT.fromId(id) }.toMutableSet(),
                 )
             }
         }
@@ -47,7 +48,14 @@ data class PlayerDungeonTree(
         fun read(view: ValueInput): PlayerDungeonTree = view.read(DUNGEON_TREE_NBT, CODEC).orElseGet { PlayerDungeonTree() }
     }
 
-    fun isActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || activeNodes.contains(node)
+    fun isActive(node: DungeonTreeNode) = node == DungeonTreeSettings.LAYOUT.start || activeNodes.contains(node)
+
+    fun count(template: NodeTemplate) = activeNodes.count { it.template === template }
+
+    inline fun ifActive(template: NodeTemplate, block: (count: Int) -> Unit) {
+        val count = count(template)
+        if (count > 0) block(count)
+    }
 
     fun deactivate(node: DungeonTreeNode) {
         activeNodes.remove(node)

@@ -11,6 +11,8 @@ import net.minecraft.world.entity.player.Player
 
 @Injectable
 class DungeonTreeService {
+    private val layout = DungeonTreeSettings.LAYOUT
+
     fun openTreeScreen(
         commandExecutor: Player,
     ): Boolean {
@@ -31,8 +33,8 @@ class DungeonTreeService {
         nodeId: String,
     ) {
         val playerTree = player.getDungeonTree()
-        val clickedNode = DungeonTreeNode.fromId(nodeId) ?: return
-        if (clickedNode == DungeonTreeNode.START) return
+        val clickedNode = layout.fromId(nodeId) ?: return
+        if (clickedNode == layout.start) return
 
         // TODO point limit checks
         if (playerTree.isActive(clickedNode)) {
@@ -49,7 +51,7 @@ class DungeonTreeService {
     private fun canActivate(
         playerTree: PlayerDungeonTree,
         node: DungeonTreeNode,
-    ) = DungeonTreeSettings.CONNECTIONS.any { (it.first == node && playerTree.isActive(it.second)) || (it.second == node && playerTree.isActive(it.first)) }
+    ) = layout.neighbors[node].orEmpty().any { it == layout.start || playerTree.isActive(it) }
 
     private fun canDeactivate(
         playerTree: PlayerDungeonTree,
@@ -57,27 +59,17 @@ class DungeonTreeService {
     ): Boolean {
         val reachedNodes = mutableSetOf<DungeonTreeNode>()
         val heads = ArrayDeque<DungeonTreeNode>()
-        heads.add(DungeonTreeNode.START)
+        heads.add(layout.start)
 
         while (heads.isNotEmpty()) {
-            val current = heads.removeFirst()
-
-            DungeonTreeSettings.CONNECTIONS.forEach { (first, second) ->
-                val neighbor = when (current) {
-                    first -> second
-                    second -> first
-                    else -> return@forEach
-                }
-
-                if (neighbor == node) return@forEach
-                if (neighbor == DungeonTreeNode.START) return@forEach
+            layout.neighbors[heads.removeFirst()].orEmpty().forEach { neighbor ->
+                if (neighbor == node || neighbor == layout.start) return@forEach
                 if (!playerTree.isActive(neighbor)) return@forEach
-                if (!reachedNodes.add(neighbor)) return@forEach
-                heads.add(neighbor)
+                if (reachedNodes.add(neighbor)) heads.add(neighbor)
             }
         }
 
-        val resultingActiveNodes = playerTree.activeNodes.filter { it != node && it != DungeonTreeNode.START }
-        return reachedNodes.size == resultingActiveNodes.size
+        val remainingActive = playerTree.activeNodes.count { it != node && it != layout.start }
+        return reachedNodes.size == remainingActive
     }
 }

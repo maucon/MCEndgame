@@ -62,10 +62,12 @@ class DungeonTreeScreen(
         private const val BACKGROUND_TEXTURE_HEIGHT = 256
 
         private const val SCROLL_PADDING = 50.0
-        private var MIN_SCROLL_X = -DungeonTreeNode.entries.maxOf { it.xPos } - SCROLL_PADDING
-        private var MAX_SCROLL_X = -DungeonTreeNode.entries.minOf { it.xPos } + SCROLL_PADDING
-        private var MIN_SCROLL_Y = -DungeonTreeNode.entries.maxOf { it.yPos } - SCROLL_PADDING
-        private var MAX_SCROLL_Y = -DungeonTreeNode.entries.minOf { it.yPos } + SCROLL_PADDING
+
+        private val LAYOUT = DungeonTreeSettings.LAYOUT
+        private val MIN_SCROLL_X = -LAYOUT.maxX - SCROLL_PADDING
+        private val MAX_SCROLL_X = -LAYOUT.minX + SCROLL_PADDING
+        private val MIN_SCROLL_Y = -LAYOUT.maxY - SCROLL_PADDING
+        private val MAX_SCROLL_Y = -LAYOUT.minY + SCROLL_PADDING
     }
 
     private var isScrolling = false
@@ -101,7 +103,7 @@ class DungeonTreeScreen(
             val intScrollX = Mth.floor(scrollX)
             val intScrollY = Mth.floor(scrollY)
 
-            hovered = DungeonTreeNode.entries.firstOrNull { isMouseOverNode(it, intScrollX, intScrollY, mouseX, mouseY) }
+            hovered = LAYOUT.nodes.values.firstOrNull { isMouseOverNode(it, intScrollX, intScrollY, mouseX, mouseY) }
             if (hovered != null) hovering = true
         }
 
@@ -180,7 +182,7 @@ class DungeonTreeScreen(
 
         extractConnections(graphics, xOffset, yOffset)
 
-        DungeonTreeNode.entries.forEach { node ->
+        LAYOUT.nodes.values.forEach { node ->
             extractNode(graphics, node, xOffset, yOffset)
         }
     }
@@ -190,7 +192,7 @@ class DungeonTreeScreen(
         xOffset: Int,
         yOffset: Int,
     ) {
-        DungeonTreeSettings.CONNECTIONS.forEach {
+        LAYOUT.connections.forEach {
             val node1 = it.first
             val node2 = it.second
             val x1 = node1.xPos + xOffset
@@ -227,20 +229,20 @@ class DungeonTreeScreen(
         val template = node.template
         val sprite = when (template.type) {
             NodeType.START -> NODE_START
-            NodeType.SMALL -> if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
-            NodeType.BIG -> if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE
+            NodeType.MINOR -> if (active) NODE_SMALL_ACTIVE else NODE_SMALL_INACTIVE
+            NodeType.MAJOR -> if (active) NODE_BIG_ACTIVE else NODE_BIG_INACTIVE
         }
 
         val xPos = node.xPos + xOffset - NODE_SIZE / 2
         val yPos = node.yPos + yOffset - NODE_SIZE / 2
 
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, xPos, yPos, NODE_SIZE, NODE_SIZE)
-        graphics.fakeItem(template.stack, xPos + NODE_ICON_OFFSET, yPos + NODE_ICON_OFFSET)
+        graphics.fakeItem(template.stackProvider(), xPos + NODE_ICON_OFFSET, yPos + NODE_ICON_OFFSET)
     }
 
-    private fun hasPlayerActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || playerDungeonTree.activeNodes.contains(node)
+    private fun hasPlayerActive(node: DungeonTreeNode) = node == LAYOUT.start || playerDungeonTree.activeNodes.contains(node)
 
-    private fun hasLevelActive(node: DungeonTreeNode) = node == DungeonTreeNode.START || levelDungeonTree.activeNodes.contains(node)
+    private fun hasLevelActive(node: DungeonTreeNode) = node == LAYOUT.start || levelDungeonTree.activeNodes.contains(node)
 
     private fun extractPointsText(
         graphics: GuiGraphicsExtractor,
@@ -258,7 +260,7 @@ class DungeonTreeScreen(
         mouseX: Int,
         mouseY: Int,
     ) {
-        if (hovered == DungeonTreeNode.START) return
+        if (hovered == LAYOUT.start) return
 
         graphics.pose().pushMatrix()
         graphics.pose().translate((leftPos + INSIDE_X).toFloat(), (topPos + INSIDE_Y).toFloat())
@@ -286,7 +288,7 @@ class DungeonTreeScreen(
         graphics.disableScissor()
 
         val template = node.template
-        val color = if (template.type == NodeType.BIG) BIG_NODE_NAME_COLOR else SMALL_NODE_NAME_COLOR
+        val color = if (template.type == NodeType.MAJOR) BIG_NODE_NAME_COLOR else SMALL_NODE_NAME_COLOR
         val lore = listOf(template.displayName.copy().withStyle(color)) +
                 template.description.map { line -> line.copy().withStyle(NODE_DESCRIPTION_COLOR) } +
                 template.infoText.map { line -> line.copy().withStyle(NODE_INFO_TEXT_COLOR) }
@@ -327,7 +329,7 @@ class DungeonTreeScreen(
     }
 
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
-        if (hovered == DungeonTreeNode.START) return false
+        if (hovered == LAYOUT.start) return false
         val nodeId = hovered?.id ?: return false
 
         val payload = DungeonTreeClickedPayload(nodeId)
