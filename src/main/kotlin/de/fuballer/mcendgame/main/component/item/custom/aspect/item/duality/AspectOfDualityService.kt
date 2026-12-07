@@ -16,7 +16,7 @@ class AspectOfDualityService {
         cmd.add(EncounterType.SCARRED_ONE)
     }
 
-    @CommandHandler
+    @CommandHandler(priority = 2) // after flat added (ie DungeonTreeNodeService)
     fun on(cmd: CollectScarredOneEffectCountCommand) {
         val aspects = cmd.world.getDungeonAspects()
         if (!aspects.containsKey(AspectItems.ASPECT_OF_DUALITY)) return

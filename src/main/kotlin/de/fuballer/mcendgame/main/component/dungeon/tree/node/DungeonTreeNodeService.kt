@@ -1,16 +1,33 @@
 package de.fuballer.mcendgame.main.component.dungeon.tree.node
 
+import de.fuballer.mcendgame.main.component.custom_attribute.data.CustomAttribute
+import de.fuballer.mcendgame.main.component.custom_attribute.data.DoubleBounds
+import de.fuballer.mcendgame.main.component.custom_attribute.data.DoubleRoll
+import de.fuballer.mcendgame.main.component.custom_attribute.types.CustomAttributeTypes
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.ScarredOneEffectTargetGroup
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.ScarredOneEncounterService
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.ScarredOneEncounterProbabilityCommand
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.TotemEncounterProbabilityCommand
+import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.BanditEntity
 import de.fuballer.mcendgame.main.messaging.dungeon.*
+import de.fuballer.mcendgame.main.messaging.scarred_one.CollectScarredOneEffectCountCommand
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterPreparationCommand
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.getSpawnedByEncounterType
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.addCustomAttribute
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
+import de.maucon.mauconframework.event.EventSubscriber
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import kotlin.random.Random
 
 @Injectable
-object DungeonTreeNodeService {
+class DungeonTreeNodeService(
+    val scarredOneEncounterService: ScarredOneEncounterService,
+) {
     @CommandHandler(priority = 1) // before SigilService, because SigilService uses .getTotalMultiplier()
     fun onDungeonBossCrystalDrop(cmd: DungeonBossCrystalDropCommand) {
         val incCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.BossCrystals }
@@ -98,7 +115,21 @@ object DungeonTreeNodeService {
     }
 
     @CommandHandler
-    fun addSpecialEnemies(cmd: DungeonGenerateEnemiesCommand) {
+    fun increaseScarredOneEncounterProbability(cmd: ScarredOneEncounterProbabilityCommand) {
+        val count = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.IncreasedScarredOneProbability }
+        cmd.increased.add(count * DungeonTreeNodeTemplates.IncreasedScarredOneProbability.INCREASED_SCARRED_ONE_PROBABILITY)
+    }
+
+    @CommandHandler
+    fun addEnemies(cmd: DungeonGenerateEnemiesCommand) {
+        val increasedEnemiesCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.GrowingHorde }
+        val increasedEnemies = increasedEnemiesCount * DungeonTreeNodeTemplates.GrowingHorde.INCREASED_ENEMIES
+        val additionalEnemiesCount = (cmd.spawnPositions.size * increasedEnemies).toInt()
+
+        val shuffledSpawnPositions = cmd.spawnPositions.shuffled()
+        val additionalSpawnPositions = List(additionalEnemiesCount) { index -> shuffledSpawnPositions[index % shuffledSpawnPositions.size] }
+        cmd.spawnPositions.addAll(additionalSpawnPositions)
+
         if (cmd.isEncounter()) return
 
         val eliteProbabilityCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.AdditionalElite }
@@ -119,5 +150,49 @@ object DungeonTreeNodeService {
         val banditProbabilityCount = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.AdditionalBandit }
         val banditCount = (1..banditProbabilityCount).count { Random.nextDouble() <= DungeonTreeNodeTemplates.AdditionalBandit.ADDITIONAL_BANDIT_PROBABILITY }
         cmd.addBandits(banditCount)
+    }
+
+    @CommandHandler(priority = 1) // before multipliers (ie AspectOfDualityService)
+    fun addScarredOnePositiveEffects(cmd: CollectScarredOneEffectCountCommand) {
+        val count = cmd.dungeonTree.activeNodes.count { it.template == DungeonTreeNodeTemplates.SweetenedDeal }
+        cmd.positive += count * DungeonTreeNodeTemplates.SweetenedDeal.ADDITIONAL_POSITIVE_PACT_EFFECTS
+    }
+
+    @EventSubscriber(sync = true)
+    fun freeScarredOne(event: DungeonEnemyDeathEvent) {
+        if (event.isClient) return
+        if (event.enemyEntity !is BanditEntity) return
+
+        val serverLevel = event.world as ServerLevel
+        val tree = serverLevel.getDungeonTree()
+        val count = tree.activeNodes.count { it.template == DungeonTreeNodeTemplates.CaptivesGratitude }
+        val probability = count * DungeonTreeNodeTemplates.CaptivesGratitude.BANDIT_SPAWN_SCARRED_ONE_ON_DEATH_PROBABILITY
+        if (Random.nextDouble() > probability) return
+
+        val entity = scarredOneEncounterService.spawnScarredOne(serverLevel, event.enemyEntity.position())
+        serverLevel.playSound(entity, entity.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1F, 0.75F + 0.15F * Random.nextFloat())
+    }
+
+    @EventSubscriber(sync = true)
+    fun applyAllyBuffs(event: DungeonGeneratedEvent) {
+        val world = event.dungeonWorld
+        val tree = world.getDungeonTree()
+
+        val mightCount = tree.activeNodes.count { it.template == DungeonTreeNodeTemplates.ProfaneMight }
+        val moreDamageRoll = DoubleRoll(DoubleBounds(DungeonTreeNodeTemplates.ProfaneMight.ALLIES_MORE_DAMAGE))
+        repeat(mightCount) { world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE, roll = moreDamageRoll), ScarredOneEffectTargetGroup.ALLIES.predicate) }
+
+        val resolveCount = tree.activeNodes.count { it.template == DungeonTreeNodeTemplates.ProfaneResolve }
+        val moreDamageTakenRoll = DoubleRoll(DoubleBounds(-DungeonTreeNodeTemplates.ProfaneResolve.ALLIES_LESS_DAMAGE_TAKEN))
+        repeat(resolveCount) { world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE_TAKEN, roll = moreDamageTakenRoll), ScarredOneEffectTargetGroup.ALLIES.predicate) }
+    }
+
+    @EventSubscriber(sync = true)
+    fun applyBuffsOnSpecialEnemyKilled(event: DungeonEnemyDeathEvent) {
+        if (event.isClient) return
+
+        if (event.enemyEntity is BanditEntity) {
+
+        }
     }
 }
