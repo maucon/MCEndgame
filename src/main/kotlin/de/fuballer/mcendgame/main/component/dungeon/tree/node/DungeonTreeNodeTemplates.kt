@@ -61,7 +61,7 @@ object DungeonTreeNodeTemplates {
         Component.translatable(NAME_KEY + "totems"),
         Component.translatable(DESC_KEY + "increased_totem_probability", ValueFormats.formatDoubleSigned(IncreasedTotemProbability.INCREASED_TOTEM_PROBABILITY * 100)),
     ) {
-        const val INCREASED_TOTEM_PROBABILITY = 10.35
+        const val INCREASED_TOTEM_PROBABILITY = 0.35
     }
 
     object ExaltedTotem : NodeTemplate(
@@ -209,7 +209,7 @@ object DungeonTreeNodeTemplates {
             ValueFormats.formatDoubleSigned(TotemIncreasedEquipmentDropRate.INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES * 100)
         ),
     ) {
-        const val INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES = 100.0
+        const val INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES = 1.0
     }
 
     object ProfaneResolve : NodeTemplate(
