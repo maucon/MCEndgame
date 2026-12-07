@@ -235,7 +235,7 @@ object DungeonTreeNodeTemplates {
         Component.translatable(DESC_KEY + "magic_find_on_loot_goblin_killed", "%+d".format(LegacyOfGreed.MAGIC_FIND_ON_LOOT_GOBLIN_KILLED)),
         type = NodeType.BIG,
     ) {
-        const val MAGIC_FIND_ON_LOOT_GOBLIN_KILLED = 10
+        const val MAGIC_FIND_ON_LOOT_GOBLIN_KILLED = 15
     }
 
     object FabledGear : NodeTemplate(
