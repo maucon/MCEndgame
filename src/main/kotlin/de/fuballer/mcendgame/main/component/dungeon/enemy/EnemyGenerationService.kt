@@ -4,6 +4,7 @@ import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExt
 import de.fuballer.mcendgame.main.component.dungeon.enemy.equipment.EquipmentGenerationService
 import de.fuballer.mcendgame.main.component.dungeon.enemy.potion_effect.PotionEffectService
 import de.fuballer.mcendgame.main.component.dungeon.generation.data.SpawnPosition
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
 import de.fuballer.mcendgame.main.component.entity.EnemyEquipmentClass
 import de.fuballer.mcendgame.main.component.entity.EntityTypeStats
 import de.fuballer.mcendgame.main.component.entity.custom.CustomEntities
@@ -39,12 +40,12 @@ class EnemyGenerationService(
         enemyTypes: List<RandomOption<EntityTypeStats>>,
         applyMisc: (List<LivingEntity>) -> Unit,
         spawnPositions: List<SpawnPosition>,
-        isEncounter: Boolean = false,
+        encounterType: EncounterType = EncounterType.NONE,
     ): List<LivingEntity> {
         if (enemyTypes.isEmpty()) return emptyList()
 
         val random = Random
-        val generateDungeonEnemiesCommand = DungeonGenerateEnemiesCommand.of(dungeonWorld, spawnPositions.toMutableList(), isEncounter)
+        val generateDungeonEnemiesCommand = DungeonGenerateEnemiesCommand.of(dungeonWorld, spawnPositions.toMutableList(), encounterType)
         val cmd = CommandGateway.apply(generateDungeonEnemiesCommand)
 
         val entities = cmd.spawnPositions.map {
@@ -59,7 +60,7 @@ class EnemyGenerationService(
             )
         }.toMutableList()
 
-        if (!cmd.specialEnemiesDisabled && !isEncounter) entities.addAll(
+        if (!cmd.specialEnemiesDisabled) entities.addAll(
             generateSpecialEnemies(
                 dungeonWorld,
                 seedFirstTime,
@@ -114,15 +115,17 @@ class EnemyGenerationService(
             )
         })
 
-        specialEnemies.addAll(
-            spawnBandits(
-                dungeonWorld,
-                seedFirstTime,
-                level,
-                spawnPositions,
-                random,
+        if (!cmd.isEncounter()) {
+            specialEnemies.addAll(
+                spawnBandits(
+                    dungeonWorld,
+                    seedFirstTime,
+                    level,
+                    spawnPositions,
+                    random,
+                )
             )
-        )
+        }
 
         return specialEnemies
     }

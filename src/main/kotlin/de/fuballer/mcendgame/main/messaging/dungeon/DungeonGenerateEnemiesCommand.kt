@@ -2,6 +2,7 @@ package de.fuballer.mcendgame.main.messaging.dungeon
 
 import de.fuballer.mcendgame.main.component.dungeon.enemy.equipment.EquipmentGenerationSettings
 import de.fuballer.mcendgame.main.component.dungeon.generation.data.SpawnPosition
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
 import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects
@@ -14,7 +15,7 @@ data class DungeonGenerateEnemiesCommand(
     val aspects: Map<AspectItem, Int>,
     val dungeonTree: PlayerDungeonTree = dungeonWorld.getDungeonTree(),
     val spawnPositions: MutableList<SpawnPosition>,
-    val isEncounter: Boolean,
+    val encounterType: EncounterType,
     val eliteSpawnPositions: MutableList<SpawnPosition> = mutableListOf(),
     val lootGoblinSpawnPositions: MutableList<SpawnPosition> = mutableListOf(),
     var increasedUniqueEquipmentProbability: MutableList<Double> = mutableListOf(),
@@ -26,14 +27,16 @@ data class DungeonGenerateEnemiesCommand(
         fun of(
             dungeonWorld: ServerLevel,
             spawnPositions: MutableList<SpawnPosition>,
-            isEncounter: Boolean,
+            encounterType: EncounterType,
         ) = DungeonGenerateEnemiesCommand(
             dungeonWorld,
             dungeonWorld.getDungeonAspects(),
             spawnPositions = spawnPositions,
-            isEncounter = isEncounter,
+            encounterType = encounterType,
         )
     }
 
     fun getUniqueEquipmentProbability() = EquipmentGenerationSettings.getUniqueEquipmentBaseProbability(dungeonWorld.getDungeonLevel()) * (1 + increasedUniqueEquipmentProbability.sum())
+
+    fun isEncounter() = encounterType != EncounterType.NONE
 }

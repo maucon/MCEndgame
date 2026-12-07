@@ -2,12 +2,11 @@ package de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.sig
 
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItems
 import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.key.KeyItem
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossCrystalDropCommand
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEffectsCommand
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGenerateCommand
+import de.fuballer.mcendgame.main.messaging.dungeon.*
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
+import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventSubscriber
@@ -24,12 +23,14 @@ object SigilService {
 
         if (serverLevel.getDungeonAspects().keys.any { it is KeyItem }) return
 
+        val cmd = CommandGateway.apply(DropSigilCommand(serverLevel.getDungeonTree()))
+
         AspectItems.SIGILS.forEach { sigil ->
             if (sigil !is SigilItem) return@forEach
 
             if (dungeonLevel < sigil.minDropLevel) return@forEach
 
-            val dropProbability = sigil.getDropProbability(dungeonLevel)
+            val dropProbability = sigil.getDropProbability(dungeonLevel) * cmd.getMultiplier()
             if (Random.nextDouble() > dropProbability) return@forEach
 
             val stack = sigil.defaultInstance

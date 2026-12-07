@@ -7,8 +7,10 @@ import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encount
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterActivatedEvent
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterCompletedEvent
+import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterPreparationCommand
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemStatueSpawnEnemiesCommand
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.core.BlockPos
@@ -53,6 +55,7 @@ class TotemStatueBlockEntity(
     private var activeTicks = -1
     private var spawnPositions = listOf<BlockPos>()
     private var activeEnemies = mutableListOf<UUID>()
+    private var lucky = false
 
     private data class TotemStatueBlockEntityData(
         val activeTicks: Int = -1,
@@ -113,8 +116,11 @@ class TotemStatueBlockEntity(
     private fun activate(player: Player) {
         val serverWorld = level as? ServerLevel ?: return
         val level = serverWorld.getDungeonLevel()
-        val enemyCount = TotemEncounterSettings.getEnemyCount(level)
-        spawnPositions = getNearbyBlockPos(enemyCount)
+        val baseEnemyCount = TotemEncounterSettings.getEnemyCount(level)
+
+        val cmd = CommandGateway.apply(TotemEncounterPreparationCommand(serverWorld.getDungeonTree(), baseEnemyCount))
+        spawnPositions = getNearbyBlockPos(cmd.enemyCount)
+        lucky = cmd.isLucky
 
         val event = TotemEncounterActivatedEvent(player)
         EventGateway.publish(event)
@@ -181,7 +187,7 @@ class TotemStatueBlockEntity(
 
         world.setBlockAndUpdate(worldPosition, Blocks.AIR.defaultBlockState())
 
-        val stack = TotemEncounterSettings.getTotemReward(world.getDungeonLevel())
+        val stack = TotemEncounterSettings.getTotemReward(world.getDungeonLevel(), lucky)
         val itemEntity = ItemEntity(world, worldPosition.x + 0.5, worldPosition.y + 0.5, worldPosition.z + 0.5, stack)
         RuntimeConfig.SERVER.execute { world.addFreshEntity(itemEntity) }
 

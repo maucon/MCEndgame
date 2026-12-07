@@ -12,6 +12,7 @@ import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectService
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
 import de.fuballer.mcendgame.main.messaging.dungeon.*
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonLevel
+import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonTree
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.di.annotation.Logging
@@ -56,7 +57,8 @@ class DungeonGenerationService(
         val dungeonGeneratingEvent = DungeonGeneratingEvent(player, affectingAspects)
         EventGateway.publish(dungeonGeneratingEvent)
 
-        val dungeonGenerateCommand = DungeonGenerateCommand(playerDungeonLevel, dungeonType.enemyCount, dungeonType.bossCount, affectingAspects)
+        val playerTree = player.getDungeonTree()
+        val dungeonGenerateCommand = DungeonGenerateCommand(playerDungeonLevel, dungeonType.enemyCount, dungeonType.bossCount, affectingAspects, playerTree)
         val (dungeonLevel, enemyCount, bossCount, _) = CommandGateway.apply(dungeonGenerateCommand)
 
         val layoutGenerator = mapType.layoutGeneratorProvider()

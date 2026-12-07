@@ -61,14 +61,14 @@ object DungeonTreeNodeTemplates {
         Component.translatable(NAME_KEY + "totems"),
         Component.translatable(DESC_KEY + "increased_totem_probability", ValueFormats.formatDoubleSigned(IncreasedTotemProbability.INCREASED_TOTEM_PROBABILITY * 100)),
     ) {
-        const val INCREASED_TOTEM_PROBABILITY = 0.25
+        const val INCREASED_TOTEM_PROBABILITY = 10.35
     }
 
     object ExaltedTotem : NodeTemplate(
         CustomBlocks.TOTEM_STATUE.asItem().defaultInstance,
         Component.translatable(NAME_KEY + "exalted_totems"),
         listOf(
-            Component.translatable(DESC_KEY + "exalted_totem_probability", ValueFormats.formatDouble(ExaltedTotem.EXALTED_TOTEM_PROBABILITY * 100)),
+            Component.translatable(DESC_KEY + "exalted_totem_probability", ValueFormats.formatDoubleSigned(ExaltedTotem.EXALTED_TOTEM_PROBABILITY * 100)),
             Component.translatable(DESC_KEY + "exalted_totem_additional_enemies", ExaltedTotem.EXALTED_TOTEM_ENEMY_COUNT),
             Component.translatable(DESC_KEY + "exalted_totem_lucky"),
         ),
@@ -154,7 +154,7 @@ object DungeonTreeNodeTemplates {
         listOf(Component.translatable(DESC_KEY + "sigil_drop_restriction", SigilSettings.getMinDropLevel())),
         type = NodeType.BIG,
     ) {
-        const val INCREASED_BOSS_SIGIL_PROBABILITY = 0.5
+        const val INCREASED_BOSS_SIGIL_PROBABILITY = 0.75
     }
 
     object IncreasedScarredOneProbability : NodeTemplate(
