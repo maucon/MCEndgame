@@ -31,7 +31,7 @@ class DungeonDeviceRenderer(
         breakProgress: CrumblingOverlay?
     ) {
         super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress)
-        state.animationTime = blockEntity.animationTime + partialTicks
+        state.animationTime = blockEntity.animationTime + blockEntity.animationSpeed * partialTicks
     }
 
     override fun submit(

@@ -9,10 +9,13 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.BaseEntityBlock
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.block.state.StateDefinition
+import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.phys.BlockHitResult
 
 class DungeonDeviceBlock(
@@ -20,6 +23,13 @@ class DungeonDeviceBlock(
 ) : BaseEntityBlock(settings) {
     companion object {
         const val ID = "dungeon_device"
+
+        val ACTIVE_PORTALS = IntegerProperty.create("active_portals", 0, 6)
+    }
+
+    override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
+        super.createBlockStateDefinition(builder)
+        builder.add(ACTIVE_PORTALS)
     }
 
     override fun useWithoutItem(state: BlockState, world: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
@@ -62,13 +72,18 @@ class DungeonDeviceBlock(
     override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = DungeonDeviceBlockEntity(pos, state)
 
     override fun <T : BlockEntity> getTicker(
-        world: Level,
+        level: Level,
         state: BlockState,
         type: BlockEntityType<T>,
     ): BlockEntityTicker<T>? {
-        if(!world.isClientSide) return null
-        return createTickerHelper(type, CustomBlockEntityTypes.DUNGEON_DEVICE) { level, pos, _, device ->
-            device.tick(level, pos)
+        if (level.isClientSide) {
+            return createTickerHelper(type, CustomBlockEntityTypes.DUNGEON_DEVICE) { _, _, _, device ->
+                device.tickClient()
+            }
+        }
+
+        return createTickerHelper(type, CustomBlockEntityTypes.DUNGEON_DEVICE) { _, _, _, device ->
+            device.tickServer()
         }
     }
 }

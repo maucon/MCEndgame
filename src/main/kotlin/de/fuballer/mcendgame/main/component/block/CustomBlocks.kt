@@ -22,7 +22,7 @@ object CustomBlocks {
             .explosionResistance(1200F)
             .destroyTime(10F)
             .requiresCorrectToolForDrops()
-            .lightLevel { 10 } // TODO change based on if portals are open
+            .lightLevel { state -> 8 + state.getValue(DungeonDeviceBlock.ACTIVE_PORTALS) }
             .noOcclusion(),
         CustomBlockItemIds.DUNGEON_DEVICE,
     )

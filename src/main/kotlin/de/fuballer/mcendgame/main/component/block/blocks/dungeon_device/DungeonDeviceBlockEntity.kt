@@ -2,6 +2,7 @@ package de.fuballer.mcendgame.main.component.block.blocks.dungeon_device
 
 import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
 import de.fuballer.mcendgame.main.component.block.blocks.dungeon_device.networking.DungeonDevicePayload
+import de.fuballer.mcendgame.main.component.particle.DungeonDevicePortalParticleEffect
 import de.fuballer.mcendgame.main.component.portal.PortalEntity
 import de.fuballer.mcendgame.main.functional.inventory.ImplementedInventory
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonLevel
@@ -21,7 +22,6 @@ import net.minecraft.world.entity.EntityReference
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
@@ -38,6 +38,7 @@ class DungeonDeviceBlockEntity(
 
     private var portals: MutableSet<EntityReference<PortalEntity>> = mutableSetOf()
     var animationTime = 0.0F
+    var animationSpeed = 1.0F
 
     fun setPortals(portals: MutableSet<EntityReference<PortalEntity>>) {
         this.portals = portals
@@ -78,17 +79,37 @@ class DungeonDeviceBlockEntity(
         view.store(PORTALS_KEY, UUIDUtil.CODEC.listOf(), portals.map { it.uuid })
     }
 
-    fun tick(
-        level: Level,
-        pos: BlockPos,
-    ) {
-        if (level.gameTime % 10 != 0L) {
-            return
+    fun tickClient() {
+        val level = level ?: return
+        if (level.gameTime % 10 == 5L) {
+            animationSpeed = 1F + 0.2F * portals.count { it.getEntity(level, PortalEntity::class.java) != null }
         }
-        val activePortals = portals.mapNotNull {
-            it.getEntity(level, PortalEntity::class.java)
-        }.size
+        animationTime += animationSpeed
 
-        animationTime += 1F * activePortals // TODO find meaningful values
+        portals.forEach { portalReference ->
+            if (level.gameTime % 5 != 0L) return@forEach
+            val portalEntity = portalReference.getEntity(level, PortalEntity::class.java) ?: return@forEach
+
+            level.addParticle(
+                DungeonDevicePortalParticleEffect(portalEntity.uuid, 50),
+                worldPosition.x + 0.5,
+                worldPosition.y + 0.5,
+                worldPosition.z + 0.5,
+                0.0,
+                0.0,
+                0.0,
+            )
+        }
+    }
+
+    fun tickServer() {
+        val level = level ?: return
+        if (level.gameTime % 10 != 5L) return
+
+        val currentState = blockState
+        val activePortalCount = portals.count { it.getEntity(level, PortalEntity::class.java) != null }
+        if (currentState.getValue(DungeonDeviceBlock.ACTIVE_PORTALS) == activePortalCount) return
+
+        level.setBlock(worldPosition, currentState.setValue(DungeonDeviceBlock.ACTIVE_PORTALS, activePortalCount), 3)
     }
 }
