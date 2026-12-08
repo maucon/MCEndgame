@@ -4,6 +4,9 @@ import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
+import net.minecraft.util.RandomSource
 import net.minecraft.world.Containers
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
@@ -17,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.phys.BlockHitResult
+import kotlin.random.Random
 
 class DungeonDeviceBlock(
     settings: Properties
@@ -70,6 +74,16 @@ class DungeonDeviceBlock(
     }
 
     override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = DungeonDeviceBlockEntity(pos, state)
+
+    override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
+        super.animateTick(state, level, pos, random)
+
+        val activePortals = state.getValue(ACTIVE_PORTALS)
+        val probabilityFactor = 1 + 0.15 * activePortals
+        val volumeFactor = 1F + 0.05F * activePortals
+        if (Random.nextDouble() < 0.1 * probabilityFactor) level.playLocalSound(pos, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0f * volumeFactor, 1.0f, false)
+        if (Random.nextDouble() < 0.1 * probabilityFactor) level.playLocalSound(pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.5f * volumeFactor, 1.0f, false)
+    }
 
     override fun <T : BlockEntity> getTicker(
         level: Level,

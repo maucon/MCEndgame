@@ -32,6 +32,7 @@ class DungeonDeviceModel(
     ) {
         poseStack.pushPose()
         poseStack.translate(0.5f, 0.5f, 0.5f)
+        poseStack.scale(-1.0F, -1.0F, 1.0F)
 
         val frameRenderType = RenderTypes.entityTranslucent(FRAME_TEXTURE)
         submitNodeCollector.submitModelPart(frame, poseStack, frameRenderType, lightCoords, OverlayTexture.NO_OVERLAY, null, -1)

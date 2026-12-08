@@ -17,6 +17,8 @@ import net.minecraft.network.protocol.Packet
 import net.minecraft.network.protocol.game.ClientGamePacketListener
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.ContainerHelper
 import net.minecraft.world.entity.EntityReference
 import net.minecraft.world.entity.player.Inventory
@@ -26,6 +28,7 @@ import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
+import kotlin.random.Random
 
 private val TITLE = Component.translatable("container.mcendgame.dungeon_device.title")
 private const val PORTALS_KEY = "portals"
@@ -86,12 +89,12 @@ class DungeonDeviceBlockEntity(
         }
         animationTime += animationSpeed
 
-        portals.forEach { portalReference ->
+        val activePortals = portals.mapNotNull { it.getEntity(level, PortalEntity::class.java) }
+        activePortals.forEach { portal ->
             if (level.gameTime % 5 != 0L) return@forEach
-            val portalEntity = portalReference.getEntity(level, PortalEntity::class.java) ?: return@forEach
 
             level.addParticle(
-                DungeonDevicePortalParticleEffect(portalEntity.uuid, 50),
+                DungeonDevicePortalParticleEffect(portal.uuid, 50),
                 worldPosition.x + 0.5,
                 worldPosition.y + 0.5,
                 worldPosition.z + 0.5,
