@@ -45,13 +45,13 @@ class LootService {
         val serverWorld = event.world as? ServerLevel ?: return
         val enemyEntity = event.enemyEntity
 
+        if (enemyEntity.isElite()) dropEliteLoot(serverWorld, enemyEntity)
         if (enemyEntity.isDungeonBoss()) return
+
         if (enemyEntity is BanditEntity) {
             dropBanditLoot(serverWorld, enemyEntity)
             return
         }
-
-        if (enemyEntity.isElite()) dropEliteLoot(serverWorld, enemyEntity)
 
         val cmd = CommandGateway.apply(DungeonEnemyDropEquipmentCommand(enemyEntity, serverWorld.getDungeonTree()))
 

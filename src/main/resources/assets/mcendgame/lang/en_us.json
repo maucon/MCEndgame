@@ -596,7 +596,7 @@
   "mcendgame.dungeon_tree.name.totem_guard": "Totem Guard",
   "mcendgame.dungeon_tree.desc.totem_additional_elite": "Totems spawn an additional Elite",
   "mcendgame.dungeon_tree.name.endless_evil": "Endless Evil",
-  "mcendgame.dungeon_tree.desc.elite_spawn_elite_on_death_probability": "Elites have a %s%% chance to spawn an Elite on death",
+  "mcendgame.dungeon_tree.desc.elite_spawn_elite_on_death_probability": "Elites have %s%% chance to spawn an Elite on death",
   "mcendgame.dungeon_tree.name.unleashed_power": "Unleashed Power",
   "mcendgame.dungeon_tree.desc.killing_bosses_enhances_all_enemies": "Killing Bosses enhances all Enemies instead",
   "mcendgame.dungeon_tree.desc.enhance": "Enhance:",

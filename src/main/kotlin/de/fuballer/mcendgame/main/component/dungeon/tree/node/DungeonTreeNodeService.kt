@@ -331,4 +331,12 @@ class DungeonTreeNodeService(
             cmd.message = DungeonTreeNodeTemplates.UnleashedPower.ENHANCES_ENEMIES_MESSAGE
         }
     }
+
+    @CommandHandler
+    fun setBossEliteProbability(cmd: DungeonBossGenerateCommand) {
+        val tree = cmd.dungeonTree
+        tree.ifActive(DungeonTreeNodeTemplates.BiggerThreats) {
+            cmd.eliteProbability += it * DungeonTreeNodeTemplates.BiggerThreats.BOSS_ELITE_PROBABILITY
+        }
+    }
 }

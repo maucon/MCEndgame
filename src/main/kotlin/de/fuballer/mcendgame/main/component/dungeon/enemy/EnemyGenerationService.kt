@@ -158,10 +158,7 @@ class EnemyGenerationService(
 
         val isElite = !generateEnemiesCommand.specialEnemiesDisabled
                 && (isForcedElite || (seedFirstTime && EnemyGenerationSettings.randomElite(random)))
-        if (isElite) {
-            enemyEntity.setElite()
-            applyEliteEffects(enemyEntity)
-        }
+        if (isElite) applyEliteEffects(enemyEntity)
 
         setScale(enemyEntity, type, isElite, random)
 
@@ -182,7 +179,9 @@ class EnemyGenerationService(
         return enemyEntity
     }
 
-    private fun applyEliteEffects(entity: Mob): Boolean {
+    fun applyEliteEffects(entity: Mob): Boolean {
+        entity.setElite()
+
         val healthAttributeInstance = entity.getAttribute(Attributes.MAX_HEALTH)
         val newMaxHealth = healthAttributeInstance?.baseValue!! * EnemyGenerationSettings.ELITE_HEALTH_FACTOR
         healthAttributeInstance.baseValue = newMaxHealth
@@ -192,7 +191,7 @@ class EnemyGenerationService(
         return true
     }
 
-    private fun setScale(
+    fun setScale(
         entity: Mob,
         type: EntityTypeStats,
         isElite: Boolean,

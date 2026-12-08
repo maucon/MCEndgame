@@ -37,7 +37,7 @@ object DungeonTreeNodeTemplates {
     }
 
     object EndlessEvil : NodeTemplate("endless_evil", { Items.WITHER_SKELETON_SKULL.defaultInstance }, NodeType.MAJOR, descriptionProvider = {
-        listOf(desc("elite_spawn_elite_on_death_probability", pct(EndlessEvil.ELITE_SPAWN_ELITE_ON_DEATH_PROBABILITY)))
+        listOf(desc("elite_spawn_elite_on_death_probability", pctSigned(EndlessEvil.ELITE_SPAWN_ELITE_ON_DEATH_PROBABILITY)))
     }) {
         const val ELITE_SPAWN_ELITE_ON_DEATH_PROBABILITY = 0.3
     }
