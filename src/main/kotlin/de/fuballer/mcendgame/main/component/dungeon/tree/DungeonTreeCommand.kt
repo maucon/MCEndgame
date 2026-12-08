@@ -9,7 +9,7 @@ import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 
 @Injectable
-class KillerCommand(
+class DungeonTreeCommand(
     private val dungeonTreeService: DungeonTreeService,
 ) {
     companion object {

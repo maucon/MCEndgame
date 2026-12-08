@@ -105,8 +105,7 @@
   "item.mcendgame.aspect.description.ancestors": "Dungeon contains an additional Totem Encounter",
   "item.mcendgame.aspect.description.outlaws": "Dungeon contains %s additional Bandits",
   "item.mcendgame.aspect.description.kin": "Bandits appear in Pairs",
-  "item.mcendgame.aspect.key.description.disable_aspects": "Aspects are disabled",
-  "item.mcendgame.aspect.key.description.disable_dungeon_tree": "Dungeon Tree is disabled",
+  "item.mcendgame.aspect.key.description.dungeon_unmodifiable": "Dungeon can not be modified",
   "item.mcendgame.aspect.key.sigil.description.dungeon_type": "Grants access to the ",
   "item.mcendgame.aspect.key.sigil.description.min_dungeon_level": "Dungeon is at least Level %s",
 
@@ -217,6 +216,7 @@
   "container.mcendgame.dungeon_device.enemy_attributes": "Enemy Attributes",
   "container.mcendgame.dungeon_device.boss_attributes": "Boss Attributes",
   "container.mcendgame.dungeon_device.bandit_attributes": "Bandit Attributes",
+  "container.mcendgame.dungeon_device.dungeon_tree_tooltip": "Dungeon Tree",
   "container.mcendgame.dungeon_device.totems_tooltip": "Dungeon Totems",
   "container.mcendgame.dungeon_device.filter_tooltip": "Dungeon Filter",
   "container.mcendgame.dungeon_device.killer_tooltip": "Latest Killer",
