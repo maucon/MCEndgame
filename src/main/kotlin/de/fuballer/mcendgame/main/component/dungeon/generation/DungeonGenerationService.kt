@@ -6,6 +6,7 @@ import de.fuballer.mcendgame.main.component.dungeon.enemy.boss.BossGenerationSer
 import de.fuballer.mcendgame.main.component.dungeon.generation.builder.DungeonBuilderService
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.DungeonEncounterGenerationService
 import de.fuballer.mcendgame.main.component.dungeon.seed.DungeonSeedService
+import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
 import de.fuballer.mcendgame.main.component.dungeon.world.DungeonWorldService
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectService
@@ -57,7 +58,9 @@ class DungeonGenerationService(
         val dungeonGeneratingEvent = DungeonGeneratingEvent(player, affectingAspects)
         EventGateway.publish(dungeonGeneratingEvent)
 
-        val playerTree = player.getDungeonTree()
+        val affectedByTreeCmd = CommandGateway.apply(DungeonAffectedByDungeonTreeCommand(affectingAspects))
+        val playerTree = if (affectedByTreeCmd.affected) player.getDungeonTree() else PlayerDungeonTree()
+
         val dungeonGenerateCommand = DungeonGenerateCommand(playerDungeonLevel, dungeonType.enemyCount, dungeonType.bossCount, affectingAspects, playerTree)
         val (dungeonLevel, enemyCount, bossCount, _) = CommandGateway.apply(dungeonGenerateCommand)
 
@@ -65,7 +68,7 @@ class DungeonGenerationService(
         val layout = layoutGenerator.generateDungeon(random, dungeonLevel, bossCount, enemyCount)
 
         RuntimeConfig.SERVER.execute {
-            val dungeonWorld = dungeonWorldService.create(dungeonLevel, player, seed, affectingAspects, dungeonType, dungeonDeviceGlobalPos)
+            val dungeonWorld = dungeonWorldService.create(dungeonLevel, player, seed, affectingAspects, playerTree, dungeonType, dungeonDeviceGlobalPos)
 
             dungeonBuilderService.build(dungeonWorld, layout.rooms)
             dungeonEncounterGenerationService.generate(dungeonWorld, playerSeed, dungeonLevel, layout.encounterLocations, layout.startEncounterLocations, affectingAspects, random)

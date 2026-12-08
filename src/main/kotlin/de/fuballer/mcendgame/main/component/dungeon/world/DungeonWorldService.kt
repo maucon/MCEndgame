@@ -1,5 +1,6 @@
 package de.fuballer.mcendgame.main.component.dungeon.world
 
+import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
 import de.fuballer.mcendgame.main.component.dungeon.type.DungeonType
 import de.fuballer.mcendgame.main.component.dungeon.world.db.DungeonWorldEntity
 import de.fuballer.mcendgame.main.component.dungeon.world.db.DungeonWorldRepository
@@ -9,7 +10,6 @@ import de.fuballer.mcendgame.main.functional.scheduler.Scheduler
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonWorldClosedEvent
 import de.fuballer.mcendgame.main.messaging.server.ServerStartedEvent
 import de.fuballer.mcendgame.main.messaging.server.ServerStoppingEvent
-import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonTree
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setCreationTime
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonAspects
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonExitPos
@@ -51,6 +51,7 @@ class DungeonWorldService(
         opener: Player,
         dungeonSeed: Long,
         affectingAspects: Map<AspectItem, Int>,
+        dungeonTree: PlayerDungeonTree,
         dungeonType: DungeonType,
         dungeonExitPos: GlobalPos,
         training: Boolean = false,
@@ -60,11 +61,11 @@ class DungeonWorldService(
             .asLevel()
 
         dungeonWorld.setDungeonSeed(dungeonSeed)
-        dungeonWorld.setDungeonTree(opener.getDungeonTree().copy())
         dungeonWorld.setDungeonLevel(dungeonLevel)
         dungeonWorld.setCreationTime(dungeonWorld.gameTime)
         dungeonWorld.setOpener(opener)
         dungeonWorld.setDungeonAspects(affectingAspects)
+        dungeonWorld.setDungeonTree(dungeonTree)
         dungeonWorld.setDungeonType(dungeonType)
         dungeonWorld.setDungeonExitPos(dungeonExitPos)
         if (training) dungeonWorld.setTrainingDungeon()
@@ -78,7 +79,7 @@ class DungeonWorldService(
     fun createTraining(
         opener: Player,
         dungeonExitPos: GlobalPos,
-    ) = create(1, opener, 0L, mapOf(), DungeonType.TRAINING, dungeonExitPos, training = true)
+    ) = create(1, opener, 0L, mapOf(), PlayerDungeonTree(), DungeonType.TRAINING, dungeonExitPos, training = true)
 
     private fun deleteEmptyWorlds() {
         log.info("Checking for empty worlds")
