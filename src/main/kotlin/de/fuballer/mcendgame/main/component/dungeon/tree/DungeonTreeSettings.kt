@@ -1,6 +1,8 @@
 package de.fuballer.mcendgame.main.component.dungeon.tree
 
+import de.fuballer.mcendgame.main.component.advancement.AdvancementEvent
 import de.fuballer.mcendgame.main.component.dungeon.tree.node.DungeonTreeNodeTemplates
+import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 
 object DungeonTreeSettings {
     val LAYOUT = dungeonTree {
@@ -75,4 +77,9 @@ object DungeonTreeSettings {
 
         node("blessed_armaments", DungeonTreeNodeTemplates.BlessedArmaments, -120, 120, goblins3, totemEquip3)
     }
+
+    val ADVANCEMENT_SKILL_POINTS = mapOf(
+        IdentifierUtil.default("beastweaver") to 3,
+        IdentifierUtil.default("demonkin") to 3,
+    )
 }

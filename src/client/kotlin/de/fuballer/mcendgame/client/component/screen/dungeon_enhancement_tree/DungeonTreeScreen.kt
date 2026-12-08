@@ -43,6 +43,8 @@ class DungeonTreeScreen(
         private val NODE_DESCRIPTION_COLOR = ChatFormatting.GRAY
         private val NODE_INFO_TEXT_COLOR = ChatFormatting.DARK_GRAY
 
+        private const val POINTS_TEXT_COLOR = -1
+
         private const val WINDOW_WIDTH = 378
         private const val WINDOW_HEIGHT = 210
 
@@ -247,7 +249,7 @@ class DungeonTreeScreen(
     private fun extractPointsText(
         graphics: GuiGraphicsExtractor,
     ) {
-        graphics.text(font, pointsText, pointsX, pointsY, -12566464, false)
+        graphics.text(font, pointsText, pointsX, pointsY, POINTS_TEXT_COLOR, false)
     }
 
     private fun extractWindow(graphics: GuiGraphicsExtractor) {

@@ -14,7 +14,7 @@ private const val DUNGEON_TREE_NBT = "PlayerDungeonTree"
 
 data class PlayerDungeonTree(
     var unlockedPoints: Int = 0,
-    val activeNodes: MutableSet<DungeonTreeNode> = mutableSetOf(DungeonTreeSettings.LAYOUT.start),
+    val activeNodes: MutableSet<DungeonTreeNode> = mutableSetOf(),
 ) {
     companion object {
         val PACKET_CODEC: StreamCodec<RegistryFriendlyByteBuf, PlayerDungeonTree> =

@@ -17,8 +17,24 @@ class DungeonTreeService {
         commandExecutor: Player,
     ): Boolean {
         val player = commandExecutor as? ServerPlayer ?: return false
-        sendTree(player, player.getDungeonTree())
+        val tree = player.getDungeonTree()
+        updateUnlockedPoints(player, tree)
+        sendTree(player, tree)
         return true
+    }
+
+    private fun updateUnlockedPoints(
+        player: ServerPlayer,
+        tree: PlayerDungeonTree,
+    ) {
+        val serverAdvancements = player.level().server.advancements
+        tree.unlockedPoints = DungeonTreeSettings.ADVANCEMENT_SKILL_POINTS.map { (id, points) ->
+            val advancement = serverAdvancements.get(id) ?: return@map 0
+            val progress = player.advancements.getOrStartProgress(advancement)
+            if (progress.isDone) points else 0
+        }.sum()
+
+        if (tree.unlockedPoints < tree.activeNodes.count()) tree.activeNodes.clear()
     }
 
     private fun sendTree(player: ServerPlayer, playerTree: PlayerDungeonTree) {
@@ -36,7 +52,6 @@ class DungeonTreeService {
         val clickedNode = layout.fromId(nodeId) ?: return
         if (clickedNode == layout.start) return
 
-        // TODO point limit checks
         if (playerTree.isActive(clickedNode)) {
             if (canDeactivate(playerTree, clickedNode)) playerTree.deactivate(clickedNode)
             else return
@@ -51,7 +66,7 @@ class DungeonTreeService {
     private fun canActivate(
         playerTree: PlayerDungeonTree,
         node: DungeonTreeNode,
-    ) = layout.neighbors[node].orEmpty().any { it == layout.start || playerTree.isActive(it) }
+    ) = playerTree.activeNodes.size < playerTree.unlockedPoints && layout.neighbors[node].orEmpty().any { it == layout.start || playerTree.isActive(it) }
 
     private fun canDeactivate(
         playerTree: PlayerDungeonTree,
