@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider
 import net.minecraft.advancements.Advancement
 import net.minecraft.advancements.AdvancementHolder
+import net.minecraft.advancements.AdvancementRequirements
 import net.minecraft.advancements.AdvancementType
 import net.minecraft.advancements.predicates.ItemPredicate
 import net.minecraft.advancements.triggers.*
@@ -73,7 +74,7 @@ class CustomAdvancementProvider(
         val obtainNetherStar = save(
             consumer,
             "obtain_nether_star",
-            child(root, "obtain_nether_star", Items.NETHER_STAR, AdvancementType.TASK, hidden = true)
+            child(root, "obtain_nether_star", Items.NETHER_STAR, AdvancementType.TASK)
                 .addCriterion("obtain_nether_star", inventoryHas(Items.NETHER_STAR))
         )
 
@@ -87,7 +88,7 @@ class CustomAdvancementProvider(
         val enterDungeon = save(
             consumer,
             "enter_dungeon",
-            child(craftDungeonDevice, "enter_dungeon", Items.ENDER_EYE, AdvancementType.TASK, hidden = true)
+            child(craftDungeonDevice, "enter_dungeon", Items.ENDER_EYE, AdvancementType.TASK)
                 .addCriterion("join_dungeon", custom(AdvancementEvent.JOIN_DUNGEON))
         )
 
@@ -311,6 +312,8 @@ class CustomAdvancementProvider(
         id: String,
         builder: Advancement.Builder,
     ): AdvancementHolder {
+        builder.addCriterion("hacking", PlayerTrigger.TriggerInstance.tick())
+        builder.requirements(AdvancementRequirements.Strategy.OR)
         return builder.build(IdentifierUtil.default(id)).also { consumer.accept(it) }
     }
 }
