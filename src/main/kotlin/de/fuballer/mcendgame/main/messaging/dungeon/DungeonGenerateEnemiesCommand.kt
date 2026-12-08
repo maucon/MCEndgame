@@ -21,6 +21,7 @@ data class DungeonGenerateEnemiesCommand(
     var increasedUniqueEquipmentProbability: MutableList<Double> = mutableListOf(),
     var lootGoblinLuckyAttributes: Boolean = false,
     var additionalAttributeProbabilities: MutableList<Double> = mutableListOf(),
+    var upgradeBaseMaterialProbability: Double = 0.0,
     var specialEnemiesDisabled: Boolean = false,
 ) {
     companion object {

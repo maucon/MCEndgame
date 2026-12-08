@@ -85,6 +85,13 @@ class DungeonTreeNodeService(
     // ---------- generation ----------
 
     @CommandHandler
+    fun upgradeBaseMaterial(cmd: DungeonGenerateEnemiesCommand) {
+        val count = cmd.dungeonTree.count(DungeonTreeNodeTemplates.BlessedArmaments)
+        if (count == 0) return
+        cmd.upgradeBaseMaterialProbability += count * DungeonTreeNodeTemplates.BlessedArmaments.EQUIPMENT_MATERIAL_UPGRADE_PROBABILITY
+    }
+
+    @CommandHandler
     fun addBossCount(cmd: DungeonGenerateCommand) {
         cmd.bossCount += cmd.dungeonTree.count(DungeonTreeNodeTemplates.GreaterOpposition)
     }
