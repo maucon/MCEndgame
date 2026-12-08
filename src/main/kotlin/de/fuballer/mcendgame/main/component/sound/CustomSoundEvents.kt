@@ -20,6 +20,10 @@ object CustomSoundEvents {
     val BEASTWEAVER_GROVE_MUSIC_ENTRY: Holder<SoundEvent> = Holder.direct(BEASTWEAVER_GROVE_MUSIC)
     val BEASTWEAVER_GROVE_MUSIC_SOUND = Music(BEASTWEAVER_GROVE_MUSIC_ENTRY, 0, 0, true)
 
+    val BURNING_CATHEDRAL_MUSIC = RegistryUtil.registerSoundEvent("burning_cathedral_music")
+    val BURNING_CATHEDRAL_MUSIC_ENTRY: Holder<SoundEvent> = Holder.direct(BURNING_CATHEDRAL_MUSIC)
+    val BURNING_CATHEDRAL_MUSIC_SOUND = Music(BURNING_CATHEDRAL_MUSIC_ENTRY, 0, 0, true)
+
     val WOLF_HOWL = RegistryUtil.registerSoundEvent("entity.wolf_howl")
     val WOLF_HOWL_ENTRY: Holder<SoundEvent> = Holder.direct(WOLF_HOWL)
 }

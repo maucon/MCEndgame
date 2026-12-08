@@ -94,4 +94,5 @@ object CustomBiomes {
         .modifyAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, ListModifier.append(), AmbientParticle.of(ParticleTypes.CRIMSON_SPORE, 0.025F))
         .generationSettings(BiomeGenerationSettings.PlainBuilder().build())
         .mobSpawnSettings(MobSpawnSettings.Builder().build())
+        .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, BackgroundMusic(CustomSoundEvents.BURNING_CATHEDRAL_MUSIC_SOUND))
 }
