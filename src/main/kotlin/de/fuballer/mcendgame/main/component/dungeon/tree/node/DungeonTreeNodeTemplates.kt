@@ -1,10 +1,14 @@
 package de.fuballer.mcendgame.main.component.dungeon.tree.node
 
 import de.fuballer.mcendgame.main.component.block.CustomBlocks
+import de.fuballer.mcendgame.main.component.dungeon.enemy.boss.DungeonBossSettings
+import de.fuballer.mcendgame.main.component.dungeon.enemy.boss.DungeonBossSettings.BOSS_KILLED_MESSAGE_PREFIX
 import de.fuballer.mcendgame.main.component.item.custom.armor.CustomArmorItems
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItems
 import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.sigil.SigilSettings
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItems
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
 import net.minecraft.world.item.Items
 
 object DungeonTreeNodeTemplates {
@@ -187,9 +191,23 @@ object DungeonTreeNodeTemplates {
         const val LESS_DAMAGE_TAKEN_ON_BOSS_KILLED = 0.06
     }
 
-    object UnleashedPower : NodeTemplate("unleashed_power", { Items.NETHER_STAR.defaultInstance }, NodeType.MAJOR, descriptionProvider = {
-        listOf(desc("killing_bosses_empowers_all_enemies"))
-    })
+    object UnleashedPower : NodeTemplate(
+        "unleashed_power", { Items.NETHER_STAR.defaultInstance }, NodeType.MAJOR,
+        descriptionProvider = { listOf(desc("killing_bosses_enhances_all_enemies")) },
+        infoProvider = {
+            listOf(
+                desc("enhance"),
+                desc("enhance_more_damage", pct(DungeonBossSettings.MORE_DAMAGE_PER_KILLED_BOSS)),
+                desc("enhance_less_damage_taken", pct(DungeonBossSettings.LESS_DAMAGE_TAKEN_PER_KILLED_BOSS)),
+                desc("enhance_increased_loot", pctSigned(DungeonBossSettings.INCREASED_LOOT_PER_KILLED_BOSS)),
+            )
+        },
+    ) {
+        val ENHANCES_ENEMIES_MESSAGE = BOSS_KILLED_MESSAGE_PREFIX.copy().append(
+            Component.translatable("text.mcendgame.dungeon.remaining_enemies_enhanced")
+                .withStyle { style -> style.withBold(false).withColor(ChatFormatting.AQUA) }
+        )
+    }
 
     object TotemThief : NodeTemplate("totem_thief", { Items.GOLDEN_CHESTPLATE.defaultInstance }, NodeType.MAJOR, descriptionProvider = {
         listOf(desc("totem_additional_loot_goblin"))

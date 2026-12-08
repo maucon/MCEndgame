@@ -40,6 +40,7 @@ class DungeonTreeNodeService(
     private val enemyGenerationService: EnemyGenerationService,
 ) {
     private val allies = ScarredOneEffectTargetGroup.ALLIES.predicate
+    private val enemies = ScarredOneEffectTargetGroup.ENEMIES.predicate
     private val bandits: Predicate<LivingEntity> = { it is BanditEntity }
 
     // ---------- loot ----------
@@ -312,6 +313,22 @@ class DungeonTreeNodeService(
                 world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE, roll = moreDamage), bandits)
                 world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE_TAKEN, roll = moreDamageTaken), bandits)
             }
+        }
+    }
+
+    @CommandHandler
+    fun applyBossKillEnhance(cmd: EnhanceDungeonOnBossDeathCommand) {
+        val tree = cmd.dungeonTree
+        tree.ifActive(DungeonTreeNodeTemplates.UnleashedPower) {
+            cmd.affected = enemies
+        }
+    }
+
+    @CommandHandler
+    fun changeEnhanceMessage(cmd: DungeonBossKilledMessageCommand) {
+        val tree = cmd.dungeonTree
+        tree.ifActive(DungeonTreeNodeTemplates.UnleashedPower) {
+            cmd.message = DungeonTreeNodeTemplates.UnleashedPower.ENHANCES_ENEMIES_MESSAGE
         }
     }
 }
