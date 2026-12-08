@@ -30,6 +30,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
+import net.minecraft.world.entity.LivingEntity
+import java.util.function.Predicate
 import kotlin.random.Random
 
 @Injectable
@@ -38,6 +40,7 @@ class DungeonTreeNodeService(
     private val enemyGenerationService: EnemyGenerationService,
 ) {
     private val allies = ScarredOneEffectTargetGroup.ALLIES.predicate
+    private val bandits: Predicate<LivingEntity> = { it is BanditEntity }
 
     // ---------- loot ----------
 
@@ -49,6 +52,14 @@ class DungeonTreeNodeService(
         }
         tree.ifActive(DungeonTreeNodeTemplates.DuplicateBossCrystals) {
             cmd.duplicateProbability += it * DungeonTreeNodeTemplates.DuplicateBossCrystals.DUPLICATE_BOSS_CRYSTALS_PROBABILITY
+        }
+    }
+
+    @CommandHandler(priority = 1)
+    fun onBanditCrystalDrop(cmd: BanditCrystalDropCommand) {
+        val tree = cmd.dungeonTree
+        tree.ifActive(DungeonTreeNodeTemplates.RuthlessOutlaws) {
+            cmd.duplicateProbability += it * DungeonTreeNodeTemplates.RuthlessOutlaws.DUPLICATE_BANDIT_CRYSTALS_PROBABILITY
         }
     }
 
@@ -86,9 +97,10 @@ class DungeonTreeNodeService(
 
     @CommandHandler
     fun upgradeBaseMaterial(cmd: DungeonGenerateEnemiesCommand) {
-        val count = cmd.dungeonTree.count(DungeonTreeNodeTemplates.BlessedArmaments)
-        if (count == 0) return
-        cmd.upgradeBaseMaterialProbability += count * DungeonTreeNodeTemplates.BlessedArmaments.EQUIPMENT_MATERIAL_UPGRADE_PROBABILITY
+        val tree = cmd.dungeonTree
+        tree.ifActive(DungeonTreeNodeTemplates.BlessedArmaments) {
+            cmd.upgradeBaseMaterialProbability += it * DungeonTreeNodeTemplates.BlessedArmaments.EQUIPMENT_MATERIAL_UPGRADE_PROBABILITY
+        }
     }
 
     @CommandHandler
@@ -142,21 +154,22 @@ class DungeonTreeNodeService(
         if (!enemy.isElite()) return
 
         val level = event.world as ServerLevel
-        val count = level.getDungeonTree().count(DungeonTreeNodeTemplates.EndlessEvil)
-        if (count == 0) return
-        if (Random.nextDouble() > count * DungeonTreeNodeTemplates.EndlessEvil.ELITE_SPAWN_ELITE_ON_DEATH_PROBABILITY) return
+        val tree = level.getDungeonTree()
+        tree.ifActive(DungeonTreeNodeTemplates.EndlessEvil) { count ->
+            if (Random.nextDouble() > count * DungeonTreeNodeTemplates.EndlessEvil.ELITE_SPAWN_ELITE_ON_DEATH_PROBABILITY) return@ifActive
 
-        val dungeonType = level.getDungeonType()
-        val spawnPositions = listOf(SpawnPosition(BlockPos.containing(enemy.position())))
-        enemyGenerationService.generate(
-            level,
-            true,
-            level.getDungeonLevel(),
-            dungeonType.getEntityTypes(),
-            dungeonType.applyMisc,
-            spawnPositions,
-            EncounterType.ENDLESS_EVIL,
-        ).forEach { it.snapTo(enemy.position(), enemy.yRot, 0F) }
+            val dungeonType = level.getDungeonType()
+            val spawnPositions = listOf(SpawnPosition(BlockPos.containing(enemy.position())))
+            enemyGenerationService.generate(
+                level,
+                true,
+                level.getDungeonLevel(),
+                dungeonType.getEntityTypes(),
+                dungeonType.applyMisc,
+                spawnPositions,
+                EncounterType.ENDLESS_EVIL,
+            ).forEach { it.snapTo(enemy.position(), enemy.yRot, 0F) }
+        }
     }
 
     @CommandHandler
@@ -220,12 +233,13 @@ class DungeonTreeNodeService(
         if (event.enemyEntity !is BanditEntity) return
 
         val level = event.world as ServerLevel
-        val count = level.getDungeonTree().count(DungeonTreeNodeTemplates.CaptivesGratitude)
-        if (count == 0) return
-        if (Random.nextDouble() > count * DungeonTreeNodeTemplates.CaptivesGratitude.BANDIT_SPAWN_SCARRED_ONE_ON_DEATH_PROBABILITY) return
+        val tree = level.getDungeonTree()
+        tree.ifActive(DungeonTreeNodeTemplates.CaptivesGratitude) {
+            if (Random.nextDouble() > it * DungeonTreeNodeTemplates.CaptivesGratitude.BANDIT_SPAWN_SCARRED_ONE_ON_DEATH_PROBABILITY) return@ifActive
 
-        val entity = scarredOneEncounterService.spawnScarredOne(level, event.enemyEntity.position())
-        level.playSound(entity, entity.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1F, 0.75F + 0.15F * Random.nextFloat())
+            val entity = scarredOneEncounterService.spawnScarredOne(level, event.enemyEntity.position())
+            level.playSound(entity, entity.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1F, 0.75F + 0.15F * Random.nextFloat())
+        }
     }
 
     // ---------- ally buffs ----------
@@ -235,14 +249,20 @@ class DungeonTreeNodeService(
         val world = event.dungeonWorld
         val tree = world.getDungeonTree()
 
-        val moreDamage = DoubleRoll(DoubleBounds(DungeonTreeNodeTemplates.ProfaneMight.ALLIES_MORE_DAMAGE))
-        repeat(tree.count(DungeonTreeNodeTemplates.ProfaneMight)) {
-            world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE, roll = moreDamage), allies)
+        val mightCount = tree.count(DungeonTreeNodeTemplates.ProfaneMight)
+        if (mightCount > 0) {
+            val moreDamage = DoubleRoll(DoubleBounds(DungeonTreeNodeTemplates.ProfaneMight.ALLIES_MORE_DAMAGE))
+            repeat(mightCount) {
+                world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE, roll = moreDamage), allies)
+            }
         }
 
-        val moreDamageTaken = DoubleRoll(DoubleBounds(-DungeonTreeNodeTemplates.ProfaneResolve.ALLIES_LESS_DAMAGE_TAKEN))
-        repeat(tree.count(DungeonTreeNodeTemplates.ProfaneResolve)) {
-            world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE_TAKEN, roll = moreDamageTaken), allies)
+        val resolveCount = tree.count(DungeonTreeNodeTemplates.ProfaneResolve)
+        if (resolveCount > 0) {
+            val moreDamageTaken = DoubleRoll(DoubleBounds(-DungeonTreeNodeTemplates.ProfaneResolve.ALLIES_LESS_DAMAGE_TAKEN))
+            repeat(resolveCount) {
+                world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE_TAKEN, roll = moreDamageTaken), allies)
+            }
         }
     }
 
@@ -274,6 +294,24 @@ class DungeonTreeNodeService(
         tree.ifActive(DungeonTreeNodeTemplates.LegacyOfGreed) {
             val roll = IntRoll(IntBounds(it * DungeonTreeNodeTemplates.LegacyOfGreed.MAGIC_FIND_ON_LOOT_GOBLIN_KILLED))
             level.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MAGIC_FIND, roll = roll), allies)
+        }
+    }
+
+    // ---------- enemy buffs ----------
+
+    @EventSubscriber(sync = true)
+    fun applyEnemyBuffs(event: DungeonGeneratedEvent) {
+        val world = event.dungeonWorld
+        val tree = world.getDungeonTree()
+
+        val count = tree.count(DungeonTreeNodeTemplates.RuthlessOutlaws)
+        if (count > 0) {
+            val moreDamage = DoubleRoll(DoubleBounds(DungeonTreeNodeTemplates.RuthlessOutlaws.BANDIT_MORE_DAMAGE))
+            val moreDamageTaken = DoubleRoll(DoubleBounds(-DungeonTreeNodeTemplates.RuthlessOutlaws.BANDIT_LESS_DAMAGE_TAKEN))
+            repeat(count) {
+                world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE, roll = moreDamage), bandits)
+                world.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE_TAKEN, roll = moreDamageTaken), bandits)
+            }
         }
     }
 }

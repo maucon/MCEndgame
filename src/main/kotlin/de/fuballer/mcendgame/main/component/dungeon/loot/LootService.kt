@@ -162,8 +162,12 @@ class LootService {
     ) {
         val type = bandit.getBanditType()
         val stack = type.rewardCrystal.defaultInstance
-        val dungeonLevel = serverWorld.getDungeonLevel()
-        stack.count = LootSettings.getBanditCrystalCount(dungeonLevel)
+
+        val cmd = CommandGateway.apply(BanditCrystalDropCommand(serverWorld.getDungeonTree()))
+        var count = LootSettings.getBanditCrystalCount(serverWorld.getDungeonLevel())
+        if (Random.nextDouble() <= cmd.duplicateProbability) count *= 2
+        stack.count = count
+
         bandit.spawnAtLocation(serverWorld, stack)
     }
 }
