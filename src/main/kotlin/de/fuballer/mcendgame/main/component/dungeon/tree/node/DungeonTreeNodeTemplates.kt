@@ -41,7 +41,7 @@ object DungeonTreeNodeTemplates {
     object IncreasedTotemProbability : NodeTemplate("totems", { CustomBlocks.TOTEM_STATUE.asItem().defaultInstance }, descriptionProvider = {
         listOf(desc("increased_totem_probability", pctSigned(IncreasedTotemProbability.INCREASED_TOTEM_PROBABILITY)))
     }) {
-        const val INCREASED_TOTEM_PROBABILITY = 10.35
+        const val INCREASED_TOTEM_PROBABILITY = 0.35
     }
 
     object ExaltedTotem : NodeTemplate("exalted_totems", { CustomBlocks.TOTEM_STATUE.asItem().defaultInstance }, NodeType.MAJOR, descriptionProvider = {
@@ -142,7 +142,7 @@ object DungeonTreeNodeTemplates {
     object TotemIncreasedEquipmentDropRate : NodeTemplate("equipment_drop_rate_totem_enemies", { Items.CHAINMAIL_CHESTPLATE.defaultInstance }, descriptionProvider = {
         listOf(desc("increased_equipment_drop_rate_totem_enemies", pctSigned(TotemIncreasedEquipmentDropRate.INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES)))
     }) {
-        const val INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES = 100.0
+        const val INCREASED_EQUIPMENT_DROP_RATE_TOTEM_ENEMIES = 1.0
     }
 
     object ProfaneResolve : NodeTemplate("profane_resolve", { Items.SHIELD.defaultInstance }, NodeType.MAJOR, descriptionProvider = {

@@ -3,6 +3,8 @@ package de.fuballer.mcendgame.main.component.dungeon.tree.node
 import de.fuballer.mcendgame.main.component.custom_attribute.data.*
 import de.fuballer.mcendgame.main.component.custom_attribute.types.CustomAttributeTypes
 import de.fuballer.mcendgame.main.component.custom_attribute.types.VanillaAttributeTypes
+import de.fuballer.mcendgame.main.component.dungeon.enemy.EnemyGenerationService
+import de.fuballer.mcendgame.main.component.dungeon.generation.data.SpawnPosition
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.ScarredOneEffectTargetGroup
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.ScarredOneEncounterService
@@ -17,11 +19,14 @@ import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isDu
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isElite
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isLootGoblin
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.addCustomAttribute
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonType
 import de.fuballer.mcendgame.main.util.random.RandomUtil
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventSubscriber
+import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -30,6 +35,7 @@ import kotlin.random.Random
 @Injectable
 class DungeonTreeNodeService(
     private val scarredOneEncounterService: ScarredOneEncounterService,
+    private val enemyGenerationService: EnemyGenerationService,
 ) {
     private val allies = ScarredOneEffectTargetGroup.ALLIES.predicate
 
@@ -118,6 +124,39 @@ class DungeonTreeNodeService(
         cmd.dungeonTree.ifActive(DungeonTreeNodeTemplates.AdditionalBandit) {
             cmd.addBandits(RandomUtil.countSuccesses(it, DungeonTreeNodeTemplates.AdditionalBandit.ADDITIONAL_BANDIT_PROBABILITY))
         }
+    }
+
+    // ---------- elites ----------
+
+    @EventSubscriber(sync = true)
+    fun spawnEliteOnEliteDeath(event: DungeonEnemyDeathEvent) {
+        if (event.isClient) return
+        val enemy = event.enemyEntity
+        if (!enemy.isElite()) return
+
+        val level = event.world as ServerLevel
+        val count = level.getDungeonTree().count(DungeonTreeNodeTemplates.EndlessEvil)
+        if (count == 0) return
+        if (Random.nextDouble() > count * DungeonTreeNodeTemplates.EndlessEvil.ELITE_SPAWN_ELITE_ON_DEATH_PROBABILITY) return
+
+        val dungeonType = level.getDungeonType()
+        val spawnPositions = listOf(SpawnPosition(BlockPos.containing(enemy.position())))
+        enemyGenerationService.generate(
+            level,
+            true,
+            level.getDungeonLevel(),
+            dungeonType.getEntityTypes(),
+            dungeonType.applyMisc,
+            spawnPositions,
+            EncounterType.ENDLESS_EVIL,
+        ).forEach { it.snapTo(enemy.position(), enemy.yRot, 0F) }
+    }
+
+    @CommandHandler
+    fun setEndlessEvilEliteType(cmd: DungeonGenerateEnemiesCommand) {
+        if (cmd.encounterType != EncounterType.ENDLESS_EVIL) return
+        cmd.eliteSpawnPositions.addAll(cmd.spawnPositions)
+        cmd.spawnPositions.clear()
     }
 
     // ---------- totem encounter ----------

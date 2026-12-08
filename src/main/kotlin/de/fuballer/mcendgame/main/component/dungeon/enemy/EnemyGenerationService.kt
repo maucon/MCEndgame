@@ -133,7 +133,7 @@ class EnemyGenerationService(
         return specialEnemies
     }
 
-    private fun spawnEnemy(
+    fun spawnEnemy(
         dungeonWorld: ServerLevel,
         seedFirstTime: Boolean,
         level: Int,

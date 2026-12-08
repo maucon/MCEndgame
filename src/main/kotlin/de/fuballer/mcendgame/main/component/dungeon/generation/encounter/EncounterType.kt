@@ -4,4 +4,5 @@ enum class EncounterType {
     NONE,
     TOTEM,
     SCARRED_ONE,
+    ENDLESS_EVIL, // on elite death new elite
 }
