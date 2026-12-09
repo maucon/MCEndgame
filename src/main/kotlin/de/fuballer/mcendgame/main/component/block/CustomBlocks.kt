@@ -23,6 +23,7 @@ object CustomBlocks {
             .destroyTime(10F)
             .requiresCorrectToolForDrops()
             .lightLevel { state -> 8 + state.getValue(DungeonDeviceBlock.ACTIVE_PORTALS) }
+            .sound(SoundType.COPPER)
             .noOcclusion(),
         CustomBlockItemIds.DUNGEON_DEVICE,
     )
