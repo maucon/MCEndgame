@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.main.util.extension
 
-import net.minecraft.util.Mth
 import net.minecraft.world.phys.Vec3
 import kotlin.math.PI
 import kotlin.math.acos
@@ -31,7 +30,7 @@ object Vec3Extension {
         if (lengths == 0.0) return 0.0
 
         val dotProduct = dot(other)
-        val cosine = Mth.clamp(dotProduct / lengths, -1.0, 1.0)
+        val cosine = Math.clamp(dotProduct / lengths, -1.0, 1.0)
         return acos(cosine)
     }
 

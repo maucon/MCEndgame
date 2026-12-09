@@ -22,7 +22,7 @@ class AspectOfTheGrove(
         fun getDropProbability(level: Int) = if (level < MIN_DROP_LEVEL) 0.0 else BASE_DROP_PROBABILITY + DROP_PROBABILITY_PER_LEVEL * (level - MIN_DROP_LEVEL)
 
         val BOSS_DEATH_SOUND = RangeDefinedSoundData(
-            SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,
+            SoundEvents.UI_TOAST_CHALLENGE_COMPLETE.value(),
             { 1f },
             { 1F },
             SoundSource.PLAYERS,

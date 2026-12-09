@@ -29,7 +29,7 @@ data class RolledScarredOneEffect(
             }
         val LIST_CODEC: Codec<List<RolledScarredOneEffect>> = Codec.list(CODEC)
 
-        val PACKET_CODEC: StreamCodec<ByteBuf, RolledScarredOneEffect> = ByteBufCodecs.fromCodec(CODEC)
+        val PACKET_CODEC: StreamCodec<ByteBuf, RolledScarredOneEffect> = ByteBufCodecs.fromCodecTrusted(CODEC)
     }
 
     fun getAttribute(): Component = CommandGateway.apply(GetCustomAttributesTextsCommand(attribute)).texts.firstOrNull() ?: Component.empty()

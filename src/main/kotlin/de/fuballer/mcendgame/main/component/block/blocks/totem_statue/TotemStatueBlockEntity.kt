@@ -10,7 +10,7 @@ import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDu
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.UUIDUtil
 import net.minecraft.core.Vec3i
 import net.minecraft.core.particles.ParticleTypes
@@ -200,7 +200,7 @@ class TotemStatueBlockEntity(
 
     override fun getUpdatePacket(): Packet<ClientGamePacketListener> = ClientboundBlockEntityDataPacket.create(this)
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderGetter.Provider): CompoundTag = saveWithoutMetadata(registries)
 
     private fun sync() {
         val serverWorld = level as? ServerLevel ?: return

@@ -31,7 +31,7 @@ class ItemFilterScreenHandler(
     private fun addFilterSlots() {
         for (row in 0 until 6) {
             for (column in 0..8) {
-                addSlot(Slot(filterInventory, column + row * 9, 8 + column * 18, 18 + row * 18))
+                addSlot(Slot(filterInventory, column + row * 9, 8 + column * 18, 18 + row * 18, Slot.Section.CONTAINER))
             }
         }
     }

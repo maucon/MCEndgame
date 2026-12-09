@@ -66,7 +66,7 @@ class BeastweaverVineEntity(
             0.1,
         ).setSound(
             false,
-            SoundEvents.ROOTED_DIRT_BREAK,
+            SoundEvents.ROOTED_DIRT.breakSound().orElseThrow().value(),
             0.85F,
             1.4F,
         ).setStatusEffects(
@@ -205,16 +205,18 @@ class BeastweaverVineEntity(
             0.0
         )
         if (progressTicks % 4 == 0) {
-            level.playLocalSound(
-                x,
-                y,
-                z,
-                state.soundType.hitSound,
-                SoundSource.BLOCKS,
-                0.75F,
-                0.9F + 0.2F * random.nextFloat(),
-                false
-            )
+            state.getSounds(level).hitSound().ifPresent { sound ->
+                level.playLocalSound(
+                    x,
+                    y,
+                    z,
+                    sound.value(),
+                    SoundSource.BLOCKS,
+                    0.75F,
+                    0.9F + 0.2F * random.nextFloat(),
+                    false
+                )
+            }
         }
     }
 

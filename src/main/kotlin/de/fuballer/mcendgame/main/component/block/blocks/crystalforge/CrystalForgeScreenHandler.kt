@@ -25,7 +25,7 @@ class CrystalForgeScreenHandler(
         addSlot(CrystalSlot(inputInventory, 1, 116, 20))
 
         //secondary output
-        addSlot(object : Slot(outputInventory, 0, 80, 20) {
+        addSlot(object : Slot(outputInventory, 0, 80, 20, Slot.Section.RESULT) {
             override fun mayPlace(itemStack: ItemStack) = false
 
             override fun isHighlightable() = isSecondaryOutputSlotFilled()
@@ -34,13 +34,13 @@ class CrystalForgeScreenHandler(
         // player inventory
         for (row in 0..2) {
             for (col in 0..8) {
-                addSlot(Slot(playerInventory, 9 + row * 9 + col, 8 + col * 18, 84 + row * 18))
+                addSlot(Slot(playerInventory, 9 + row * 9 + col, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY))
             }
         }
 
         // player hotbar
         for (hotbarSlot in 0..8) {
-            addSlot(Slot(playerInventory, hotbarSlot, 8 + hotbarSlot * 18, 142))
+            addSlot(Slot(playerInventory, hotbarSlot, 8 + hotbarSlot * 18, 142, Slot.Section.HOTBAR))
         }
     }
 

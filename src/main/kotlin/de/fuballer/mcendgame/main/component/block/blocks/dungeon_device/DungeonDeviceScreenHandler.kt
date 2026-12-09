@@ -23,20 +23,20 @@ class DungeonDeviceScreenHandler(
         // Our inventory
         for (row in 0..1) {
             for (col in 0..1) {
-                this.addSlot(Slot(inventory, col + row * 2, 71 + col * 18, 26 + row * 18))
+                this.addSlot(Slot(inventory, col + row * 2, 71 + col * 18, 26 + row * 18, Slot.Section.CONTAINER))
             }
         }
 
         // The player inventory
         for (row in 0..2) {
             for (col in 0..8) {
-                this.addSlot(Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18))
+                this.addSlot(Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY))
             }
         }
 
         // The player hotbar
         for (row in 0..8) {
-            this.addSlot(Slot(playerInventory, row, 8 + row * 18, 142))
+            this.addSlot(Slot(playerInventory, row, 8 + row * 18, 142, Slot.Section.HOTBAR))
         }
     }
 

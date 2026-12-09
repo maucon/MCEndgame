@@ -26,7 +26,7 @@ class GiveUniqueItemCommand {
             Commands.literal(NAME)
                 .requires { it.isModerator() }
                 .then(
-                    Commands.argument(UNIQUE_ITEM_ARGUMENT, UniqueItemArgumentType())
+                    Commands.argument(UNIQUE_ITEM_ARGUMENT, UniqueItemArgumentType.INSTANCE.toBrigadier())
                         .suggests(UniqueItemSuggestionProvider())
                         .executes { giveUniqueItem(it, false) }
                         .then(

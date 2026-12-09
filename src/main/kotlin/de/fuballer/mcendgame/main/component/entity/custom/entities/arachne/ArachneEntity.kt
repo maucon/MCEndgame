@@ -25,6 +25,7 @@ import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.AnimationState
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.Avatar
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
@@ -368,9 +369,9 @@ class ArachneEntity(
         if (!state.fluidState.isEmpty) return
 
         val blockState = level().getBlockState(pos.above())
-        val blockSoundGroup = if (blockState.`is`(Blocks.SNOW)) blockState.soundType else state.soundType
+        val blockSoundSet = if (blockState.`is`(Blocks.SNOW)) blockState.getSounds(level()) else state.getSounds(level())
 
-        playSound(SoundEvents.SPIDER_STEP, blockSoundGroup.getVolume() * 0.15f, blockSoundGroup.getPitch())
+        playSound(SoundEvents.SPIDER_STEP, blockSoundSet.volume() * 0.15f, blockSoundSet.pitch())
     }
 
     override fun getLeashOffset() = Vec3(0.0, eyeHeight * 0.9, bbWidth * 0.4)
@@ -477,7 +478,8 @@ class ArachneEntity(
         entityData.set(MOVEMENT_POSE, CustomPosesEntity.CustomPose.IDLING)
     }
 
-    override fun canBeAffected(effect: MobEffectInstance): Boolean {
-        return effect.effect != MobEffects.SLOWNESS && super.canBeAffected(effect)
+    override fun addEffect(effect: MobEffectInstance, source: Entity?): Boolean {
+        if (effect.effect == MobEffects.SLOWNESS) return false
+        return super.addEffect(effect, source)
     }
 }

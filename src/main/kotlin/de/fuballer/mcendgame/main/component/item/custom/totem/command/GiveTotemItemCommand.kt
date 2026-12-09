@@ -28,7 +28,7 @@ class GiveTotemItemCommand {
             Commands.literal(NAME)
                 .requires {  it.isModerator() }
                 .then(
-                    Commands.argument(TOTEM_ITEM_ARGUMENT, TotemItemArgumentType())
+                    Commands.argument(TOTEM_ITEM_ARGUMENT, TotemItemArgumentType.INSTANCE.toBrigadier())
                         .suggests(TotemItemSuggestionProvider())
                         .executes { giveTotemItem(it, false) }
                         .then(

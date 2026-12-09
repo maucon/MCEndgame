@@ -168,7 +168,9 @@ class FireGeysersAttackService(
             val volume = max(0.2F, ticks / indicatorDuration.toFloat())
             positions.forEach {
                 if (Random.nextDouble() > 0.15) return@forEach
-                world.playSound(null, it, SoundEvents.STONE_HIT, SoundSource.HOSTILE, volume, 0.5F)
+                SoundEvents.STONE.hitSound().ifPresent { sound ->
+                    world.playSound(null, it, sound.value(), SoundSource.HOSTILE, volume, 0.5F)
+                }
             }
         }
 

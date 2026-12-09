@@ -109,9 +109,10 @@ public abstract class LivingEntityDamageMixin {
         }
         float originalDamage = damage;
         ItemStack itemInUse = this_.getUseItem();
-        float damageBlocked = this_.applyItemBlocking(level, source, damage);
+        java.util.Optional<Float> damageBlockingResult = this_.applyItemBlocking(level, source, damage);
+        float damageBlocked = damageBlockingResult.orElse(0.0f);
         damage -= damageBlocked;
-        boolean bl = blocked = damageBlocked > 0.0f;
+        boolean bl = blocked = damageBlockingResult.isPresent();
         //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         draftSource.getVanillaDamageContext().setBlocked(blocked);
         //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑

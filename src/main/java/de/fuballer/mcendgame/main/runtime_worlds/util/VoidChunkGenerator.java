@@ -18,6 +18,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
@@ -28,6 +29,7 @@ import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
@@ -38,7 +40,7 @@ public class VoidChunkGenerator extends ChunkGenerator {
             Biome.CODEC.stable().fieldOf("biome").forGetter(VoidChunkGenerator::getBiome)
     ).apply(instance, instance.stable(VoidChunkGenerator::new)));
 
-    private static final NoiseColumn EMPTY_SAMPLE = new NoiseColumn(0, new BlockState[0]);
+    private static final NoiseColumn EMPTY_SAMPLE = new NoiseColumn(0, 0);
 
     private final Holder<Biome> biome;
 
@@ -70,7 +72,7 @@ public class VoidChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState noiseConfig, StructureManager structureAccessor, BiomeManager biomeManager, WorldGenRegion region, Set<Holder<Biome>> biomes) {
+    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState noiseConfig, StructureManager structureAccessor, @Nullable WorldGenRegion region, Set<Holder<Biome>> biomes) {
         return CompletableFuture.completedFuture(chunk);
     }
 
@@ -89,17 +91,12 @@ public class VoidChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public int getBaseHeight(int x, int z, Heightmap.Types heightmap, LevelHeightAccessor world, RandomState noiseConfig) {
-        return 384;
-    }
-
-    @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor world, RandomState noiseConfig) {
         return EMPTY_SAMPLE;
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> text, RandomState noiseConfig, BlockPos pos, SamplerContext samplerContext) {
+    public void addDebugScreenInfo(BiConsumer<String, String> addFact, RandomState noiseConfig, BlockPos pos, SamplerContext samplerContext) {
     }
 
     @Override
@@ -127,7 +124,8 @@ public class VoidChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public void createStructures(RegistryAccess registryManager, ChunkGeneratorStructureState placementCalculator, StructureManager structureAccessor, ChunkAccess chunk, StructureTemplateManager structureTemplateManager, ResourceKey<Level> dimension) {
+    public CompletableFuture<ChunkAccess> createStructures(HolderGetter.Provider registryAccess, ChunkGeneratorStructureState placementCalculator, StructureManager structureAccessor, ChunkAccess chunk, StructureTemplateManager structureTemplateManager, ResourceKey<Level> dimension) {
+        return CompletableFuture.completedFuture(chunk);
     }
 
     @Override

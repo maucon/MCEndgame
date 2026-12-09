@@ -10,6 +10,6 @@ class ForgeableEquipmentSlot(
     index: Int,
     x: Int,
     y: Int,
-) : Slot(inventory, index, x, y) {
+) : Slot(inventory, index, x, y, Slot.Section.INPUT) {
     override fun mayPlace(stack: ItemStack) = stack.isForgeable()
 }
