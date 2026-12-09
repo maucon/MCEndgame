@@ -82,7 +82,7 @@ class DungeonDeviceBlock(
         val probabilityFactor = 1 + 0.15 * activePortals
         val volumeFactor = 1F + 0.05F * activePortals
         if (Random.nextDouble() < 0.1 * probabilityFactor) level.playLocalSound(pos, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0f * volumeFactor, 1.0f, false)
-        if (Random.nextDouble() < 0.1 * probabilityFactor) level.playLocalSound(pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.5f * volumeFactor, 1.0f, false)
+        if (Random.nextDouble() < 0.1 * probabilityFactor) level.playLocalSound(pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.25f * volumeFactor, 1.0f, false)
     }
 
     override fun <T : BlockEntity> getTicker(

@@ -10,6 +10,6 @@ import net.minecraft.sounds.SoundSource
 class DungeonDeviceService {
     @EventSubscriber(sync = true)
     fun on(event: DungeonGeneratedEvent) {
-        event.originWorld.playSound(null, event.dungeonDevicePos, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.85f, 1.0f)
+        event.originWorld.playSound(null, event.dungeonDevicePos, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.75f, 1.0f)
     }
 }
