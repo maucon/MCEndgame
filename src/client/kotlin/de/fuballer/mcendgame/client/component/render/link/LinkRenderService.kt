@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 import de.fuballer.mcendgame.client.component.entity.custom.data.EntityConnectionPointData
 import de.fuballer.mcendgame.client.component.entity.custom.data.MultipleEntityConnectionData
 import de.fuballer.mcendgame.client.component.render.CustomRenderLayers
-import de.fuballer.mcendgame.client.messaging.CollectRenderSubmitsCommand
+import de.fuballer.mcendgame.client.messaging.commands.CollectRenderSubmitsCommand
 import de.fuballer.mcendgame.main.accessor.LivingEntityLinkAttributeAccessor
 import de.fuballer.mcendgame.main.component.custom_attribute.effects.link.LinkSettings
 import de.maucon.mauconframework.command.CommandHandler

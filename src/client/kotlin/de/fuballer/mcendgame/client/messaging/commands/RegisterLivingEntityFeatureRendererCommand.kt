@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.client.messaging
+package de.fuballer.mcendgame.client.messaging.commands
 
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback
 import net.minecraft.client.renderer.entity.EntityRendererProvider

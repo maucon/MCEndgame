@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.client.component.datagen
 import de.fuballer.mcendgame.main.component.advancement.AdvancementCriteria
 import de.fuballer.mcendgame.main.component.advancement.AdvancementEvent
 import de.fuballer.mcendgame.main.component.block.CustomBlocks
+import de.fuballer.mcendgame.main.component.dungeon.tree.DungeonTreeSettings
 import de.fuballer.mcendgame.main.component.entity.custom.CustomEntityIds
 import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.BanditType
 import de.fuballer.mcendgame.main.component.item.custom.armor.CustomArmorItems
@@ -15,7 +16,6 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider
 import net.minecraft.ChatFormatting
 import net.minecraft.advancements.Advancement
 import net.minecraft.advancements.AdvancementHolder
-import net.minecraft.advancements.AdvancementRequirements
 import net.minecraft.advancements.AdvancementType
 import net.minecraft.advancements.predicates.ItemPredicate
 import net.minecraft.advancements.triggers.*
@@ -25,20 +25,17 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import java.util.concurrent.CompletableFuture
 import java.util.function.Consumer
 
-private const val PINNACLE_BOSS_SKILL_POINTS = 3
-private const val DUNGEON_CLEAR_SKILL_POINTS = 1
-
 class CustomAdvancementProvider(
     output: FabricPackOutput,
     registryLookup: CompletableFuture<HolderLookup.Provider>,
 ) : FabricAdvancementProvider(output, registryLookup) {
-
     private val regularBossIds = listOf(
         CustomEntityIds.ARACHNE.identifier(),
         CustomEntityIds.BONECRUSHER.identifier(),
@@ -236,12 +233,12 @@ class CustomAdvancementProvider(
         consumer: Consumer<AdvancementHolder>,
         itemLookup: HolderGetter<Item>
     ) {
-        val last = (2..10).fold(parent) { previous, level ->
+        val last = DungeonTreeSettings.CLEAR_DUNGEON_SKILL_POINT_RANGE.fold(parent) { previous, level ->
             val id = "clear_dungeon_level_$level"
-            val builder = child(previous, id, CustomBlocks.DUNGEON_DEVICE.asItem(), AdvancementType.TASK, skillPoints = DUNGEON_CLEAR_SKILL_POINTS)
+            val builder = child(previous, id, CustomBlocks.DUNGEON_DEVICE.asItem(), AdvancementType.TASK, skillPoints = DungeonTreeSettings.DUNGEON_CLEAR_SKILL_POINTS)
                 .addCriterion(id, inventoryHasTag(CustomTags.CRYSTAL, itemLookup))
 
-            save(consumer, id, builder)
+            save(consumer, DungeonTreeSettings.CLEAR_DUNGEON_LEVEL_ADVANCEMENT_ID(level), builder)
         }
 
         pinnacleBossBranch(last, consumer)
@@ -253,8 +250,8 @@ class CustomAdvancementProvider(
     ) {
         save(
             consumer,
-            "beastweaver",
-            child(parent, "beastweaver", AspectItems.VERDANT_SIGIL, AdvancementType.CHALLENGE, skillPoints = PINNACLE_BOSS_SKILL_POINTS)
+            DungeonTreeSettings.BEASTWEAVER_ADVANCEMENT_ID,
+            child(parent, "beastweaver", AspectItems.VERDANT_SIGIL, AdvancementType.CHALLENGE, skillPoints = DungeonTreeSettings.PINNACLE_BOSS_SKILL_POINTS)
                 .addCriterion(
                     "kill_beastweaver",
                     custom(AdvancementEvent.BOSS_KILLED, detail = IdentifierUtil.default("beastweaver").toString()),
@@ -262,8 +259,8 @@ class CustomAdvancementProvider(
         )
         val killDemonkin = save(
             consumer,
-            "demonkin",
-            child(parent, "demonkin", AspectItems.SCORCHED_SIGIL, AdvancementType.CHALLENGE, skillPoints = PINNACLE_BOSS_SKILL_POINTS)
+            DungeonTreeSettings.DEMONKIN_ADVANCEMENT_ID,
+            child(parent, "demonkin", AspectItems.SCORCHED_SIGIL, AdvancementType.CHALLENGE, skillPoints = DungeonTreeSettings.PINNACLE_BOSS_SKILL_POINTS)
                 .addCriterion(
                     "kill_thar_zul",
                     custom(AdvancementEvent.BOSS_KILLED, detail = IdentifierUtil.default("thar_zul").toString()),
@@ -326,9 +323,13 @@ class CustomAdvancementProvider(
         consumer: Consumer<AdvancementHolder>,
         id: String,
         builder: Advancement.Builder,
+    ) = save(consumer, IdentifierUtil.default(id), builder)
+
+    private fun save(
+        consumer: Consumer<AdvancementHolder>,
+        identifier: Identifier,
+        builder: Advancement.Builder,
     ): AdvancementHolder {
-        builder.addCriterion("hacking", PlayerTrigger.TriggerInstance.tick())
-        builder.requirements(AdvancementRequirements.Strategy.OR)
-        return builder.build(IdentifierUtil.default(id)).also { consumer.accept(it) }
+        return builder.build(identifier).also { consumer.accept(it) }
     }
 }

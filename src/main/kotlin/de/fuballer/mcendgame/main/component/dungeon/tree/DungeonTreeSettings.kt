@@ -1,8 +1,13 @@
 package de.fuballer.mcendgame.main.component.dungeon.tree
 
-import de.fuballer.mcendgame.main.component.advancement.AdvancementEvent
 import de.fuballer.mcendgame.main.component.dungeon.tree.node.DungeonTreeNodeTemplates
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.ClickEvent
+import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.HoverEvent
+import net.minecraft.network.chat.Style
+import net.minecraft.resources.Identifier
 
 object DungeonTreeSettings {
     val LAYOUT = dungeonTree {
@@ -78,8 +83,28 @@ object DungeonTreeSettings {
         node("blessed_armaments", DungeonTreeNodeTemplates.BlessedArmaments, -120, 120, goblins3, totemEquip3)
     }
 
+    const val PINNACLE_BOSS_SKILL_POINTS = 3
+    const val DUNGEON_CLEAR_SKILL_POINTS = 1
+
+    val CLEAR_DUNGEON_SKILL_POINT_RANGE = (2..10)
+
+    val BEASTWEAVER_ADVANCEMENT_ID = IdentifierUtil.default("beastweaver")
+    val DEMONKIN_ADVANCEMENT_ID = IdentifierUtil.default("demonkin")
+    val CLEAR_DUNGEON_LEVEL_ADVANCEMENT_ID: (Int) -> Identifier = { IdentifierUtil.default("clear_dungeon_level_$it") }
+
     val ADVANCEMENT_SKILL_POINTS = mapOf(
-        IdentifierUtil.default("beastweaver") to 3,
-        IdentifierUtil.default("demonkin") to 3,
-    )
+        BEASTWEAVER_ADVANCEMENT_ID to PINNACLE_BOSS_SKILL_POINTS,
+        DEMONKIN_ADVANCEMENT_ID to PINNACLE_BOSS_SKILL_POINTS,
+    ) + CLEAR_DUNGEON_SKILL_POINT_RANGE.map { CLEAR_DUNGEON_LEVEL_ADVANCEMENT_ID(it) to DUNGEON_CLEAR_SKILL_POINTS }
+
+    val UNLOCKED_SKILL_POINT_TEXT = Component.translatable("text.mcendgame.dungeon_tree.unlocked_skill_point.base").withStyle(ChatFormatting.GREEN)
+        .append(
+            Component.translatable("text.mcendgame.dungeon_tree.unlocked_skill_point.dungeon_tree")
+                .withStyle(
+                    Style.EMPTY
+                        .withColor(ChatFormatting.GOLD)
+                        .withClickEvent(ClickEvent.RunCommand(DungeonTreeCommand.NAME))
+                        .withHoverEvent(HoverEvent.ShowText(Component.translatable("text.mcendgame.dungeon_tree.unlocked_skill_point.hover")))
+                )
+        )
 }

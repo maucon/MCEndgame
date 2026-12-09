@@ -656,5 +656,9 @@
   "mcendgame.dungeon_tree.name.bigger_threats": "Bigger Threats",
   "mcendgame.dungeon_tree.desc.boss_elite_probability": "Bosses have a %s%% chance to be Elite",
   "mcendgame.dungeon_tree.name.captives_gratitude": "Captive's Gratitude",
-  "mcendgame.dungeon_tree.desc.bandit_spawn_scarred_one_on_death_probability": "Killing Bandits has a %s%% chance to free a Scarred One"
+  "mcendgame.dungeon_tree.desc.bandit_spawn_scarred_one_on_death_probability": "Killing Bandits has a %s%% chance to free a Scarred One",
+
+  "text.mcendgame.dungeon_tree.unlocked_skill_point.base": "You have unlocked a Skill Point for the ",
+  "text.mcendgame.dungeon_tree.unlocked_skill_point.dungeon_tree": "[Dungeon Tree]",
+  "text.mcendgame.dungeon_tree.unlocked_skill_point.hover": "Click to Open"
 }

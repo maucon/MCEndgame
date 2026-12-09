@@ -1,6 +1,6 @@
 package de.fuballer.mcendgame.client.component.item.custom.armor
 
-import de.fuballer.mcendgame.client.messaging.RegisterLivingEntityFeatureRendererCommand
+import de.fuballer.mcendgame.client.messaging.commands.RegisterLivingEntityFeatureRendererCommand
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 import net.minecraft.client.model.HumanoidModel
