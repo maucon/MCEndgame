@@ -8,10 +8,10 @@ import de.fuballer.mcendgame.main.util.ColorUtil
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.inventory.Slot
@@ -61,24 +61,19 @@ class CrystalForgeScreen(
         addRenderableWidget(forgeErrorText)
     }
 
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, deltaTicks: Float) {
-        super.extractContents(graphics, mouseX, mouseY, deltaTicks)
-        extractTooltip(graphics, mouseX, mouseY)
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
+        super.extractContents(graphics)
     }
 
-    override fun extractBackground(
-        graphics: GuiGraphicsExtractor,
-        mouseX: Int,
-        mouseY: Int,
-        deltaTicks: Float
-    ) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
         extractTransparentBackground(graphics)
+        val deltaTicks = graphics.partialTicks()
 
         val textureX = (width - imageWidth) / 2
         val textureY = (height - imageHeight) / 2
 
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             if (!isSecondaryOutputSlotFilled()) TEXTURE else TEXTURE_SECONDARY,
             textureX,
             textureY,

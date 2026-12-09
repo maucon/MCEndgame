@@ -42,7 +42,14 @@ import net.minecraft.client.model.geom.builders.CubeDeformation
 import net.minecraft.client.model.geom.builders.LayerDefinition
 import net.minecraft.client.model.monster.skeleton.SkeletonModel
 import net.minecraft.client.renderer.entity.ArmorModelSet
-import net.minecraft.client.renderer.entity.EntityRenderers
+import net.minecraft.client.core.registries.BuiltInClientRegistries
+import net.minecraft.client.core.registries.ClientRegistries
+import net.minecraft.client.renderer.entity.EntityRendererProvider
+import net.minecraft.core.Registry
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.resources.ResourceKey
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntityType
 
 @Injectable
 object EntityModelRegisterer {
@@ -52,10 +59,10 @@ object EntityModelRegisterer {
             SwampGolemEntityModel.SWAMP_GOLEM,
             SwampGolemEntityModel::getTexturedModelData
         )
-        EntityRenderers.register(CustomEntities.SWAMP_GOLEM, ::SwampGolemRenderer)
+        registerEntityRenderer(CustomEntities.SWAMP_GOLEM, ::SwampGolemRenderer)
 
         ModelLayerRegistry.registerModelLayer(ArachneEntityModel.ARACHNE, ArachneEntityModel::getTexturedModelData)
-        EntityRenderers.register(CustomEntities.ARACHNE, ::ArachneRenderer)
+        registerEntityRenderer(CustomEntities.ARACHNE, ::ArachneRenderer)
 
         ModelLayerRegistry.registerModelLayer(SkeletonMageModel.SKELETON_MAGE, SkeletonModel<SkeletonMageRenderState>::createBodyLayer)
         ModelLayerRegistry.registerModelLayer(SkeletonMageModel.SKELETON_MAGE_INNER, SkeletonMageModel::createInnerLayer)
@@ -65,30 +72,30 @@ object EntityModelRegisterer {
         ModelLayerRegistry.registerModelLayer(SkeletonMageModel.SKELETON_MAGE_ARMOR.chest, skeletonMageArmor::chest)
         ModelLayerRegistry.registerModelLayer(SkeletonMageModel.SKELETON_MAGE_ARMOR.legs, skeletonMageArmor::legs)
         ModelLayerRegistry.registerModelLayer(SkeletonMageModel.SKELETON_MAGE_ARMOR.feet, skeletonMageArmor::feet)
-        EntityRenderers.register(CustomEntities.SKELETON_MAGE, ::SkeletonMageRenderer)
+        registerEntityRenderer(CustomEntities.SKELETON_MAGE, ::SkeletonMageRenderer)
 
         ModelLayerRegistry.registerModelLayer(WebshotEntityModel.WEBSHOT, WebshotEntityModel::getTexturedModelData)
-        EntityRenderers.register(CustomEntities.WEBSHOT, ::WebshotRenderer)
+        registerEntityRenderer(CustomEntities.WEBSHOT, ::WebshotRenderer)
 
         ModelLayerRegistry.registerModelLayer(SpellFireballEntityModel.SPELL_FIREBALL, SpellFireballEntityModel::getTexturedModelData)
         ModelLayerRegistry.registerModelLayer(SpellFireballEntityModel.SPELL_FIREBALL_OUTER, SpellFireballEntityModel::getOuterTextureModelData)
-        EntityRenderers.register(CustomEntities.SPELL_FIREBALL, ::SpellFireballRenderer)
+        registerEntityRenderer(CustomEntities.SPELL_FIREBALL, ::SpellFireballRenderer)
 
-        EntityRenderers.register(CustomEntities.WEBHOOK, ::WebhookRenderer)
+        registerEntityRenderer(CustomEntities.WEBHOOK, ::WebhookRenderer)
 
-        EntityRenderers.register(CustomEntities.SPIDERLING, ::SpiderlingRenderer)
+        registerEntityRenderer(CustomEntities.SPIDERLING, ::SpiderlingRenderer)
 
         ModelLayerRegistry.registerModelLayer(TrainingDummyEntityModel.TRAINING_DUMMY, TrainingDummyEntityModel::getTexturedModelData)
-        EntityRenderers.register(CustomEntities.TRAINING_DUMMY) { context -> TrainingDummyRenderer(context, ModelLayers.ARMOR_STAND_ARMOR) }
+        registerEntityRenderer(CustomEntities.TRAINING_DUMMY) { context -> TrainingDummyRenderer(context, ModelLayers.ARMOR_STAND_ARMOR) }
 
-        EntityRenderers.register(CustomEntities.BONECRUSHER) { state -> BonecrusherRenderer<BonecrusherRenderState>(state) }
-        EntityRenderers.register(CustomEntities.ELF_DUELIST) { state -> ElfDuelistRenderer<ElfDuelistRenderState>(state) }
-        EntityRenderers.register(CustomEntities.BEAKBURN) { state -> BeakburnRenderer<BeakburnRenderState>(state) }
-        EntityRenderers.register(CustomEntities.BEASTWEAVER) { state -> BeastweaverRenderer<BeastweaverRenderState>(state) }
-        EntityRenderers.register(CustomEntities.BEASTWEAVER_WOLF, ::BeastweaverWolfRenderer)
-        EntityRenderers.register(CustomEntities.BEASTWEAVER_VINE) { state -> BeastweaverVineRenderer<BeastweaverVineRenderState>(state) }
+        registerEntityRenderer(CustomEntities.BONECRUSHER) { state -> BonecrusherRenderer<BonecrusherRenderState>(state) }
+        registerEntityRenderer(CustomEntities.ELF_DUELIST) { state -> ElfDuelistRenderer<ElfDuelistRenderState>(state) }
+        registerEntityRenderer(CustomEntities.BEAKBURN) { state -> BeakburnRenderer<BeakburnRenderState>(state) }
+        registerEntityRenderer(CustomEntities.BEASTWEAVER) { state -> BeastweaverRenderer<BeastweaverRenderState>(state) }
+        registerEntityRenderer(CustomEntities.BEASTWEAVER_WOLF, ::BeastweaverWolfRenderer)
+        registerEntityRenderer(CustomEntities.BEASTWEAVER_VINE) { state -> BeastweaverVineRenderer<BeastweaverVineRenderState>(state) }
 
-        EntityRenderers.register(CustomEntities.SCARRED_ONE) { state -> ScarredOneRenderer<ScarredOneRenderState>(state) }
+        registerEntityRenderer(CustomEntities.SCARRED_ONE) { state -> ScarredOneRenderer<ScarredOneRenderState>(state) }
 
         ModelLayerRegistry.registerModelLayer(
             DefaultPortalEntityModel.PORTAL,
@@ -98,8 +105,17 @@ object EntityModelRegisterer {
             LegacyPortalEntityModel.PORTAL,
             LegacyPortalEntityModel::getTexturedModelData
         )
-        EntityRenderers.register(CustomEntities.PORTAL, ::PortalRenderer)
+        registerEntityRenderer(CustomEntities.PORTAL, ::PortalRenderer)
 
-        EntityRenderers.register(CustomEntities.BLOCK_DEBRIS, ::BlockDebrisRenderer)
+        registerEntityRenderer(CustomEntities.BLOCK_DEBRIS, ::BlockDebrisRenderer)
+    }
+
+    private fun <T : Entity> registerEntityRenderer(type: EntityType<T>, provider: EntityRendererProvider<T>) {
+        val id = requireNotNull(BuiltInRegistries.ENTITY_TYPE.getKey(type))
+        Registry.register(
+            BuiltInClientRegistries.ENTITY_RENDERER,
+            ResourceKey.create(ClientRegistries.ENTITY_RENDERER, id),
+            provider,
+        )
     }
 }

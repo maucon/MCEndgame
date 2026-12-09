@@ -12,16 +12,20 @@ import java.util.function.Function
 object CustomRenderLayers {
     val LINK: RenderType = RenderType.create(
         "link",
-        RenderSetup.builder(CustomRenderPipelines.LINK_PIPELINE)
-            .setOitPipelines(CustomRenderPipelines.LINK_OIT)
+        RenderSetup.builder { stage ->
+            if (stage == null) CustomRenderPipelines.LINK_PIPELINE
+            else CustomRenderPipelines.LINK_OIT.get(stage)
+        }
             .useLightmap()
             .createRenderSetup()
     )
 
     fun ghostly(texture: Identifier) = GHOSTLY.apply(texture)
     val GHOSTLY: Function<Identifier, RenderType> = Util.memoize { texture ->
-        val renderSetup = RenderSetup.builder(CustomRenderPipelines.GHOSTLY_PIPELINE)
-            .setOitPipelines(CustomRenderPipelines.GHOSTLY_OIT)
+        val renderSetup = RenderSetup.builder { stage ->
+            if (stage == null) CustomRenderPipelines.GHOSTLY_PIPELINE
+            else CustomRenderPipelines.GHOSTLY_OIT.get(stage)
+        }
             .withTexture("Sampler0", texture)
             .affectsCrumbling()
             .sortOnUpload()
@@ -32,7 +36,7 @@ object CustomRenderLayers {
 
     fun boundAbyss(texture: Identifier) = BOUND_ABYSS.apply(texture)
     val BOUND_ABYSS: Function<Identifier, RenderType> = Util.memoize { texture ->
-        val renderSetup = RenderSetup.builder(CustomRenderPipelines.BOUND_ABYSS_PIPELINE)
+        val renderSetup = RenderSetup.nonOitBuilder(CustomRenderPipelines.BOUND_ABYSS_PIPELINE)
             .withTexture("Sampler0", texture)
             .useLightmap()
             .useOverlay()
@@ -45,8 +49,10 @@ object CustomRenderLayers {
 
     fun beastweaverAttack(texture: Identifier) = BEASTWEAVER_ATTACK.apply(texture)
     val BEASTWEAVER_ATTACK: Function<Identifier, RenderType> = Util.memoize { texture ->
-        val renderSetup = RenderSetup.builder(CustomRenderPipelines.BEASTWEAVER_ATTACK_PIPELINE)
-            .setOitPipelines(CustomRenderPipelines.BEASTWEAVER_ATTACK_OIT)
+        val renderSetup = RenderSetup.builder { stage ->
+            if (stage == null) CustomRenderPipelines.BEASTWEAVER_ATTACK_PIPELINE
+            else CustomRenderPipelines.BEASTWEAVER_ATTACK_OIT.get(stage)
+        }
             .withTexture("Sampler0", texture)
             .useLightmap()
             .sortOnUpload()

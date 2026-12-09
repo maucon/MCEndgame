@@ -4,7 +4,6 @@ import com.geckolib.constant.dataticket.DataTicket
 import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.BanditType
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState
 import net.minecraft.client.renderer.item.ItemStackRenderState
-import net.minecraft.util.Mth
 
 class BanditRenderState : HumanoidRenderState() {
     var banditType: BanditType = BanditType.DEFAULT
@@ -24,7 +23,7 @@ class BanditRenderState : HumanoidRenderState() {
     val heldOnHead: ItemStackRenderState = ItemStackRenderState()
 
     fun fallFlyingScale(): Float {
-        return Mth.clamp(this.fallFlyingTimeInTicks * this.fallFlyingTimeInTicks / 100.0f, 0.0f, 1.0f)
+        return Math.clamp(this.fallFlyingTimeInTicks * this.fallFlyingTimeInTicks / 100.0f, 0.0f, 1.0f)
     }
 
     override fun getDataMap(): Map<DataTicket<*>, Any> = mapOf()

@@ -6,7 +6,6 @@ import net.minecraft.client.particle.ParticleProvider
 import net.minecraft.client.particle.SingleQuadParticle
 import net.minecraft.client.particle.SpriteSet
 import net.minecraft.core.particles.SimpleParticleType
-import net.minecraft.util.Mth
 import net.minecraft.util.RandomSource
 import kotlin.math.max
 
@@ -50,7 +49,7 @@ class CloudTorusParticle(
 
     override fun getLayer(): Layer = Layer.TRANSLUCENT
 
-    override fun getQuadSize(a: Float): Float = quadSize * Mth.clamp((age + a) / lifetime * 32.0f, 0.0f, 1.0f)
+    override fun getQuadSize(a: Float): Float = quadSize * Math.clamp((age + a) / lifetime * 32.0f, 0.0f, 1.0f)
 
     override fun tick() {
         super.tick()

@@ -1,7 +1,7 @@
 package de.fuballer.mcendgame.client.messaging
 
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext
 
 data class CollectRenderSubmitsCommand(
-    val context: LevelRenderContext,
+    val context: LevelSubmitContext,
 )

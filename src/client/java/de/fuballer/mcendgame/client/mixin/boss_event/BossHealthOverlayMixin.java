@@ -5,7 +5,7 @@ import de.fuballer.mcendgame.main.component.boss_event.BossEventType;
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.BossHealthOverlay;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -41,7 +41,7 @@ public class BossHealthOverlayMixin {
         var id = event.getId();
         if (ClientBossEventTypes.INSTANCE.get(id) != BossEventType.BEASTWEAVER) return;
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        graphics.blitSprite(GuiPipeline.TEXTURED,
                 BEASTWEAVER_BACKGROUND_SPRITE,
                 188,
                 11,
@@ -55,7 +55,7 @@ public class BossHealthOverlayMixin {
 
         int width = Mth.lerpDiscrete(event.getProgress(), 0, 188);
         if (width > 0) graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 BEASTWEAVER_PROGRESS_SPRITE,
                 188,
                 11,

@@ -2,6 +2,7 @@ package de.fuballer.mcendgame.client.mixin.stats;
 
 import de.fuballer.mcendgame.client.component.screen.CustomStatsListWidget;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.tabs.MenuTabBar;
 import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.achievement.StatsScreen;
@@ -10,7 +11,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(StatsScreen.class)
 public class StatsScreenMixin {
@@ -18,22 +19,19 @@ public class StatsScreenMixin {
     @Final
     private HeaderAndFooterLayout layout;
 
-    @ModifyArg(
+    @Redirect(
             method = "onStatsUpdated",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/components/tabs/MenuTabBar$Builder;addTabs([Lnet/minecraft/client/gui/components/tabs/Tab;)Lnet/minecraft/client/gui/components/tabs/MenuTabBar$Builder;"
+                    target = "Lnet/minecraft/client/gui/components/tabs/MenuTabBar$Builder;build()Lnet/minecraft/client/gui/components/tabs/MenuTabBar;"
             )
     )
-    private Tab[] addModTab(Tab[] originalTabs) {
+    private MenuTabBar addModTab(MenuTabBar.Builder builder) {
         StatsScreen self = (StatsScreen) (Object) this;
-
-        Tab[] newTabs = new Tab[originalTabs.length + 1];
-        System.arraycopy(originalTabs, 0, newTabs, 0, originalTabs.length);
-        newTabs[originalTabs.length] = self.new StatisticsTab(
+        builder.addTab(
                 Component.translatable("container.mcendgame.stats_screen.tab.title"),
-                new CustomStatsListWidget(Minecraft.getInstance(), self.width, layout.getContentHeight())
+                self.new StatisticsTab(new CustomStatsListWidget(Minecraft.getInstance(), self.width, layout.getContentHeight()))
         );
-        return newTabs;
+        return builder.build();
     }
 }

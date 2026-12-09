@@ -2,9 +2,9 @@ package de.fuballer.mcendgame.client.component.screen
 
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.Hud
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -44,8 +44,6 @@ class CustomStatusEffectsDisplay(
         graphics: GuiGraphicsExtractor,
         x: Int,
         y: Int,
-        mouseX: Int,
-        mouseY: Int,
         statusEffects: Collection<MobEffectInstance>,
     ) {
         val space = parent.width - x
@@ -66,7 +64,7 @@ class CustomStatusEffectsDisplay(
         }
 
         if (wide || !enableTooltip) return
-        drawTooltip(graphics, sortedEffects, x, y, mouseX, mouseY, yOffsetPerEffect)
+        drawTooltip(graphics, sortedEffects, x, y, graphics.mouseX(), graphics.mouseY(), yOffsetPerEffect)
     }
 
     private fun drawTooltip(
@@ -104,7 +102,7 @@ class CustomStatusEffectsDisplay(
         ambient: Boolean,
     ) {
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             if (ambient) AMBIENT_EFFECT_BACKGROUND_TEXTURE else EFFECT_BACKGROUND_TEXTURE,
             x,
             yBase,
@@ -121,7 +119,7 @@ class CustomStatusEffectsDisplay(
         wide: Boolean,
     ) {
         val sprite = Hud.getMobEffectSprite(statusEffect.effect)
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x + spriteXOffset(wide), yBase + spriteYOffset, spriteSize, spriteSize)
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x + spriteXOffset(wide), yBase + spriteYOffset, spriteSize, spriteSize)
     }
 
     private fun drawStatusEffectDescription(

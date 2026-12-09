@@ -19,10 +19,10 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.*
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.util.CommonColors
 import net.minecraft.world.entity.player.Inventory
@@ -327,12 +327,12 @@ class DungeonDeviceScreen(
         return (attributes.size - 1) * ATTRIBUTE_TEXT_WIDGET_Y_OFFSET + ceil(ATTRIBUTE_TEXT_WIDGET_HEIGHT * ATTRIBUTE_TEXT_WIDGET_SCALE).toInt()
     }
 
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        super.extractContents(graphics, mouseX, mouseY, delta)
-        if (showLevelAttributes) renderAttributesPanel(graphics, mouseX, mouseY, delta)
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
+        super.extractContents(graphics)
+        if (showLevelAttributes) renderAttributesPanel(graphics)
 
         graphics.pose().pushMatrix()
-        graphics.pose().scale(LEVEL_TEXT_SCALING, LEVEL_TEXT_SCALING, graphics.pose())
+        graphics.pose().scale(LEVEL_TEXT_SCALING, LEVEL_TEXT_SCALING)
 
         graphics.text(
             font,
@@ -350,7 +350,7 @@ class DungeonDeviceScreen(
 
         val progressScreenRect = getProgressScreenRect()
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             PROGRESS_TEXTURE,
             progressScreenRect.left(), progressScreenRect.top(),
             0F, 8F * playerDungeonLevel.levelProgress,
@@ -358,17 +358,17 @@ class DungeonDeviceScreen(
             30, 24,
         )
 
-        extractTooltip(graphics, mouseX, mouseY)
+        extractProgressTooltip(graphics)
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
         extractTransparentBackground(graphics)
 
         val textureX = (width - imageWidth) / 2
         val textureY = (height - imageHeight) / 2
 
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             TEXTURE,
             textureX,
             textureY,
@@ -381,9 +381,9 @@ class DungeonDeviceScreen(
         )
     }
 
-    override fun extractTooltip(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractTooltip(graphics, mouseX, mouseY)
-
+    private fun extractProgressTooltip(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
         val progressScreenRect = getProgressScreenRect()
         if (mouseX < progressScreenRect.left() || mouseX > progressScreenRect.right() ||
             mouseY < progressScreenRect.top() || mouseY > progressScreenRect.bottom()
@@ -407,12 +407,7 @@ class DungeonDeviceScreen(
         8,
     )
 
-    private fun renderAttributesPanel(
-        graphics: GuiGraphicsExtractor,
-        mouseX: Int,
-        mouseY: Int,
-        delta: Float,
-    ) {
+    private fun renderAttributesPanel(graphics: GuiGraphicsExtractor) {
         val x1 = (width + imageWidth) / 2
         val y1 = (height - imageHeight) / 2
         var x2 = width - SHOW_ATTRIBUTES_BUTTON_WIDTH - 5
@@ -421,7 +416,7 @@ class DungeonDeviceScreen(
         x2 = x1 + w
 
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             ATTRIBUTE_PANEL_TEXTURE,
             x1,
             y1,
@@ -434,7 +429,7 @@ class DungeonDeviceScreen(
         )
 
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             ATTRIBUTE_PANEL_TEXTURE,
             x1 + ATTRIBUTE_PANEL_TEXTURE_EDGE_WIDTH,
             y1,
@@ -447,7 +442,7 @@ class DungeonDeviceScreen(
         )
 
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             ATTRIBUTE_PANEL_TEXTURE,
             x2 - ATTRIBUTE_PANEL_TEXTURE_EDGE_WIDTH,
             y1,
@@ -459,7 +454,7 @@ class DungeonDeviceScreen(
             256
         )
 
-        levelScalingTextWidgets.forEach { it.extractWidgetRenderState(graphics, mouseX, mouseY, delta) }
+        levelScalingTextWidgets.forEach { it.extractWidgetRenderState(graphics) }
     }
 
     private fun onCreateDungeonButtonPress(button: Button) {
