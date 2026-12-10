@@ -21,6 +21,11 @@ public class PlayerDungeonTreeMixin implements PlayerEntityDungeonTreeAccessor {
         return playerDungeonTree;
     }
 
+    @Override
+    public void mcendgame$setDungeonTree(PlayerDungeonTree tree) {
+        playerDungeonTree = tree;
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void writeData(ValueOutput output, CallbackInfo ci) {
         PlayerDungeonTree.Companion.write(playerDungeonTree, output);

@@ -11,12 +11,12 @@ import net.minecraft.world.entity.LivingEntity
 
 @Injectable
 object DropIncreasedAndMoreLootService {
-    @CommandHandler
+    @CommandHandler(priority = 1)
     fun on(cmd: DungeonBossCrystalDropCommand) {
         addIncreasedAndMore(cmd.boss, cmd.increasedCrystals, cmd.moreCrystals)
     }
 
-    @CommandHandler
+    @CommandHandler(priority = 1)
     fun on(cmd: DungeonEnemyDropEquipmentCommand) {
         addIncreasedAndMore(cmd.entity, cmd.increased, cmd.more)
     }

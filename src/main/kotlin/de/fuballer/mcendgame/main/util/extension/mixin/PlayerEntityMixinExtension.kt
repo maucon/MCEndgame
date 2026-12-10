@@ -61,4 +61,9 @@ object PlayerEntityMixinExtension {
         val accessor = this as PlayerEntityDungeonTreeAccessor
         return accessor.`mcendgame$getDungeonTree`()
     }
+
+    fun Player.setDungeonTree(tree: PlayerDungeonTree) {
+        val accessor = this as PlayerEntityDungeonTreeAccessor
+        return accessor.`mcendgame$setDungeonTree`(tree)
+    }
 }

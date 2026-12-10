@@ -55,19 +55,21 @@ class TotemStatueBlockEntity(
     private var activeTicks = -1
     private var spawnPositions = listOf<BlockPos>()
     private var activeEnemies = mutableListOf<UUID>()
-    private var lucky = false
+    private var lucky: Boolean = false
 
     private data class TotemStatueBlockEntityData(
         val activeTicks: Int = -1,
         val activeEnemies: MutableList<UUID> = mutableListOf(),
+        val lucky: Boolean = false,
     ) {
         companion object {
             val CODEC: Codec<TotemStatueBlockEntityData> = RecordCodecBuilder.create { instance ->
                 instance.group(
                     Codec.INT.fieldOf("active_ticks").forGetter(TotemStatueBlockEntityData::activeTicks),
                     UUIDUtil.AUTHLIB_CODEC.listOf().fieldOf("active_enemies").forGetter(TotemStatueBlockEntityData::activeEnemies),
-                ).apply(instance) { activeTicks, activeEnemies ->
-                    TotemStatueBlockEntityData(activeTicks, activeEnemies.toMutableList())
+                    Codec.BOOL.optionalFieldOf("lucky", false).forGetter(TotemStatueBlockEntityData::lucky)
+                ).apply(instance) { activeTicks, activeEnemies, lucky ->
+                    TotemStatueBlockEntityData(activeTicks, activeEnemies.toMutableList(), lucky)
                 }
             }
         }
@@ -196,7 +198,7 @@ class TotemStatueBlockEntity(
 
     override fun saveAdditional(view: ValueOutput) {
         super.saveAdditional(view)
-        view.store(DATA_KEY, TotemStatueBlockEntityData.CODEC, TotemStatueBlockEntityData(activeTicks, activeEnemies))
+        view.store(DATA_KEY, TotemStatueBlockEntityData.CODEC, TotemStatueBlockEntityData(activeTicks, activeEnemies, lucky))
     }
 
     override fun loadAdditional(view: ValueInput) {
@@ -206,6 +208,7 @@ class TotemStatueBlockEntity(
             .orElseGet { TotemStatueBlockEntityData() }
         activeTicks = data.activeTicks
         activeEnemies = data.activeEnemies
+        lucky = data.lucky
     }
 
     override fun getUpdatePacket(): Packet<ClientGamePacketListener> = ClientboundBlockEntityDataPacket.create(this)

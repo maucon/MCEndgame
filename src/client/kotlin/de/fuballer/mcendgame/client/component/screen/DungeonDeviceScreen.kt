@@ -169,40 +169,26 @@ class DungeonDeviceScreen(
         addRenderableWidget(
             ImageButton(commandButtonsX, basePanelY, 20, 18, DUNGEON_TREE_BUTTON_TEXTURES) { button ->
                 Minecraft.getInstance().connection?.sendCommand(DungeonTreeCommand.NAME)
-            }.apply {
-                setTooltip(Tooltip.create(DUNGEON_TREE_BUTTON_TOOLTIP_TEXT))
-            }
+            }.apply { setTooltip(Tooltip.create(DUNGEON_TREE_BUTTON_TOOLTIP_TEXT)) }
         )
         addRenderableWidget(
             ImageButton(commandButtonsX, basePanelY + (18 + COMMAND_BUTTONS_OFFSET), 20, 18, TOTEMS_BUTTON_TEXTURES) { button ->
                 Minecraft.getInstance().connection?.sendCommand(TotemCommand.NAME)
-            }.apply {
-                setTooltip(Tooltip.create(TOTEMS_BUTTON_TOOLTIP_TEXT))
-            }
+            }.apply { setTooltip(Tooltip.create(TOTEMS_BUTTON_TOOLTIP_TEXT)) }
         )
         addRenderableWidget(
             ImageButton(commandButtonsX, basePanelY + 2 * (18 + COMMAND_BUTTONS_OFFSET), 20, 18, FILTER_BUTTON_TEXTURES) { button ->
                 Minecraft.getInstance().connection?.sendCommand(ItemFilterCommand.NAME)
-            }.apply {
-                setTooltip(Tooltip.create(FILTER_BUTTON_TOOLTIP_TEXT))
-            }
+            }.apply { setTooltip(Tooltip.create(FILTER_BUTTON_TOOLTIP_TEXT)) }
         )
         addRenderableWidget(
             ImageButton(commandButtonsX, basePanelY + 3 * (18 + COMMAND_BUTTONS_OFFSET), 20, 18, KILLER_BUTTON_TEXTURES) { button ->
                 Minecraft.getInstance().connection?.sendCommand(KillerCommand.NAME)
-            }.apply {
-                setTooltip(Tooltip.create(KILLER_BUTTON_TOOLTIP_TEXT))
-            }
+            }.apply { setTooltip(Tooltip.create(KILLER_BUTTON_TOOLTIP_TEXT)) }
         )
         addRenderableWidget(
-            ImageButton(
-                commandButtonsX,
-                basePanelY + 3 * (18 + COMMAND_BUTTONS_OFFSET),
-                20,
-                18,
-                TRAINING_BUTTON_TEXTURES,
-                ::onCreateTrainingDungeonButtonPress
-            ).apply { setTooltip(Tooltip.create(TRAINING_BUTTON_TOOLTIP_TEXT)) }
+            ImageButton(commandButtonsX, basePanelY + 4 * (18 + COMMAND_BUTTONS_OFFSET), 20, 18, TRAINING_BUTTON_TEXTURES, ::onCreateTrainingDungeonButtonPress)
+                .apply { setTooltip(Tooltip.create(TRAINING_BUTTON_TOOLTIP_TEXT)) }
         )
 
         initLevelScalingDetails(playerDungeonLevel.level)

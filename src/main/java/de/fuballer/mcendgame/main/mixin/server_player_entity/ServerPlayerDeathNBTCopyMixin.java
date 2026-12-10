@@ -19,5 +19,6 @@ public class ServerPlayerDeathNBTCopyMixin {
 
         PlayerEntityMixinExtension.INSTANCE.setDungeonLevel(player, PlayerEntityMixinExtension.INSTANCE.getDungeonLevel(oldPlayer));
         PlayerEntityMixinExtension.INSTANCE.setDungeonSeed(player, PlayerEntityMixinExtension.INSTANCE.getDungeonSeed(oldPlayer));
+        PlayerEntityMixinExtension.INSTANCE.setDungeonTree(player, PlayerEntityMixinExtension.INSTANCE.getDungeonTree(oldPlayer));
     }
 }
