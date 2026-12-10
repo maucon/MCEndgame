@@ -1,9 +1,7 @@
 package de.fuballer.mcendgame.client.component.block
 
-import de.fuballer.mcendgame.client.component.block.totem_statue.TotemStatueBlockEntityRenderState
 import de.fuballer.mcendgame.client.component.block.totem_statue.TotemStatueBlockEntityRenderer
 import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
-import de.fuballer.mcendgame.main.component.block.blocks.totem_statue.TotemStatueBlockEntity
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.initializer.Initializer
 import net.minecraft.client.core.registries.BuiltInClientRegistries
