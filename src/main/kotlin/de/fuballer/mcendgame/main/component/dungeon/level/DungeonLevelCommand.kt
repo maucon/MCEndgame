@@ -1,9 +1,9 @@
 package de.fuballer.mcendgame.main.component.dungeon.level
 
 import com.mojang.brigadier.Command
-import com.mojang.brigadier.arguments.IntegerArgumentType
+import net.minecraft.commands.arguments.IntegerArgument
 import com.mojang.brigadier.context.CommandContext
-import de.fuballer.mcendgame.main.util.extension.ServerCommandSourceExtension.isModerator
+import de.fuballer.mcendgame.main.util.extension.ServerCommandSourceExtension.moderatorPermissionCheck
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonLevel
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.setDungeonLevel
 import de.maucon.mauconframework.di.annotation.Injectable
@@ -36,31 +36,31 @@ class DungeonLevelCommand {
     fun register() = CommandRegistrationCallback.EVENT.register(CommandRegistrationCallback { dispatcher, _, _ ->
         dispatcher.register(
             Commands.literal(NAME)
-                .requires { it.isModerator() }
+                .requires(moderatorPermissionCheck())
                 .then(
                     Commands.argument(PLAYER_ENTITIES_ARGUMENT, EntityArgument.players())
                         .then(
-                            Commands.argument(LEVEL_ARGUMENT, IntegerArgumentType.integer(1))
+                            Commands.argument(LEVEL_ARGUMENT, IntegerArgument.integer(1))
                                 .executes { context ->
                                     val players = EntityArgument.getPlayers(context, PLAYER_ENTITIES_ARGUMENT).toList()
-                                    val level = IntegerArgumentType.getInteger(context, LEVEL_ARGUMENT)
+                                    val level = IntegerArgument.getInteger(context, LEVEL_ARGUMENT)
                                     execute(context, players, level)
                                 }
                                 .then(
-                                    Commands.argument(PROGRESS_ARGUMENT, IntegerArgumentType.integer(0, DungeonLevelSettings.LEVEL_INCREASE_THRESHOLD - 1))
+                                    Commands.argument(PROGRESS_ARGUMENT, IntegerArgument.integer(0, DungeonLevelSettings.LEVEL_INCREASE_THRESHOLD - 1))
                                         .executes { context ->
                                             val players = EntityArgument.getPlayers(context, PLAYER_ENTITIES_ARGUMENT).toList()
-                                            val level = IntegerArgumentType.getInteger(context, LEVEL_ARGUMENT)
-                                            val progress = IntegerArgumentType.getInteger(context, PROGRESS_ARGUMENT)
+                                            val level = IntegerArgument.getInteger(context, LEVEL_ARGUMENT)
+                                            val progress = IntegerArgument.getInteger(context, PROGRESS_ARGUMENT)
                                             execute(context, players, level, progress)
                                         }
                                         .then(
-                                            Commands.argument(HIGHEST_REACHED_ARGUMENT, IntegerArgumentType.integer())
+                                            Commands.argument(HIGHEST_REACHED_ARGUMENT, IntegerArgument.integer())
                                                 .executes { context ->
                                                     val players = EntityArgument.getPlayers(context, PLAYER_ENTITIES_ARGUMENT).toList()
-                                                    val level = IntegerArgumentType.getInteger(context, LEVEL_ARGUMENT)
-                                                    val progress = IntegerArgumentType.getInteger(context, PROGRESS_ARGUMENT)
-                                                    val highestReached = IntegerArgumentType.getInteger(context, HIGHEST_REACHED_ARGUMENT)
+                                                    val level = IntegerArgument.getInteger(context, LEVEL_ARGUMENT)
+                                                    val progress = IntegerArgument.getInteger(context, PROGRESS_ARGUMENT)
+                                                    val highestReached = IntegerArgument.getInteger(context, HIGHEST_REACHED_ARGUMENT)
                                                     execute(context, players, level, progress, highestReached)
                                                 }
                                         ))))

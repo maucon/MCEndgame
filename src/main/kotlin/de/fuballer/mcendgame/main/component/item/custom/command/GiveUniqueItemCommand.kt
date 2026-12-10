@@ -1,10 +1,10 @@
 package de.fuballer.mcendgame.main.component.item.custom.command
 
 import com.mojang.brigadier.Command
-import com.mojang.brigadier.arguments.StringArgumentType
+import net.minecraft.commands.arguments.StringArgument
 import com.mojang.brigadier.context.CommandContext
 import de.fuballer.mcendgame.main.component.item.custom.UniqueAttributesItemInterface
-import de.fuballer.mcendgame.main.util.extension.ServerCommandSourceExtension.isModerator
+import de.fuballer.mcendgame.main.util.extension.ServerCommandSourceExtension.moderatorPermissionCheck
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.initializer.Initializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
@@ -24,13 +24,13 @@ class GiveUniqueItemCommand {
     fun register() = CommandRegistrationCallback.EVENT.register(CommandRegistrationCallback { dispatcher, _, _ ->
         dispatcher.register(
             Commands.literal(NAME)
-                .requires { it.isModerator() }
+                .requires(moderatorPermissionCheck())
                 .then(
                     Commands.argument(UNIQUE_ITEM_ARGUMENT, UniqueItemArgumentType.INSTANCE.toBrigadier())
-                        .suggests(UniqueItemSuggestionProvider())
+                        .suggests(UniqueItemSuggestionProvider().toBrigadier())
                         .executes { giveUniqueItem(it, false) }
                         .then(
-                            Commands.argument(DOUBLE_ROLLS_ARGUMENT, StringArgumentType.greedyString())
+                            Commands.argument(DOUBLE_ROLLS_ARGUMENT, StringArgument.greedyString())
                                 .executes { giveUniqueItem(it, true) }
                         )
                 )

@@ -1,10 +1,10 @@
 package de.fuballer.mcendgame.main.component.item.custom.totem.command
 
 import com.mojang.brigadier.Command
-import com.mojang.brigadier.arguments.IntegerArgumentType
+import net.minecraft.commands.arguments.IntegerArgument
 import com.mojang.brigadier.context.CommandContext
 import de.fuballer.mcendgame.main.component.item.custom.totem.TotemItem
-import de.fuballer.mcendgame.main.util.extension.ServerCommandSourceExtension.isModerator
+import de.fuballer.mcendgame.main.util.extension.ServerCommandSourceExtension.moderatorPermissionCheck
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.initializer.Initializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
@@ -26,13 +26,13 @@ class GiveTotemItemCommand {
     fun register() = CommandRegistrationCallback.EVENT.register(CommandRegistrationCallback { dispatcher, _, _ ->
         dispatcher.register(
             Commands.literal(NAME)
-                .requires {  it.isModerator() }
+                .requires(moderatorPermissionCheck())
                 .then(
                     Commands.argument(TOTEM_ITEM_ARGUMENT, TotemItemArgumentType.INSTANCE.toBrigadier())
-                        .suggests(TotemItemSuggestionProvider())
+                        .suggests(TotemItemSuggestionProvider().toBrigadier())
                         .executes { giveTotemItem(it, false) }
                         .then(
-                            Commands.argument(TIER_ARGUMENT, IntegerArgumentType.integer(0))
+                            Commands.argument(TIER_ARGUMENT, IntegerArgument.integer(0))
                                 .executes { giveTotemItem(it, true) }
                         )
                 )
