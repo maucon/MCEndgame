@@ -47,7 +47,9 @@ class DungeonPortalService(
         RuntimeConfig.SERVER.execute {
             val portals = createEntryPortals(deviceCenterPos, portalType, event.originWorld, dungeonTeleportLocation)
                 .mapNotNull { EntityReference.of(it) }
-                .toMutableList()
+                .toMutableSet()
+
+            event.dungeonDeviceBlockEntity.setPortals(portals)
 
             val entity = DungeonPortalEntity(deviceId, dungeonWorld, leaveLocation, portals)
             dungeonPortalRepo.save(entity)

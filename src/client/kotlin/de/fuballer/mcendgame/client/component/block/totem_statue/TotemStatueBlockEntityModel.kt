@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.client.component.block.totem_statue
 
-import de.fuballer.mcendgame.client.component.block.totem_statue.TotemStatueBlockEntityModel.TotemStatueModelState
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import net.minecraft.client.model.Model
 import net.minecraft.client.model.geom.ModelLayerLocation
@@ -14,7 +13,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes
 
 class TotemStatueBlockEntityModel(
     root: ModelPart,
-) : Model<TotemStatueModelState>(root, RenderTypes::entityTranslucent) {
+) : Model<Unit>(root, RenderTypes::entityTranslucent) {
     companion object {
         val MODEL_LAYER = ModelLayerLocation(IdentifierUtil.default("totem_statue"), "main")
 
@@ -36,6 +35,4 @@ class TotemStatueBlockEntityModel(
             return LayerDefinition.create(modelData, 32, 64)
         }
     }
-
-    class TotemStatueModelState()
 }

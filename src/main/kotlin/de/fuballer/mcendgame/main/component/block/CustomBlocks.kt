@@ -21,7 +21,10 @@ object CustomBlocks {
         Properties.of()
             .explosionResistance(1200F)
             .destroyTime(10F)
-            .requiresCorrectToolForDrops(),
+            .requiresCorrectToolForDrops()
+            .lightLevel { state -> 8 + state.getValue(DungeonDeviceBlock.ACTIVE_PORTALS) }
+            .sound(SoundType.COPPER)
+            .noOcclusion(),
         CustomBlockItemIds.DUNGEON_DEVICE,
     )
 

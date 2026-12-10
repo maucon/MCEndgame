@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.main.component.particle
 
 import com.mojang.serialization.MapCodec
+import de.fuballer.mcendgame.main.component.block.blocks.dungeon_device.DungeonDeviceBlock
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import de.maucon.mauconframework.di.annotation.Injectable
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes
@@ -37,6 +38,12 @@ object CustomParticleTypes {
         false,
         { _ -> DemonkinEmpowerParticleEffect.CODEC },
         { _ -> DemonkinEmpowerParticleEffect.PACKET_CODEC },
+    )
+    val DUNGEON_DEVICE_PORTAL = registerComplex<DungeonDevicePortalParticleEffect>(
+        "dungeon_device_portal",
+        false,
+        { _ -> DungeonDevicePortalParticleEffect.CODEC },
+        { _ -> DungeonDevicePortalParticleEffect.PACKET_CODEC },
     )
     val ABSORB_BOSS_POWER = registerComplex<AbsorbBossPowerParticleEffect>(
         "absorb_boss_power",
