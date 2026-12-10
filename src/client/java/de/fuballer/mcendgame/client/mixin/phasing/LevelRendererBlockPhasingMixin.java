@@ -5,7 +5,6 @@ import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
 import de.fuballer.mcendgame.main.util.extension.EntityExtension;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,7 +19,6 @@ public class LevelRendererBlockPhasingMixin {
     )
     void renderSky(
             FrameGraphBuilder frame,
-            CameraRenderState cameraState,
             GpuBufferSlice skyFog,
             CallbackInfo ci
     ) {
