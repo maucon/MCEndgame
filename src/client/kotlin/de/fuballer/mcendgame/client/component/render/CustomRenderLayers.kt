@@ -27,6 +27,7 @@ object CustomRenderLayers {
             else CustomRenderPipelines.GHOSTLY_OIT.get(stage)
         }
             .withTexture("Sampler0", texture)
+            .useOverlay()
             .affectsCrumbling()
             .sortOnUpload()
             .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)

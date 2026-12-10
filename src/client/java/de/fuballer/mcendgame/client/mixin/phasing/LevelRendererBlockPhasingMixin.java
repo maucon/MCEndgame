@@ -1,30 +1,24 @@
 package de.fuballer.mcendgame.client.mixin.phasing;
 
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
 import de.fuballer.mcendgame.main.util.extension.EntityExtension;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LevelRenderer.class)
 public class LevelRendererBlockPhasingMixin {
     @Inject(
-            method = "addSkyPass",
+            method = "shouldRenderSky",
             at = @At("HEAD"),
             cancellable = true
     )
-    void renderSky(
-            FrameGraphBuilder frame,
-            GpuBufferSlice skyFog,
-            CallbackInfo ci
-    ) {
+    void hideSkyWhenBlockPhasing(CallbackInfoReturnable<Boolean> cir) {
         var player = Minecraft.getInstance().player;
         if (player == null) return;
         if (!EntityExtension.INSTANCE.isBlockPhasingAtEyes(player)) return;
-        ci.cancel();
+        cir.setReturnValue(false);
     }
 }
