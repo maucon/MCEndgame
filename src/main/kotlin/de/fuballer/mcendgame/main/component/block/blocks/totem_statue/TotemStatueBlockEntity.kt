@@ -7,8 +7,10 @@ import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encount
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterActivatedEvent
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterCompletedEvent
+import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterPreparationCommand
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemStatueSpawnEnemiesCommand
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.core.BlockPos
@@ -53,18 +55,21 @@ class TotemStatueBlockEntity(
     private var activeTicks = -1
     private var spawnPositions = listOf<BlockPos>()
     private var activeEnemies = mutableListOf<UUID>()
+    private var lucky: Boolean = false
 
     private data class TotemStatueBlockEntityData(
         val activeTicks: Int = -1,
         val activeEnemies: MutableList<UUID> = mutableListOf(),
+        val lucky: Boolean = false,
     ) {
         companion object {
             val CODEC: Codec<TotemStatueBlockEntityData> = RecordCodecBuilder.create { instance ->
                 instance.group(
                     Codec.INT.fieldOf("active_ticks").forGetter(TotemStatueBlockEntityData::activeTicks),
                     UUIDUtil.AUTHLIB_CODEC.listOf().fieldOf("active_enemies").forGetter(TotemStatueBlockEntityData::activeEnemies),
-                ).apply(instance) { activeTicks, activeEnemies ->
-                    TotemStatueBlockEntityData(activeTicks, activeEnemies.toMutableList())
+                    Codec.BOOL.optionalFieldOf("lucky", false).forGetter(TotemStatueBlockEntityData::lucky)
+                ).apply(instance) { activeTicks, activeEnemies, lucky ->
+                    TotemStatueBlockEntityData(activeTicks, activeEnemies.toMutableList(), lucky)
                 }
             }
         }
@@ -113,8 +118,11 @@ class TotemStatueBlockEntity(
     private fun activate(player: Player) {
         val serverWorld = level as? ServerLevel ?: return
         val level = serverWorld.getDungeonLevel()
-        val enemyCount = TotemEncounterSettings.getEnemyCount(level)
-        spawnPositions = getNearbyBlockPos(enemyCount)
+        val baseEnemyCount = TotemEncounterSettings.getEnemyCount(level)
+
+        val cmd = CommandGateway.apply(TotemEncounterPreparationCommand(serverWorld.getDungeonTree(), baseEnemyCount))
+        spawnPositions = getNearbyBlockPos(cmd.enemyCount)
+        lucky = cmd.isLucky
 
         val event = TotemEncounterActivatedEvent(player)
         EventGateway.publish(event)
@@ -181,7 +189,7 @@ class TotemStatueBlockEntity(
 
         world.setBlockAndUpdate(worldPosition, Blocks.AIR.defaultBlockState())
 
-        val stack = TotemEncounterSettings.getTotemReward(world.getDungeonLevel())
+        val stack = TotemEncounterSettings.getTotemReward(world.getDungeonLevel(), lucky)
         val itemEntity = ItemEntity(world, worldPosition.x + 0.5, worldPosition.y + 0.5, worldPosition.z + 0.5, stack)
         RuntimeConfig.SERVER.execute { world.addFreshEntity(itemEntity) }
 
@@ -190,7 +198,7 @@ class TotemStatueBlockEntity(
 
     override fun saveAdditional(view: ValueOutput) {
         super.saveAdditional(view)
-        view.store(DATA_KEY, TotemStatueBlockEntityData.CODEC, TotemStatueBlockEntityData(activeTicks, activeEnemies))
+        view.store(DATA_KEY, TotemStatueBlockEntityData.CODEC, TotemStatueBlockEntityData(activeTicks, activeEnemies, lucky))
     }
 
     override fun loadAdditional(view: ValueInput) {
@@ -200,6 +208,7 @@ class TotemStatueBlockEntity(
             .orElseGet { TotemStatueBlockEntityData() }
         activeTicks = data.activeTicks
         activeEnemies = data.activeEnemies
+        lucky = data.lucky
     }
 
     override fun getUpdatePacket(): Packet<ClientGamePacketListener> = ClientboundBlockEntityDataPacket.create(this)

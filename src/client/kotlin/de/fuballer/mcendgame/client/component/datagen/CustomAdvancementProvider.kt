@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.client.component.datagen
 import de.fuballer.mcendgame.main.component.advancement.AdvancementCriteria
 import de.fuballer.mcendgame.main.component.advancement.AdvancementEvent
 import de.fuballer.mcendgame.main.component.block.CustomBlocks
+import de.fuballer.mcendgame.main.component.dungeon.tree.DungeonTreeSettings
 import de.fuballer.mcendgame.main.component.entity.custom.CustomEntityIds
 import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.BanditType
 import de.fuballer.mcendgame.main.component.item.custom.armor.CustomArmorItems
@@ -12,6 +13,7 @@ import de.fuballer.mcendgame.main.component.tags.CustomTags
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider
+import net.minecraft.ChatFormatting
 import net.minecraft.advancements.Advancement
 import net.minecraft.advancements.AdvancementHolder
 import net.minecraft.advancements.AdvancementType
@@ -19,17 +21,14 @@ import net.minecraft.advancements.predicates.ItemPredicate
 import net.minecraft.advancements.triggers.*
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.component.DataComponentPatch
-import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.MutableComponent
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
-import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.Items
-import net.minecraft.world.item.equipment.trim.ArmorTrim
-import net.minecraft.world.item.equipment.trim.TrimMaterials
-import net.minecraft.world.item.equipment.trim.TrimPatterns
 import java.util.concurrent.CompletableFuture
 import java.util.function.Consumer
 
@@ -37,7 +36,6 @@ class CustomAdvancementProvider(
     output: FabricPackOutput,
     registryLookup: CompletableFuture<HolderLookup.Provider>,
 ) : FabricAdvancementProvider(output, registryLookup) {
-
     private val regularBossIds = listOf(
         CustomEntityIds.ARACHNE.identifier(),
         CustomEntityIds.BONECRUSHER.identifier(),
@@ -73,7 +71,7 @@ class CustomAdvancementProvider(
         val obtainNetherStar = save(
             consumer,
             "obtain_nether_star",
-            child(root, "obtain_nether_star", Items.NETHER_STAR, AdvancementType.TASK, hidden = true)
+            child(root, "obtain_nether_star", Items.NETHER_STAR, AdvancementType.TASK)
                 .addCriterion("obtain_nether_star", inventoryHas(Items.NETHER_STAR))
         )
 
@@ -87,7 +85,7 @@ class CustomAdvancementProvider(
         val enterDungeon = save(
             consumer,
             "enter_dungeon",
-            child(craftDungeonDevice, "enter_dungeon", Items.ENDER_EYE, AdvancementType.TASK, hidden = true)
+            child(craftDungeonDevice, "enter_dungeon", Items.ENDER_EYE, AdvancementType.TASK)
                 .addCriterion("join_dungeon", custom(AdvancementEvent.JOIN_DUNGEON))
         )
 
@@ -107,8 +105,9 @@ class CustomAdvancementProvider(
         }
         save(consumer, "kill_100_enemies", kill100Builder)
 
-        dungeonFeaturesBranch(firstBoss, consumer, itemLookup, registryLookup)
+        dungeonFeaturesBranch(firstBoss, consumer, itemLookup)
         itemModificationBranch(firstBoss, consumer, itemLookup)
+        skillPointBranch(firstBoss, consumer)
 
         val allBossesBuilder = child(firstBoss, "all_bosses", Items.WITHER_SKELETON_SKULL, AdvancementType.CHALLENGE)
         regularBossIds.forEach { bossId ->
@@ -117,79 +116,13 @@ class CustomAdvancementProvider(
                 custom(AdvancementEvent.BOSS_KILLED, detail = bossId.toString()),
             )
         }
-        val allBosses = save(consumer, "all_bosses", allBossesBuilder)
-
-        // pinnacle bosses
-        save(
-            consumer,
-            "beastweaver",
-            child(allBosses, "beastweaver", AspectItems.VERDANT_SIGIL, AdvancementType.CHALLENGE)
-                .addCriterion(
-                    "kill_beastweaver",
-                    custom(AdvancementEvent.BOSS_KILLED, detail = IdentifierUtil.default("beastweaver").toString()),
-                )
-        )
-        val killDemonkin = save(
-            consumer,
-            "demonkin",
-            child(allBosses, "demonkin", AspectItems.SCORCHED_SIGIL, AdvancementType.CHALLENGE)
-                .addCriterion(
-                    "kill_thar_zul",
-                    custom(AdvancementEvent.BOSS_KILLED, detail = IdentifierUtil.default("thar_zul").toString()),
-                )
-                .addCriterion(
-                    "kill_thal_veyra",
-                    custom(AdvancementEvent.BOSS_KILLED, detail = IdentifierUtil.default("thal_veyra").toString()),
-                )
-        )
-
-        save(
-            consumer,
-            "enter_demonic_crucible",
-            child(killDemonkin, "enter_demonic_crucible", AspectItems.DEMONIC_KEY, AdvancementType.TASK, hidden = true)
-                .addCriterion("enter_demonic_crucible", custom(AdvancementEvent.DEMONIC_CRUCIBLE_JOINED))
-        )
-    }
-
-    fun itemModificationBranch(
-        parent: AdvancementHolder,
-        consumer: Consumer<AdvancementHolder>,
-        itemLookup: HolderGetter<Item>
-    ) {
-        val getCrystal = save(
-            consumer,
-            "get_crystal",
-            child(parent, "get_crystal", CrystalItems.REFORGE_CRYSTAL, AdvancementType.TASK, hidden = true)
-                .addCriterion("get_crystal", inventoryHasTag(CustomTags.CRYSTAL, itemLookup))
-        )
-
-        val useCrystalForge = save(
-            consumer,
-            "use_crystal_forge",
-            child(getCrystal, "use_crystal_forge", CustomBlocks.CRYSTAL_FORGE.asItem(), AdvancementType.TASK)
-                .addCriterion("use_crystal_forge", custom(AdvancementEvent.CRYSTAL_FORGED))
-        )
-
-        val singleCorrupt = save(
-            consumer,
-            "use_corruption_crystal",
-            child(useCrystalForge, "use_corruption_crystal", CrystalItems.CORRUPTION_CRYSTAL.asItem(), AdvancementType.GOAL)
-                .addCriterion("use_corruption_crystal", custom(AdvancementEvent.ITEM_CORRUPTED))
-        )
-
-        save(
-            consumer,
-            "demonic_crucible",
-            child(singleCorrupt, "demonic_crucible", CustomBlocks.DEMONIC_CRUCIBLE.asItem(), AdvancementType.CHALLENGE)
-                .addCriterion("use_demonic_crucible", custom(AdvancementEvent.DEMONIC_CRUCIBLE_USED))
-        )
+        save(consumer, "all_bosses", allBossesBuilder)
     }
 
     fun dungeonFeaturesBranch(
         parent: AdvancementHolder,
         consumer: Consumer<AdvancementHolder>,
         itemLookup: HolderGetter<Item>,
-        registryLookup: HolderLookup.Provider,
     ) {
         // elite
         val killElite = save(
@@ -236,15 +169,10 @@ class CustomAdvancementProvider(
         )
 
         // loot goblin
-        val trim = ArmorTrim(
-            registryLookup.lookupOrThrow(Registries.TRIM_MATERIAL).getOrThrow(TrimMaterials.LAPIS),
-            registryLookup.lookupOrThrow(Registries.TRIM_PATTERN).getOrThrow(TrimPatterns.COAST)
-        )
-        val icon = ItemStackTemplate(Items.GOLDEN_CHESTPLATE, DataComponentPatch.builder().set(DataComponents.TRIM, trim).build())
         save(
             consumer,
             "kill_loot_goblin",
-            child(parent, "kill_loot_goblin", icon, AdvancementType.TASK, hidden = true)
+            child(parent, "kill_loot_goblin", Items.GOLDEN_CHESTPLATE, AdvancementType.TASK, hidden = true)
                 .addCriterion("kill_loot_goblin", custom(AdvancementEvent.LOOT_GOBLIN_KILLED))
         )
 
@@ -266,9 +194,107 @@ class CustomAdvancementProvider(
         save(consumer, "kill_all_bandits", allBanditsBuilder)
     }
 
+    fun itemModificationBranch(
+        parent: AdvancementHolder,
+        consumer: Consumer<AdvancementHolder>,
+        itemLookup: HolderGetter<Item>
+    ) {
+        val getCrystal = save(
+            consumer,
+            "get_crystal",
+            child(parent, "get_crystal", CrystalItems.REFORGE_CRYSTAL, AdvancementType.TASK, hidden = true)
+                .addCriterion("get_crystal", inventoryHasTag(CustomTags.CRYSTAL, itemLookup))
+        )
+
+        val useCrystalForge = save(
+            consumer,
+            "use_crystal_forge",
+            child(getCrystal, "use_crystal_forge", CustomBlocks.CRYSTAL_FORGE.asItem(), AdvancementType.TASK)
+                .addCriterion("use_crystal_forge", custom(AdvancementEvent.CRYSTAL_FORGED))
+        )
+
+        val singleCorrupt = save(
+            consumer,
+            "use_corruption_crystal",
+            child(useCrystalForge, "use_corruption_crystal", CrystalItems.CORRUPTION_CRYSTAL.asItem(), AdvancementType.GOAL)
+                .addCriterion("use_corruption_crystal", custom(AdvancementEvent.ITEM_CORRUPTED))
+        )
+
+        save(
+            consumer,
+            "demonic_crucible",
+            child(singleCorrupt, "demonic_crucible", CustomBlocks.DEMONIC_CRUCIBLE.asItem(), AdvancementType.CHALLENGE)
+                .addCriterion("use_demonic_crucible", custom(AdvancementEvent.DEMONIC_CRUCIBLE_USED))
+        )
+    }
+
+    fun skillPointBranch(
+        parent: AdvancementHolder,
+        consumer: Consumer<AdvancementHolder>,
+    ) {
+        val last = DungeonTreeSettings.CLEAR_DUNGEON_SKILL_POINT_RANGE.fold(parent) { previous, level ->
+            val id = "clear_dungeon_level_$level"
+            val builder = child(previous, id, CustomBlocks.DUNGEON_DEVICE.asItem(), AdvancementType.TASK, skillPoints = DungeonTreeSettings.DUNGEON_CLEAR_SKILL_POINTS)
+                .addCriterion(
+                    "clear_dungeon_level_$level",
+                    custom(AdvancementEvent.DUNGEON_COMPLETED, value = level),
+                )
+
+            save(consumer, DungeonTreeSettings.CLEAR_DUNGEON_LEVEL_ADVANCEMENT_ID(level), builder)
+        }
+
+        pinnacleBossBranch(last, consumer)
+    }
+
+    fun pinnacleBossBranch(
+        parent: AdvancementHolder,
+        consumer: Consumer<AdvancementHolder>
+    ) {
+        save(
+            consumer,
+            DungeonTreeSettings.BEASTWEAVER_ADVANCEMENT_ID,
+            child(parent, "beastweaver", AspectItems.VERDANT_SIGIL, AdvancementType.CHALLENGE, skillPoints = DungeonTreeSettings.PINNACLE_BOSS_SKILL_POINTS)
+                .addCriterion(
+                    "kill_beastweaver",
+                    custom(AdvancementEvent.BOSS_KILLED, detail = IdentifierUtil.default("beastweaver").toString()),
+                )
+        )
+        val killDemonkin = save(
+            consumer,
+            DungeonTreeSettings.DEMONKIN_ADVANCEMENT_ID,
+            child(parent, "demonkin", AspectItems.SCORCHED_SIGIL, AdvancementType.CHALLENGE, skillPoints = DungeonTreeSettings.PINNACLE_BOSS_SKILL_POINTS)
+                .addCriterion(
+                    "kill_thar_zul",
+                    custom(AdvancementEvent.BOSS_KILLED, detail = IdentifierUtil.default("thar_zul").toString()),
+                )
+                .addCriterion(
+                    "kill_thal_veyra",
+                    custom(AdvancementEvent.BOSS_KILLED, detail = IdentifierUtil.default("thal_veyra").toString()),
+                )
+        )
+
+        save(
+            consumer,
+            "enter_demonic_crucible",
+            child(killDemonkin, "enter_demonic_crucible", AspectItems.DEMONIC_KEY, AdvancementType.TASK, hidden = true)
+                .addCriterion("enter_demonic_crucible", custom(AdvancementEvent.DEMONIC_CRUCIBLE_JOINED))
+        )
+    }
+
     private fun title(id: String) = Component.translatable("advancements.mcendgame.$id.title")
 
-    private fun description(id: String) = Component.translatable("advancements.mcendgame.$id.description")
+    private fun description(id: String, skillPoints: Int = 0): MutableComponent {
+        val base = Component.translatable("advancements.mcendgame.$id.description")
+        if (skillPoints <= 0) return base
+
+        val key = if (skillPoints == 1) "grants_skill_point" else "grants_skill_points"
+        return base
+            .append(CommonComponents.NEW_LINE)
+            .append(
+                Component.translatable("advancements.mcendgame.$key", skillPoints)
+                    .withStyle { style -> style.withBold(false).withColor(ChatFormatting.GOLD) }
+            )
+    }
 
     private fun custom(event: AdvancementEvent, detail: String = "", value: Int = 0) =
         AdvancementCriteria.criterion(event, detail, value)
@@ -290,27 +316,22 @@ class CustomAdvancementProvider(
         showToast: Boolean = true,
         announceChat: Boolean = true,
         hidden: Boolean = false,
+        skillPoints: Int = 0,
     ): Advancement.Builder = Advancement.Builder()
         .parent(parent)
-        .display(icon, title(id), description(id), type, showToast, announceChat, hidden)
-
-    private fun child(
-        parent: AdvancementHolder,
-        id: String,
-        icon: ItemStackTemplate,
-        type: AdvancementType,
-        showToast: Boolean = true,
-        announceChat: Boolean = true,
-        hidden: Boolean = false,
-    ): Advancement.Builder = Advancement.Builder()
-        .parent(parent)
-        .display(icon, title(id), description(id), type, showToast, announceChat, hidden)
+        .display(icon, title(id), description(id, skillPoints), type, showToast, announceChat, hidden)
 
     private fun save(
         consumer: Consumer<AdvancementHolder>,
         id: String,
         builder: Advancement.Builder,
+    ) = save(consumer, IdentifierUtil.default(id), builder)
+
+    private fun save(
+        consumer: Consumer<AdvancementHolder>,
+        identifier: Identifier,
+        builder: Advancement.Builder,
     ): AdvancementHolder {
-        return builder.build(IdentifierUtil.default(id)).also { consumer.accept(it) }
+        return builder.build(identifier).also { consumer.accept(it) }
     }
 }

@@ -37,9 +37,10 @@ class EquipmentGenerationService(
         generateEnemiesCommand: DungeonGenerateEnemiesCommand,
     ) {
         val equipmentData = EquipmentGenerationData(
-            generateEnemiesCommand.uniqueEquipmentProbability,
+            generateEnemiesCommand.getUniqueEquipmentProbability(),
             isLootGoblin && generateEnemiesCommand.lootGoblinLuckyAttributes,
             generateEnemiesCommand.additionalAttributeProbabilities,
+            generateEnemiesCommand.upgradeBaseMaterialProbability,
             if (isLootGoblin) getArmorTrim(server, random) else null
         )
 
@@ -179,8 +180,13 @@ class EquipmentGenerationService(
         data: EquipmentGenerationData,
     ): ItemStack? {
         val rolls = EquipmentGenerationSettings.calculateEquipmentRollTries(level)
-        val equipment = RandomUtil.pickBestOf(equipmentOptions, rolls, random).option ?: return null
+        var equipmentOption = RandomUtil.pickBestOf(equipmentOptions, rolls, random)
 
+        if (Random.nextDouble() <= data.upgradeBaseMaterialProbability) {
+            equipmentOptions.filter { it.tier > equipmentOption.tier }.minByOrNull { it.tier }?.let { equipmentOption = it }
+        }
+
+        val equipment = equipmentOption.option ?: return null
         return createEquipment(level, equipment, entityEquipmentClass, server, random, data)
     }
 

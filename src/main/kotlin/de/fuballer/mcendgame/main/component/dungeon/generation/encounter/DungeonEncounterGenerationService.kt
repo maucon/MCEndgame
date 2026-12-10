@@ -5,6 +5,7 @@ import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messagi
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.GenerateDungeonEncountersEvent
 import de.fuballer.mcendgame.main.component.dungeon.seed.PlayerDungeonSeed
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventGateway
@@ -22,7 +23,7 @@ class DungeonEncounterGenerationService {
         aspects: Map<AspectItem, Int>,
         random: Random,
     ) {
-        val collectCommand = CollectDungeonEncountersCommand(random, dungeonLevel, playerSeed, aspects)
+        val collectCommand = CollectDungeonEncountersCommand(random, dungeonLevel, playerSeed, aspects, world.getDungeonTree())
         val cmd = CommandGateway.apply(collectCommand)
 
         val generateEvent = GenerateDungeonEncountersEvent(

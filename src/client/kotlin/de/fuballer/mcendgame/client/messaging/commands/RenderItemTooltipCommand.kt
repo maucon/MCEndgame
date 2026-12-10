@@ -1,4 +1,4 @@
-package de.fuballer.mcendgame.client.messaging
+package de.fuballer.mcendgame.client.messaging.commands
 
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.Item

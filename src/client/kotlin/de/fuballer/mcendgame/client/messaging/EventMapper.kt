@@ -1,5 +1,8 @@
 package de.fuballer.mcendgame.client.messaging
 
+import de.fuballer.mcendgame.client.messaging.commands.CollectRenderSubmitsCommand
+import de.fuballer.mcendgame.client.messaging.commands.RegisterLivingEntityFeatureRendererCommand
+import de.fuballer.mcendgame.client.messaging.commands.RenderItemTooltipCommand
 import de.fuballer.mcendgame.client.messaging.events.ClientEndTickEvent
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.di.annotation.Injectable

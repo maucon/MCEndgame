@@ -6,5 +6,6 @@ data class EquipmentGenerationData(
     val uniqueProbability: Double,
     val luckyAttributes: Boolean,
     val additionalAttributeProbabilities: List<Double>,
+    val upgradeBaseMaterialProbability: Double,
     val armorTrim: ArmorTrim?,
 )

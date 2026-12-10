@@ -6,7 +6,6 @@ import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItems
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossKilledMessageCommand
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossSpawnPortalCommand
-import de.fuballer.mcendgame.main.util.extension.EntityExtension.getTotalCustomAttributeLootMultiplier
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.fuballer.mcendgame.main.util.random.RandomUtil
@@ -60,7 +59,7 @@ object ScorchedSigilService {
         val serverLevel = event.world as? ServerLevel ?: return
         if (!serverLevel.getDungeonAspects().containsKey(AspectItems.SCORCHED_SIGIL)) return
 
-        val probability = serverLevel.getDungeonLevel() / 10.0 * event.bossEntity.getTotalCustomAttributeLootMultiplier()
+        val probability = serverLevel.getDungeonLevel() / 10.0
         val count = RandomUtil.rollCount(probability)
         if (count == 0) return
 

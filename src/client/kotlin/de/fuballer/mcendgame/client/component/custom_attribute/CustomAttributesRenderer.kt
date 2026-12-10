@@ -1,6 +1,6 @@
 package de.fuballer.mcendgame.client.component.custom_attribute
 
-import de.fuballer.mcendgame.client.messaging.RenderItemTooltipCommand
+import de.fuballer.mcendgame.client.messaging.commands.RenderItemTooltipCommand
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.getCustomAttributes
 import de.fuballer.mcendgame.main.component.custom_attribute.data.AttributeRoll
 import de.fuballer.mcendgame.main.component.custom_attribute.data.AttributeType

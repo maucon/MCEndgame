@@ -4,6 +4,7 @@ import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.Encount
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.networking.ScarredOneEffectsPayload
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.CollectDungeonEncountersCommand
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.GenerateDungeonEncountersEvent
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.ScarredOneEncounterProbabilityCommand
 import de.fuballer.mcendgame.main.component.entity.custom.CustomEntities
 import de.fuballer.mcendgame.main.component.entity.custom.entities.scarred_one.ScarredOneEntity
 import de.fuballer.mcendgame.main.messaging.scarred_one.CollectScarredOneEffectCountCommand
@@ -16,7 +17,9 @@ import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventSubscriber
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
 import net.minecraft.commands.arguments.EntityAnchorArgument
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.phys.Vec3
 import java.util.*
 
 @Injectable
@@ -24,7 +27,11 @@ class ScarredOneEncounterService {
     @CommandHandler
     fun on(cmd: CollectDungeonEncountersCommand) {
         if (cmd.playerSeed.hasBeenUsed) return
-        if (cmd.random.nextDouble() >= ScarredOneEncounterSettings.getSpawnProbability(cmd.dungeonLevel)) return
+
+        val probCmd = CommandGateway.apply(ScarredOneEncounterProbabilityCommand(cmd.dungeonTree))
+        val probability = ScarredOneEncounterSettings.getSpawnProbability(cmd.dungeonLevel) * probCmd.getMultiplier()
+
+        if (cmd.random.nextDouble() > probability) return
         cmd.add(EncounterType.SCARRED_ONE)
     }
 
@@ -38,12 +45,24 @@ class ScarredOneEncounterService {
 
         val encounterLocation = locations.first()
 
-        val world = event.world
-        val entity = ScarredOneEntity(CustomEntities.SCARRED_ONE, world)
-        entity.setPos(encounterLocation.location.toVec3d().add(0.5, 0.0, 0.5))
+        spawnScarredOne(
+            event.world,
+            encounterLocation.location.toVec3d().add(0.5, 0.0, 0.5),
+            encounterLocation.facingToLocation.toVec3d().add(0.5, 1.0, 0.5),
+        )
+    }
+
+    fun spawnScarredOne(
+        level: ServerLevel,
+        pos: Vec3,
+        lookAt: Vec3? = null,
+    ): ScarredOneEntity {
+        val entity = ScarredOneEntity(CustomEntities.SCARRED_ONE, level)
+        entity.setPos(pos)
         entity.isPermanentlyInvulnerable = true
-        entity.lookAt(EntityAnchorArgument.Anchor.EYES, encounterLocation.facingToLocation.toVec3d().add(0.5, 1.0, 0.5))
-        world.addFreshEntity(entity)
+        lookAt?.also { entity.lookAt(EntityAnchorArgument.Anchor.EYES, it) }
+        level.addFreshEntity(entity)
+        return entity
     }
 
     @EventSubscriber(sync = true)

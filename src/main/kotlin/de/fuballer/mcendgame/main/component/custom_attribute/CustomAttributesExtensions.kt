@@ -64,6 +64,13 @@ object CustomAttributesExtensions {
             ?: emptyList()
     }
 
+    fun ItemStack.getCopyWithCustomAttributes(): ItemStack {
+        val result = copy()
+        val attributeCopies = getCustomAttributes().map { it.getWithNewId() }
+        result.updateCustomAttributes(attributeCopies)
+        return result
+    }
+
     fun LivingEntity.getAllCustomAttributes(): Map<CustomAttributeType, List<CustomAttribute>> {
         if (isSpectator) return mapOf()
 

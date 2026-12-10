@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EquipmentSlotGroup
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.ItemLore
+import kotlin.math.max
 import kotlin.math.min
 
 abstract class TotemItem(
@@ -28,11 +29,11 @@ abstract class TotemItem(
     fun getStack(tier: Int = 0): ItemStack {
         val stack = super.defaultInstance
 
-        val limitedRarity = min(tier, maxTier)
-        addLore(stack, tier)
-        stack.setCustomAttributes(getCustomAttributes(limitedRarity), EquipmentSlotGroup.CHEST)
+        val limitedTier = min(tier, maxTier)
+        addLore(stack, limitedTier)
+        stack.setCustomAttributes(getCustomAttributes(limitedTier), EquipmentSlotGroup.CHEST)
 
-        stack.set(CustomDataComponentType.TOTEM_TIER, tier) // only used for analytics
+        stack.set(CustomDataComponentType.TOTEM_TIER, limitedTier) // only used for analytics
 
         return stack
     }

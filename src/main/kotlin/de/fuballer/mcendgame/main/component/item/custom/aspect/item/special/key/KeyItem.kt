@@ -11,13 +11,13 @@ abstract class KeyItem(
     companion object {
         const val KEY_TRANSLATABLE_BASE_KEY = ASPECT_TRANSLATABLE_BASE_KEY + "key."
         const val KEY_TRANSLATABLE_DESCRIPTION_KEY = KEY_TRANSLATABLE_BASE_KEY + "description."
-        val DISABLE_ASPECTS_DESCRIPTION = Component.translatable(KEY_TRANSLATABLE_DESCRIPTION_KEY + "disable_aspects")
+        val DUNGEON_UNMODIFIABLE_DESCRIPTION = Component.translatable(KEY_TRANSLATABLE_DESCRIPTION_KEY + "dungeon_unmodifiable")
     }
 
     abstract val specificDescription: List<MutableComponent>
 
     override val description
-        get() = specificDescription + mutableListOf(DISABLE_ASPECTS_DESCRIPTION)
+        get() = specificDescription + mutableListOf(DUNGEON_UNMODIFIABLE_DESCRIPTION)
 
     override val tier = 0
     override val limit = 1

@@ -82,6 +82,7 @@
     "player.PlayerAncientBlightMixin",
     "player.PlayerDungeonLevelMixin",
     "player.PlayerDungeonSeedMixin",
+    "player.PlayerDungeonTreeMixin",
     "player.PlayerInsideDungeonMixin",
     "projectile.AbstractArrowDamageMixin",
     "projectile.AbstractArrowPierceLevelMixin",

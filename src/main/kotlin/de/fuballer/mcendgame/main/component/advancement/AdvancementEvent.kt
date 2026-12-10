@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.main.component.advancement
 enum class AdvancementEvent(val id: String) {
     JOIN_DUNGEON("join_dungeon"),
     BOSS_KILLED("boss_killed"),
+    DUNGEON_COMPLETED("dungeon_completed"),
     CRYSTAL_FORGED("crystal_forged"),
     DEMONIC_CRUCIBLE_USED("demonic_crucible_used"),
     DEMONIC_CRUCIBLE_JOINED("demonic_crucible_joined"),

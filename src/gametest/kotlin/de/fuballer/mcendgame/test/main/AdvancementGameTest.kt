@@ -19,7 +19,7 @@ class AdvancementGameTest {
     private val log = LoggerFactory.getLogger(AdvancementGameTest::class.java)
 
     private companion object {
-        const val EXPECTED_ADVANCEMENT_COUNT = 23
+        const val EXPECTED_ADVANCEMENT_COUNT = 32
     }
 
     @GameTest

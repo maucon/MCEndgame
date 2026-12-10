@@ -4,6 +4,7 @@ import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExt
 import de.fuballer.mcendgame.main.component.dungeon.enemy.equipment.EquipmentGenerationService
 import de.fuballer.mcendgame.main.component.dungeon.enemy.potion_effect.PotionEffectService
 import de.fuballer.mcendgame.main.component.dungeon.generation.data.SpawnPosition
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
 import de.fuballer.mcendgame.main.component.entity.EnemyEquipmentClass
 import de.fuballer.mcendgame.main.component.entity.EntityTypeStats
 import de.fuballer.mcendgame.main.component.entity.custom.CustomEntities
@@ -15,6 +16,7 @@ import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGenerateEnemiesComman
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setDungeonEnemy
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setElite
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setLootGoblin
+import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setSpawnedByEncounter
 import de.fuballer.mcendgame.main.util.minecraft.EntityUtil
 import de.fuballer.mcendgame.main.util.random.RandomOption
 import de.fuballer.mcendgame.main.util.random.RandomUtil
@@ -39,12 +41,12 @@ class EnemyGenerationService(
         enemyTypes: List<RandomOption<EntityTypeStats>>,
         applyMisc: (List<LivingEntity>) -> Unit,
         spawnPositions: List<SpawnPosition>,
-        isEncounter: Boolean = false,
+        encounterType: EncounterType = EncounterType.NONE,
     ): List<LivingEntity> {
         if (enemyTypes.isEmpty()) return emptyList()
 
         val random = Random
-        val generateDungeonEnemiesCommand = DungeonGenerateEnemiesCommand.of(dungeonWorld, spawnPositions.toMutableList(), isEncounter)
+        val generateDungeonEnemiesCommand = DungeonGenerateEnemiesCommand.of(dungeonWorld, spawnPositions.toMutableList(), encounterType)
         val cmd = CommandGateway.apply(generateDungeonEnemiesCommand)
 
         val entities = cmd.spawnPositions.map {
@@ -59,7 +61,7 @@ class EnemyGenerationService(
             )
         }.toMutableList()
 
-        if (!cmd.specialEnemiesDisabled && !isEncounter) entities.addAll(
+        if (!cmd.specialEnemiesDisabled) entities.addAll(
             generateSpecialEnemies(
                 dungeonWorld,
                 seedFirstTime,
@@ -70,6 +72,8 @@ class EnemyGenerationService(
                 random,
             )
         )
+
+        if (encounterType != EncounterType.NONE) entities.forEach { it.setSpawnedByEncounter(encounterType) }
 
         applyMisc(entities)
 
@@ -118,16 +122,18 @@ class EnemyGenerationService(
             spawnBandits(
                 dungeonWorld,
                 seedFirstTime,
+                cmd.encounterType,
                 level,
                 spawnPositions,
                 random,
             )
         )
 
+
         return specialEnemies
     }
 
-    private fun spawnEnemy(
+    fun spawnEnemy(
         dungeonWorld: ServerLevel,
         seedFirstTime: Boolean,
         level: Int,
@@ -152,10 +158,7 @@ class EnemyGenerationService(
 
         val isElite = !generateEnemiesCommand.specialEnemiesDisabled
                 && (isForcedElite || (seedFirstTime && EnemyGenerationSettings.randomElite(random)))
-        if (isElite) {
-            enemyEntity.setElite()
-            applyEliteEffects(enemyEntity)
-        }
+        if (isElite) applyEliteEffects(enemyEntity)
 
         setScale(enemyEntity, type, isElite, random)
 
@@ -176,7 +179,9 @@ class EnemyGenerationService(
         return enemyEntity
     }
 
-    private fun applyEliteEffects(entity: Mob): Boolean {
+    fun applyEliteEffects(entity: Mob): Boolean {
+        entity.setElite()
+
         val healthAttributeInstance = entity.getAttribute(Attributes.MAX_HEALTH)
         val newMaxHealth = healthAttributeInstance?.baseValue!! * EnemyGenerationSettings.ELITE_HEALTH_FACTOR
         healthAttributeInstance.baseValue = newMaxHealth
@@ -186,7 +191,7 @@ class EnemyGenerationService(
         return true
     }
 
-    private fun setScale(
+    fun setScale(
         entity: Mob,
         type: EntityTypeStats,
         isElite: Boolean,
@@ -199,12 +204,13 @@ class EnemyGenerationService(
     private fun spawnBandits(
         dungeonWorld: ServerLevel,
         seedFirstTime: Boolean,
+        encounterType: EncounterType,
         level: Int,
         spawnPositions: List<SpawnPosition>,
         random: Random,
     ): Iterable<BanditEntity> {
-        val generateBanditsCommand = DungeonGenerateBanditsCommand(dungeonWorld, spawnPositions.toMutableList())
-        if (seedFirstTime) generateBanditsCommand.addBandits(EnemyGenerationSettings.randomBanditCount(level, random))
+        val generateBanditsCommand = DungeonGenerateBanditsCommand(dungeonWorld, spawnPositions.toMutableList(), encounterType)
+        if (seedFirstTime && encounterType == EncounterType.NONE) generateBanditsCommand.addBandits(EnemyGenerationSettings.randomBanditCount(level, random))
         val cmd = CommandGateway.apply(generateBanditsCommand)
 
         return if (cmd.pairs) cmd.chosenSpawnPositions.flatMap { spawnBanditPair(dungeonWorld, it, level, random) }

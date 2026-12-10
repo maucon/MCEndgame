@@ -15,29 +15,14 @@ import net.minecraft.sounds.SoundSource
 import net.minecraft.world.phys.Vec3
 
 object DungeonBossSettings {
-    const val MORE_LOOT_PER_KILLED_BOSS = 0.25
+    const val MORE_DAMAGE_PER_KILLED_BOSS = 0.1
     const val LESS_DAMAGE_TAKEN_PER_KILLED_BOSS = 0.1
-    const val MORE_DAMAGE_PER_KILLED_BOSS = 0.05
+    const val INCREASED_LOOT_PER_KILLED_BOSS = 0.25
 
-    fun getAttributePerKilledBoss(bossesKilled: Int) = listOf(
-        getMoreLootAttribute(bossesKilled),
-        getLessDamageTakenAttribute(bossesKilled),
-        getMoreDamageAttribute(bossesKilled),
-    )
-
-    private fun getMoreLootAttribute(bossesKilled: Int) = CustomAttribute(
-        CustomAttributeTypes.DROP_MORE_LOOT,
-        roll = DoubleRoll(DoubleBounds(MORE_LOOT_PER_KILLED_BOSS * bossesKilled))
-    )
-
-    private fun getLessDamageTakenAttribute(bossesKilled: Int) = CustomAttribute(
-        CustomAttributeTypes.MORE_DAMAGE_TAKEN,
-        roll = DoubleRoll(DoubleBounds(-LESS_DAMAGE_TAKEN_PER_KILLED_BOSS * bossesKilled))
-    )
-
-    private fun getMoreDamageAttribute(bossesKilled: Int) = CustomAttribute(
-        CustomAttributeTypes.MORE_DAMAGE,
-        roll = DoubleRoll(DoubleBounds(MORE_DAMAGE_PER_KILLED_BOSS * bossesKilled))
+    fun getEnhanceAttributes() = listOf(
+        CustomAttribute(CustomAttributeTypes.MORE_DAMAGE, roll = DoubleRoll(DoubleBounds(MORE_DAMAGE_PER_KILLED_BOSS))),
+        CustomAttribute(CustomAttributeTypes.MORE_DAMAGE_TAKEN, roll = DoubleRoll(DoubleBounds(-LESS_DAMAGE_TAKEN_PER_KILLED_BOSS))),
+        CustomAttribute(CustomAttributeTypes.DROP_INCREASED_LOOT, roll = DoubleRoll(DoubleBounds(INCREASED_LOOT_PER_KILLED_BOSS))),
     )
 
     val DEFAULT_DEATH_SOUNDS = listOf(
@@ -65,7 +50,7 @@ object DungeonBossSettings {
         )
     )
 
-    private val BOSS_KILLED_MESSAGE_PREFIX: MutableComponent = Component.translatable("text.mcendgame.dungeon.boss_killed")
+    val BOSS_KILLED_MESSAGE_PREFIX: MutableComponent = Component.translatable("text.mcendgame.dungeon.boss_killed")
         .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
 
     fun getBossKilledMessage(final: Boolean): Component = BOSS_KILLED_MESSAGE_PREFIX.copy().append(

@@ -6,10 +6,12 @@ import de.fuballer.mcendgame.main.component.dungeon.generation.data.SpawnPositio
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.CollectDungeonEncountersCommand
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.GenerateDungeonEncountersEvent
+import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.TotemEncounterProbabilityCommand
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemStatueSpawnEnemiesCommand
 import de.fuballer.mcendgame.main.util.extension.Vec3iExtension.toBlockPos
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonType
+import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventSubscriber
@@ -23,7 +25,11 @@ class TotemEncounterService(
     @CommandHandler
     fun on(cmd: CollectDungeonEncountersCommand) {
         if (cmd.playerSeed.hasBeenUsed) return
-        if (cmd.random.nextDouble() >= TotemEncounterSettings.BASE_PROBABILITY) return
+
+        val probCmd = CommandGateway.apply(TotemEncounterProbabilityCommand(cmd.dungeonTree))
+        val probability = TotemEncounterSettings.BASE_PROBABILITY * probCmd.getMultiplier()
+
+        if (cmd.random.nextDouble() > probability) return
         cmd.add(EncounterType.TOTEM)
     }
 
@@ -61,7 +67,7 @@ class TotemEncounterService(
             enemyTypes,
             dungeonType.applyMisc,
             spawnPositions,
-            true,
+            EncounterType.TOTEM,
         )
     }
 }

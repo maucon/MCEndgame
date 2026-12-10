@@ -1,9 +1,6 @@
 package de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.key
 
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGenerateEnemiesCommand
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerDecreaseProgressCommand
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerIncreaseProgressCommand
-import de.fuballer.mcendgame.main.messaging.dungeon.SelectDungeonTypeCommand
+import de.fuballer.mcendgame.main.messaging.dungeon.*
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 
@@ -43,5 +40,11 @@ object KeyService {
             cmd.specialEnemiesDisabled = true
             return
         }
+    }
+
+    @CommandHandler
+    fun on(cmd: DungeonAffectedByDungeonTreeCommand) {
+        if (cmd.aspects.keys.none { it is KeyItem }) return
+        cmd.affected = false
     }
 }

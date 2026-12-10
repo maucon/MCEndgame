@@ -176,6 +176,22 @@ object RandomUtil {
     }
 
     /**
+     * Counts how many of [attempts] independent attempts succeed, each with the same [probability].
+     *
+     * Example: `countSuccesses(3, 0.25)` rolls three times with a 25% chance each and returns how many succeeded.
+     *
+     * @param attempts Number of independent rolls; must be non-negative.
+     * @param probability Chance of a single attempt succeeding, from 0.0 (never) to 1.0 (always).
+     * @param random Random generator.
+     * @return The number of successful attempts.
+     */
+    fun countSuccesses(
+        attempts: Int,
+        probability: Double,
+        random: Random = Random,
+    ): Int = (1..attempts).count { random.nextDouble() < probability }
+
+    /**
      * Internal helper that selects an option given a roll value.
      *
      * @throws IllegalStateException if no option can be matched.
