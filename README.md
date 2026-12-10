@@ -40,15 +40,14 @@
 
   Each boss is designed around unique mechanics, requiring players to learn attack patterns and adapt their strategy rather than simply relying on gear progression.
 
+- **Pinnacle boss fights**
+
+  Face challenging endgame encounters that go beyond regular dungeon bosses, with their own mechanics and attack patterns.
+
 - **Custom armor sets, weapons, and attribute system**
 
   The mod includes a custom attribute system that allows items to have unique stats and effects beyond Minecraft's vanilla equipment system. This enables more complex itemization and allows
   gear to be built around different playstyles.
-
-- **Totem slots and dungeon-specific power progression**
-
-  Totems provide additional bonuses while inside dungeons, allowing players to increase their power for endgame content without affecting the balance of the vanilla Minecraft experience
-  outside of dungeons.
 
 - **Crystals and the Crystal Forge**
 
@@ -60,10 +59,22 @@
   Aspects are items socketed into the Dungeon Device to modify a dungeon before you enter. They can introduce additional bosses, increase enemy strength and loot drops, raise special enemy
   spawn rates, and more, letting players customize risk and reward for each run.
 
-- **And more...**
+- **Totem slots and dungeon-specific power progression**
+
+  Totems provide additional bonuses while inside dungeons, allowing players to increase their power for endgame content without affecting the balance of the vanilla Minecraft experience
+  outside of dungeons.
+
+- **Dungeon skill tree**
+
+  The dungeon skill tree lets you spend skill points to unlock effects that modify your dungeons, giving you more control over dungeon difficulty and reward.
+
+- **Custom advancements**
+
+  Mod-specific advancements guide you through the mod, with some awarding skill points for the dungeon skill tree.
 
 ### Useful Commands
 
+- `/dungeontree` – Spend skill points in the dungeon skill tree
 - `/dungeonfilter` – Configure which item types will not be picked up when in a dungeon
 - `/killer` – See the equipment and status effects of your latest killer
 - `/totems` – Manage your currently equipped totems
@@ -75,19 +86,19 @@
 
 <details>
     <summary>Dungeon Device</summary>
-    <img src="assets/images/dungeons.png" alt="Dungeon Device">
+    <img src="assets/images/dungeons.png" alt="Dungeon Device"> 
+</details>
+<details>
+    <summary>Scaling Difficulty</summary>
+    <img src="assets/images/difficulty.png" alt="Scaling Difficulty">
 </details>
 <details>
     <summary>Bosses</summary>
     <img src="assets/images/bosses.png" alt="Bosses">
 </details>
 <details>
-    <summary>Pinnacle Boss</summary>
-    <img src="assets/images/pinnacle_boss.png" alt="Pinnacle Boss">
-</details>
-<details>
-    <summary>Scaling Difficulty</summary>
-    <img src="assets/images/difficulty.png" alt="Scaling Difficulty">
+    <summary>Pinnacle Boss: Beastweaver</summary>
+    <img src="assets/images/beastweaver.png" alt="Beastweaver"> 
 </details>
 <details>
     <summary>Bandits</summary>
@@ -108,6 +119,10 @@
 <details>
     <summary>Aspects</summary>
     <img src="assets/images/aspects.png" alt="Aspects">
+</details>
+<details>
+    <summary>Dungeon Tree</summary>
+    <img src="assets/images/dungeon_tree.png" alt="Dungeon Tree">
 </details>
 <details>
     <summary>Killer</summary>
