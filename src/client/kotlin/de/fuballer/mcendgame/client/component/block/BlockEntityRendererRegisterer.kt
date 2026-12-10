@@ -18,8 +18,7 @@ class BlockEntityRendererRegisterer {
     @Initializer
     fun init() {
         val type = CustomBlockEntityTypes.TOTEM_STATUE
-        val provider: BlockEntityRendererProvider<TotemStatueBlockEntity, TotemStatueBlockEntityRenderState> =
-            BlockEntityRendererProvider { ctx -> TotemStatueBlockEntityRenderer(ctx) }
+        val provider = BlockEntityRendererProvider { ctx -> TotemStatueBlockEntityRenderer(ctx) }
 
         Registry.register(
             BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,

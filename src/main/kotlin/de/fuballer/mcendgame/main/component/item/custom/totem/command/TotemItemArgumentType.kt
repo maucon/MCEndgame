@@ -20,6 +20,6 @@ class TotemItemArgumentType : SerializableArgument.ContextFree<Item> {
 
     companion object {
         val INSTANCE = TotemItemArgumentType()
-        val TYPE: SerializableArgument.Type<TotemItemArgumentType> = SerializableArgument.singletonType(INSTANCE)
+        val TYPE = SerializableArgument.singletonType(INSTANCE)
     }
 }

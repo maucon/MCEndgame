@@ -20,6 +20,6 @@ class UniqueItemArgumentType : SerializableArgument.ContextFree<Item> {
 
     companion object {
         val INSTANCE = UniqueItemArgumentType()
-        val TYPE: SerializableArgument.Type<UniqueItemArgumentType> = SerializableArgument.singletonType(INSTANCE)
+        val TYPE = SerializableArgument.singletonType(INSTANCE)
     }
 }
