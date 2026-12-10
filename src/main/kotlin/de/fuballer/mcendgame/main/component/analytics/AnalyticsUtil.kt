@@ -13,6 +13,7 @@ import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getCr
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonSeed
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
@@ -106,12 +107,15 @@ object AnalyticsUtil {
             seed = dungeonLevel.getDungeonSeed(),
             dungeonLevel = dungeonLevel.getDungeonLevel(),
             aspects = getAspectItems(dungeonLevel),
+            dungeonTree = getTreeNodes(dungeonLevel),
             timeSinceCreation = dungeonLevel.gameTime - dungeonLevel.getCreationTime(),
         )
 
     fun getAspectItems(dungeonLevel: ServerLevel) = dungeonLevel.getDungeonAspects()
         .flatMap { (item, count) -> List(count) { item } }
         .map { BuiltInRegistries.ITEM.getKey(it).toString() }
+
+    fun getTreeNodes(dungeonLevel: ServerLevel) = dungeonLevel.getDungeonTree().activeNodes.map { it.id }
 
     fun getScarredOneEffectsJson(effects: List<RolledScarredOneEffect>): JsonElement = RolledScarredOneEffect.LIST_CODEC
         .encodeStart(JsonOps.INSTANCE, effects)
