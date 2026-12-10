@@ -5,6 +5,7 @@ import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.Bandit
 import de.fuballer.mcendgame.main.component.item.custom.crystal.item.CorruptionCrystalItem
 import de.fuballer.mcendgame.main.messaging.crystals.CrystalForgeUsedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonCompletedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonEnemyDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGeneratingEvent
 import de.fuballer.mcendgame.main.messaging.misc.DemonicCrucibleUsedEvent
@@ -14,6 +15,7 @@ import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterActiva
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isElite
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isLootGoblin
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonType
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.isTrainingDungeon
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
@@ -46,6 +48,16 @@ class AdvancementService {
 
         val bossId = BuiltInRegistries.ENTITY_TYPE.getKey(event.bossEntity.type).toString()
         player.trigger(AdvancementEvent.BOSS_KILLED, detail = bossId)
+    }
+
+    @EventSubscriber(sync = true)
+    fun on(event: DungeonCompletedEvent) {
+        if (event.isClient) return
+
+        val dungeonLevel = event.dungeonWorld.getDungeonLevel()
+        event.players.filterIsInstance<ServerPlayer>().forEach {
+            it.trigger(AdvancementEvent.DUNGEON_COMPLETED, value = dungeonLevel)
+        }
     }
 
     @EventSubscriber(sync = true)

@@ -59,7 +59,7 @@ class DungeonGenerationService(
         EventGateway.publish(dungeonGeneratingEvent)
 
         val affectedByTreeCmd = CommandGateway.apply(DungeonAffectedByDungeonTreeCommand(affectingAspects))
-        val playerTree = if (affectedByTreeCmd.affected) player.getDungeonTree() else PlayerDungeonTree()
+        val playerTree = if (affectedByTreeCmd.affected) player.getDungeonTree().copy() else PlayerDungeonTree()
 
         val dungeonGenerateCommand = DungeonGenerateCommand(playerDungeonLevel, dungeonType.enemyCount, dungeonType.bossCount, affectingAspects, playerTree)
         val (dungeonLevel, enemyCount, bossCount, _) = CommandGateway.apply(dungeonGenerateCommand)

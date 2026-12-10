@@ -69,6 +69,8 @@ class BossGenerationService(
         bossEntity.setDungeonBoss()
         bossEntity.setDungeonBossSpawnPosition(spawnPosition)
 
+        bossEntity.health = bossEntity.maxHealth
+
         return bossEntity
     }
 }

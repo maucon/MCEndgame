@@ -98,6 +98,7 @@ class DungeonTreeScreen(
         val mouseY = minecraft.mouseHandler.getScaledYPos(minecraft.window).toInt()
 
         var hovering = false
+        hovered = null
 
         val x = (width - INSIDE_WIDTH) / 2
         val y = (height - INSIDE_HEIGHT) / 2

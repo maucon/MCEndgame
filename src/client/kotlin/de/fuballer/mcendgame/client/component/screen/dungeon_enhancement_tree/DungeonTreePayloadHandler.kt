@@ -20,6 +20,7 @@ class DungeonTreePayloadHandler {
                     return@execute
                 }
 
+                if (!payload.openScreen) return@execute
                 client.gui.setScreen(DungeonTreeScreen(payload.playerDungeonTree, payload.levelDungeonTree))
             }
         }

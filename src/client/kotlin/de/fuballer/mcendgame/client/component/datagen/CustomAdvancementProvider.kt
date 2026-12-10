@@ -107,7 +107,7 @@ class CustomAdvancementProvider(
 
         dungeonFeaturesBranch(firstBoss, consumer, itemLookup)
         itemModificationBranch(firstBoss, consumer, itemLookup)
-        skillPointBranch(firstBoss, consumer, itemLookup)
+        skillPointBranch(firstBoss, consumer)
 
         val allBossesBuilder = child(firstBoss, "all_bosses", Items.WITHER_SKELETON_SKULL, AdvancementType.CHALLENGE)
         regularBossIds.forEach { bossId ->
@@ -231,12 +231,14 @@ class CustomAdvancementProvider(
     fun skillPointBranch(
         parent: AdvancementHolder,
         consumer: Consumer<AdvancementHolder>,
-        itemLookup: HolderGetter<Item>
     ) {
         val last = DungeonTreeSettings.CLEAR_DUNGEON_SKILL_POINT_RANGE.fold(parent) { previous, level ->
             val id = "clear_dungeon_level_$level"
             val builder = child(previous, id, CustomBlocks.DUNGEON_DEVICE.asItem(), AdvancementType.TASK, skillPoints = DungeonTreeSettings.DUNGEON_CLEAR_SKILL_POINTS)
-                .addCriterion(id, inventoryHasTag(CustomTags.CRYSTAL, itemLookup))
+                .addCriterion(
+                    "clear_dungeon_level_$level",
+                    custom(AdvancementEvent.DUNGEON_COMPLETED, value = level),
+                )
 
             save(consumer, DungeonTreeSettings.CLEAR_DUNGEON_LEVEL_ADVANCEMENT_ID(level), builder)
         }

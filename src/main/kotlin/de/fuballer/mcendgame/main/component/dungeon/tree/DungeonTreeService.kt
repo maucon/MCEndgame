@@ -19,7 +19,7 @@ class DungeonTreeService {
         val player = commandExecutor as? ServerPlayer ?: return false
         val tree = player.getDungeonTree()
         updateUnlockedPoints(player, tree)
-        sendTree(player, tree)
+        sendTree(player, tree, true)
         return true
     }
 
@@ -37,10 +37,14 @@ class DungeonTreeService {
         if (tree.unlockedPoints < tree.activeNodes.count()) tree.activeNodes.clear()
     }
 
-    private fun sendTree(player: ServerPlayer, playerTree: PlayerDungeonTree) {
+    private fun sendTree(
+        player: ServerPlayer,
+        playerTree: PlayerDungeonTree,
+        openScreen: Boolean,
+    ) {
         ServerPlayNetworking.send(
             player,
-            DungeonTreePayload(playerTree, player.level().getDungeonTree())
+            DungeonTreePayload(playerTree, player.level().getDungeonTree(), openScreen)
         )
     }
 
@@ -49,6 +53,8 @@ class DungeonTreeService {
         nodeId: String,
     ) {
         val playerTree = player.getDungeonTree()
+        updateUnlockedPoints(player, playerTree)
+
         val clickedNode = layout.fromId(nodeId) ?: return
         if (clickedNode == layout.start) return
 
@@ -60,7 +66,7 @@ class DungeonTreeService {
             else return
         }
 
-        sendTree(player, playerTree)
+        sendTree(player, playerTree, false)
     }
 
     private fun canActivate(
