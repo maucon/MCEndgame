@@ -66,9 +66,7 @@ class WebbedFeatureRenderer<T : LivingEntityRenderState, M : EntityModel<T>>(
         val entry = matrices.last()
         val modelMatrix = entry.pose()
 
-        //val xAxis = Vector3f(modelMatrix.m00(), modelMatrix.m01(), modelMatrix.m02())
         val yAxis = Vector3f(modelMatrix.m10(), modelMatrix.m11(), modelMatrix.m12())
-        //val zAxis = Vector3f(modelMatrix.m20(), modelMatrix.m21(), modelMatrix.m22())
 
         return yAxis.length()
     }

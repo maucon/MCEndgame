@@ -10,11 +10,13 @@
   "entrypoints": {
     "fabric-gametest": [
       "de.fuballer.mcendgame.test.main.BasicGameTest",
+      "de.fuballer.mcendgame.test.main.AdvancementGameTest",
       "de.fuballer.mcendgame.test.main.CreativeAttributeTemplateGameTest",
       "de.fuballer.mcendgame.test.main.VanillaDamageGameTest",
       "de.fuballer.mcendgame.test.main.DamageSystemGameTest",
       "de.fuballer.mcendgame.test.main.KnockbackGameTest",
-      "de.fuballer.mcendgame.test.main.CompatibilityGameTest"
+      "de.fuballer.mcendgame.test.main.CompatibilityGameTest",
+      "de.fuballer.mcendgame.test.main.EquipmentAttributeGameTest"
     ],
     "fabric-client-gametest": [
       "de.fuballer.mcendgame.test.client.MCEndgameClientGameTest"

@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.main.component.entity.custom.entities.scarred_one
 
 import de.fuballer.mcendgame.main.functional.scheduler.Scheduler
+import de.fuballer.mcendgame.main.messaging.scarred_one.ScarredOneDespawnEvent
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventSubscriber
 import net.minecraft.core.particles.ParticleTypes

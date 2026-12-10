@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.main.component.entity.custom.attack.fire_geysers
 import de.fuballer.mcendgame.main.component.damage.dealing.DamageDealing.dealSpellDamage
 import de.fuballer.mcendgame.main.component.particle.CustomParticleTypes
 import de.fuballer.mcendgame.main.functional.scheduler.Scheduler
+import de.fuballer.mcendgame.main.messaging.attack.FireGeysersAttackEvent
 import de.fuballer.mcendgame.main.util.BlockPosUtil
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.setAndSyncVelocity
 import de.fuballer.mcendgame.main.util.extension.Vec3iExtension.toCenter

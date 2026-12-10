@@ -43,7 +43,6 @@ import net.minecraft.world.phys.shapes.Shapes
 import kotlin.math.atan2
 import kotlin.math.cos
 
-
 object EntityExtension {
     fun LivingEntity.isAlly(entity: Entity): Boolean {
         if (this == entity) return true
@@ -227,15 +226,17 @@ object EntityExtension {
         }
     }
 
-    fun LivingEntity.needsCapeData(): Boolean {
-        if (getItemBySlot(EquipmentSlot.CHEST).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.HEAD).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.LEGS).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.FEET).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.MAINHAND).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.OFFHAND).item is ItemWithCape) return true
-        return false
-    }
+    private val CAPE_SLOTS = listOf(
+        EquipmentSlot.CHEST,
+        EquipmentSlot.HEAD,
+        EquipmentSlot.LEGS,
+        EquipmentSlot.FEET,
+        EquipmentSlot.MAINHAND,
+        EquipmentSlot.OFFHAND,
+    )
+
+    fun LivingEntity.needsCapeData(): Boolean =
+        CAPE_SLOTS.any { getItemBySlot(it).item is ItemWithCape }
 
     fun Entity.rotateToEntity(target: Entity) {
         val dx = target.x - x

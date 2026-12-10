@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.main.component.item.custom.tool
 
-import de.fuballer.mcendgame.main.component.item.custom.tool.item.ScorchingHunger
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 

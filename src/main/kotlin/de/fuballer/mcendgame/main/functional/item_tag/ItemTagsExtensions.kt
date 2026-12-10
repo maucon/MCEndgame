@@ -10,13 +10,6 @@ object ItemTagsExtensions {
         set(ItemTagComponentType.COMPONENT_TYPE, itemTags)
     }
 
-    fun ItemStack.removeItemTag(itemTag: ItemTag) {
-        val itemTags = get(ItemTagComponentType.COMPONENT_TYPE) ?: return
-        itemTags.remove(itemTag)
-
-        set(ItemTagComponentType.COMPONENT_TYPE, itemTags)
-    }
-
     fun ItemStack.hasItemTag(itemTag: ItemTag): Boolean {
         val itemTags = get(ItemTagComponentType.COMPONENT_TYPE) ?: return false
         return itemTags.contains(itemTag)

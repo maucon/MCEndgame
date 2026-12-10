@@ -1,4 +1,5 @@
 package de.fuballer.mcendgame.main.component.block.blocks.dungeon_device
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonDeviceBrokenEvent
 
 import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
 import de.maucon.mauconframework.event.EventGateway

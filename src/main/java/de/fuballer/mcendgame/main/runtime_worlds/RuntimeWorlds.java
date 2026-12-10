@@ -2,7 +2,7 @@ package de.fuballer.mcendgame.main.runtime_worlds;
 
 import com.google.common.base.Preconditions;
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig;
-import de.fuballer.mcendgame.main.mixin.runtime_worlds.MinecraftServerAccess;
+import de.fuballer.mcendgame.main.mixin.runtime_worlds.MinecraftServerAccessor;
 import de.fuballer.mcendgame.main.util.extension.BlockPosExtension;
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension;
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil;
@@ -31,7 +31,7 @@ public final class RuntimeWorlds {
     private static RuntimeWorlds instance;
 
     private final MinecraftServer server;
-    private final MinecraftServerAccess serverAccess;
+    private final MinecraftServerAccessor serverAccess;
 
     private final RuntimeLevelManager levelManager;
 
@@ -44,7 +44,7 @@ public final class RuntimeWorlds {
 
     private RuntimeWorlds(MinecraftServer server) {
         this.server = server;
-        this.serverAccess = (MinecraftServerAccess) server;
+        this.serverAccess = (MinecraftServerAccessor) server;
 
         this.levelManager = new RuntimeLevelManager(server);
     }

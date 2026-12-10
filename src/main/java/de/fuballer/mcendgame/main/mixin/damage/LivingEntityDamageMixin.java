@@ -3,7 +3,7 @@ package de.fuballer.mcendgame.main.mixin.damage;
 import de.fuballer.mcendgame.main.component.damage.DamageService;
 import de.fuballer.mcendgame.main.component.damage.data.DamageSourceDraft;
 import de.fuballer.mcendgame.main.messaging.misc.LivingEntityDamagedEvent;
-import de.fuballer.mcendgame.main.mixin.access.EntityAccessMixin;
+import de.fuballer.mcendgame.main.mixin.access.EntityAccessor;
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension;
 import de.maucon.mauconframework.event.EventGateway;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -188,7 +188,7 @@ public abstract class LivingEntityDamageMixin {
                 level.broadcastDamageEvent(this_, source);
             }
             if (!(source.is(DamageTypeTags.NO_IMPACT) || blocked && !(damage > 0.0f))) {
-                ((EntityAccessMixin) this_).invokeMarkHurt();
+                ((EntityAccessor) this_).invokeMarkHurt();
             }
             if (!source.is(DamageTypeTags.NO_KNOCKBACK)) {
                 this_.dealDefaultKnockback(source, damage, blocked);

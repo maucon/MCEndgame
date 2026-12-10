@@ -1,12 +1,12 @@
 package de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.totem
 
 import de.fuballer.mcendgame.main.component.block.CustomBlocks
-import de.fuballer.mcendgame.main.component.block.blocks.totem_statue.TotemStatueSpawnEnemiesCommand
 import de.fuballer.mcendgame.main.component.dungeon.enemy.EnemyGenerationService
 import de.fuballer.mcendgame.main.component.dungeon.generation.data.SpawnPosition
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.EncounterType
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.CollectDungeonEncountersCommand
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.messaging.GenerateDungeonEncountersEvent
+import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemStatueSpawnEnemiesCommand
 import de.fuballer.mcendgame.main.util.extension.Vec3iExtension.toBlockPos
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonType

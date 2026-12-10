@@ -6,6 +6,8 @@ import de.fuballer.mcendgame.main.component.block.CustomBlockEntityTypes
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.totem.TotemEncounterSettings
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
 import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterActivatedEvent
+import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemEncounterCompletedEvent
+import de.fuballer.mcendgame.main.messaging.totem_encounter.TotemStatueSpawnEnemiesCommand
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.event.EventGateway
@@ -182,6 +184,8 @@ class TotemStatueBlockEntity(
         val stack = TotemEncounterSettings.getTotemReward(world.getDungeonLevel())
         val itemEntity = ItemEntity(world, worldPosition.x + 0.5, worldPosition.y + 0.5, worldPosition.z + 0.5, stack)
         RuntimeConfig.SERVER.execute { world.addFreshEntity(itemEntity) }
+
+        EventGateway.publish(TotemEncounterCompletedEvent(world, worldPosition))
     }
 
     override fun saveAdditional(view: ValueOutput) {

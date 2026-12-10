@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.main.component.dungeon.completion
 
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonCompletedEvent
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.isDungeonCompleted
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.setDungeonCompleted
 import de.maucon.mauconframework.di.annotation.Injectable

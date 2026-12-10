@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.main.component.item.custom.aspect
 
-import de.fuballer.mcendgame.main.component.item.custom.aspect.item.special.key.demonic.DemonicKey
 import de.fuballer.mcendgame.main.util.minecraft.RegistryKeyUtil
 import de.maucon.mauconframework.di.annotation.Injectable
 
