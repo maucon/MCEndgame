@@ -29,10 +29,10 @@ object DungeonTreeSettings {
         val bandits3 = node("bandits_3", DungeonTreeNodeTemplates.AdditionalBandit, 60, -120, bandits2)
         node("ruthless_outlaws", DungeonTreeNodeTemplates.RuthlessOutlaws, 30, -150, bandits2)
 
-        val scarred1 = node("scarred_one_1", DungeonTreeNodeTemplates.IncreasedScarredOneProbability, 60, -30, elites2)
-        val scarred2 = node("scarred_one_2", DungeonTreeNodeTemplates.IncreasedScarredOneProbability, 120, -30, scarred1)
-        val scarred3 = node("scarred_one_3", DungeonTreeNodeTemplates.IncreasedScarredOneProbability, 120, -60, scarred2)
-        node("sweetened_deal", DungeonTreeNodeTemplates.SweetenedDeal, 150, -30, scarred2)
+        val scarred1 = node("scarred_one_1", DungeonTreeNodeTemplates.ScarredOneAdditionalPositive, 60, -30, elites2)
+        val scarred2 = node("scarred_one_2", DungeonTreeNodeTemplates.ScarredOneAdditionalPositive, 120, -30, scarred1)
+        val scarred3 = node("scarred_one_3", DungeonTreeNodeTemplates.ScarredOneAdditionalPositive, 120, -60, scarred2)
+        node("sweetened_deal", DungeonTreeNodeTemplates.GuaranteedOffer, 150, -30, scarred2)
         node("captives_gratitude", DungeonTreeNodeTemplates.CaptivesGratitude, 120, -120, scarred3, bandits3)
         node("rampage", DungeonTreeNodeTemplates.Rampage, 60, -60, bandits1, scarred1)
 

@@ -29,10 +29,14 @@ class ScarredOneEncounterService {
         if (cmd.playerSeed.hasBeenUsed) return
 
         val probCmd = CommandGateway.apply(ScarredOneEncounterProbabilityCommand(cmd.dungeonTree))
-        val probability = ScarredOneEncounterSettings.getSpawnProbability(cmd.dungeonLevel) * probCmd.getMultiplier()
 
+        if (probCmd.guaranteed) {
+            cmd.add(EncounterType.SCARRED_ONE)
+            return
+        }
+
+        val probability = ScarredOneEncounterSettings.getSpawnProbability(cmd.dungeonLevel) * probCmd.getMultiplier()
         if (cmd.random.nextDouble() > probability) return
-        cmd.add(EncounterType.SCARRED_ONE)
     }
 
     @EventSubscriber(sync = true)
