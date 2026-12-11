@@ -12,20 +12,14 @@ import java.util.function.Function
 object CustomRenderLayers {
     val LINK: RenderType = RenderType.create(
         "link",
-        RenderSetup.builder { stage ->
-            if (stage == null) CustomRenderPipelines.LINK_PIPELINE
-            else CustomRenderPipelines.LINK_OIT.get(stage)
-        }
+        RenderSetup.builder(CustomRenderPipelines::linkPipeline)
             .useLightmap()
             .createRenderSetup()
     )
 
     fun ghostly(texture: Identifier) = GHOSTLY.apply(texture)
     val GHOSTLY: Function<Identifier, RenderType> = Util.memoize { texture ->
-        val renderSetup = RenderSetup.builder { stage ->
-            if (stage == null) CustomRenderPipelines.GHOSTLY_PIPELINE
-            else CustomRenderPipelines.GHOSTLY_OIT.get(stage)
-        }
+        val renderSetup = RenderSetup.builder(CustomRenderPipelines::ghostlyPipeline)
             .withTexture("Sampler0", texture)
             .useOverlay()
             .affectsCrumbling()
@@ -50,10 +44,7 @@ object CustomRenderLayers {
 
     fun beastweaverAttack(texture: Identifier) = BEASTWEAVER_ATTACK.apply(texture)
     val BEASTWEAVER_ATTACK: Function<Identifier, RenderType> = Util.memoize { texture ->
-        val renderSetup = RenderSetup.builder { stage ->
-            if (stage == null) CustomRenderPipelines.BEASTWEAVER_ATTACK_PIPELINE
-            else CustomRenderPipelines.BEASTWEAVER_ATTACK_OIT.get(stage)
-        }
+        val renderSetup = RenderSetup.builder(CustomRenderPipelines::beastweaverAttackPipeline)
             .withTexture("Sampler0", texture)
             .useLightmap()
             .sortOnUpload()

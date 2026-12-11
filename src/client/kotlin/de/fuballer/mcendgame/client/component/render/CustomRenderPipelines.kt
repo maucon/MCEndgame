@@ -9,100 +9,90 @@ import net.minecraft.client.renderer.oit.OitStage
 import net.minecraft.client.renderer.pipeline.RenderPipelines
 
 /**
- * Replacement for the removed [net.minecraft.client.renderer.oit.OitPipelineSet] from 26.3:
- * the pipeline permutations for the three OIT stages, built from a common base snippet.
+ * Builds the OIT permutations of a custom pipeline.
  */
-class OitPipelines(
-    val depthBounds: RenderPipeline,
-    val transmittance: RenderPipeline,
-    val accumulate: RenderPipeline,
-) {
-    fun get(stage: OitStage): RenderPipeline = when (stage) {
-        OitStage.DEPTH_BOUNDS -> depthBounds
-        OitStage.TRANSMITTANCE -> transmittance
-        OitStage.ACCUMULATE -> accumulate
-    }
-}
-
-private fun RenderPipeline.Builder.buildOitPipelines(
+private fun RenderPipeline.Builder.buildOitVariants(
     name: String,
-    configure: (RenderPipeline.Builder) -> Unit = {},
-): OitPipelines {
-    val baseSnippet = this.buildSnippet()
+    configure: RenderPipeline.Builder.() -> Unit = {},
+): Map<OitStage, RenderPipeline> {
+    val baseSnippet = buildSnippet()
 
-    fun build(stage: OitStage): RenderPipeline {
-        val stageSnippet = when (stage) {
-            OitStage.DEPTH_BOUNDS -> RenderPipelines.OIT_DEPTH_BOUNDS_SNIPPET
-            OitStage.TRANSMITTANCE -> RenderPipelines.OIT_TRANSMITTANCE_SNIPPET
-            OitStage.ACCUMULATE -> RenderPipelines.OIT_ACCUMULATE_SNIPPET
-        }
-        val builder = RenderPipeline.builder(baseSnippet, stageSnippet)
+    return OitStage.entries.associateWith { stage ->
+        RenderPipeline.builder(baseSnippet, stage.snippet)
             .withLocation(IdentifierUtil.default("pipeline/oit_${stage.name.lowercase()}_$name"))
-        configure(builder)
-        return builder.build()
+            .apply(configure)
+            .build()
+    }
+}
+
+private val OitStage.snippet: RenderPipeline.Snippet
+    get() = when (this) {
+        OitStage.DEPTH_BOUNDS -> RenderPipelines.OIT_DEPTH_BOUNDS_SNIPPET
+        OitStage.TRANSMITTANCE -> RenderPipelines.OIT_TRANSMITTANCE_SNIPPET
+        OitStage.ACCUMULATE -> RenderPipelines.OIT_ACCUMULATE_SNIPPET
     }
 
-    return OitPipelines(
-        depthBounds = build(OitStage.DEPTH_BOUNDS),
-        transmittance = build(OitStage.TRANSMITTANCE),
-        accumulate = build(OitStage.ACCUMULATE),
-    )
-}
+private fun matricesFogLightDirBuilder(): RenderPipeline.Builder =
+    RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withBindGroupLayout(BindGroupLayouts.LIGHTING)
+
+private fun emissiveEntityBuilder(): RenderPipeline.Builder =
+    matricesFogLightDirBuilder()
+        .withVertexShader("core/entity")
+        .withFragmentShader("core/entity")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+        .withVertexBinding(0, DefaultVertexFormat.ENTITY)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withShaderDefine("EMISSIVE")
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+
+private fun oitEntityBuilder(): RenderPipeline.Builder =
+    RenderPipeline.builder()
+        .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+        .withBindGroupLayout(BindGroupLayouts.FOG)
+        .withBindGroupLayout(BindGroupLayouts.LIGHTING)
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+        .withVertexShader("core/entity")
+        .withFragmentShader("core/entity")
+        .withVertexBinding(0, DefaultVertexFormat.ENTITY)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+        .withShaderDefine("ALPHA_CUTOUT", 0.1F)
+
+private fun linkBuilder(): RenderPipeline.Builder =
+    RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withVertexShader("core/position_color")
+        .withFragmentShader("core/position_color")
+        .withCull(false)
+        .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR_LIGHTMAP)
+        .withPrimitiveTopology(PrimitiveTopology.TRIANGLE_STRIP)
+
+private fun beastweaverAttackBuilder(): RenderPipeline.Builder =
+    matricesFogLightDirBuilder()
+        .withVertexShader(IdentifierUtil.default("core/beastweaver_attack"))
+        .withFragmentShader(IdentifierUtil.default("core/beastweaver_attack"))
+        .withShaderDefine("ALPHA_CUTOUT", 0.1F)
+        .withShaderDefine("EMISSIVE")
+        .withShaderDefine("NO_OVERLAY")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+        .withVertexBinding(0, CustomVertexFormats.BEASTWEAVER_ATTACK)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+        .withCull(false)
 
 object CustomRenderPipelines {
-    // These snippets existed in 26.3 but were removed from vanilla in 26.4.
-    private val MATRICES_FOG_LIGHT_DIR_SNIPPET: RenderPipeline.Snippet =
-        RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-            .withBindGroupLayout(BindGroupLayouts.LIGHTING)
-            .buildSnippet()
-
-    private val ENTITY_EMISSIVE_SNIPPET: RenderPipeline.Snippet =
-        RenderPipeline.builder(MATRICES_FOG_LIGHT_DIR_SNIPPET)
-            .withVertexShader("core/entity")
-            .withFragmentShader("core/entity")
-            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-            .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .withShaderDefine("EMISSIVE")
-            .withDepthStencilState(DepthStencilState.DEFAULT)
-            .buildSnippet()
-
-    private val OIT_ENTITY_SNIPPET: RenderPipeline.Snippet =
-        RenderPipeline.builder()
-            .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
-            .withBindGroupLayout(BindGroupLayouts.FOG)
-            .withBindGroupLayout(BindGroupLayouts.LIGHTING)
-            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-            .withVertexShader("core/entity")
-            .withFragmentShader("core/entity")
-            .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-            .withShaderDefine("ALPHA_CUTOUT", 0.1f)
-            .buildSnippet()
-
-    val LINK_OIT: OitPipelines = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-        .withVertexShader("core/position_color")
-        .withFragmentShader("core/position_color")
-        .withCull(false)
-        .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR_LIGHTMAP)
-        .withPrimitiveTopology(PrimitiveTopology.TRIANGLE_STRIP)
-        .withDepthStencilState(DepthStencilState.DEFAULT)
-        .buildOitPipelines("link")
-
-    val LINK_PIPELINE: RenderPipeline = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+    val LINK_PIPELINE: RenderPipeline = linkBuilder()
         .withLocation("pipeline/link")
-        .withVertexShader("core/position_color")
-        .withFragmentShader("core/position_color")
         .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
-        .withCull(false)
-        .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR_LIGHTMAP)
-        .withPrimitiveTopology(PrimitiveTopology.TRIANGLE_STRIP)
         .build()
 
-    val GHOSTLY_PIPELINE: RenderPipeline = RenderPipeline.builder(ENTITY_EMISSIVE_SNIPPET)
+    private val LINK_OIT: Map<OitStage, RenderPipeline> = linkBuilder()
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+        .buildOitVariants("link")
+
+    val GHOSTLY_PIPELINE: RenderPipeline = emissiveEntityBuilder()
         .withLocation("pipeline/entity_translucent_emissive")
-        .withShaderDefine("ALPHA_CUTOUT", 0.1f)
+        .withShaderDefine("ALPHA_CUTOUT", 0.1F)
         .withShaderDefine("PER_FACE_LIGHTING")
         .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
         .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
@@ -110,16 +100,16 @@ object CustomRenderPipelines {
         .withDepthStencilState(DepthStencilState.DEFAULT)
         .build()
 
-    val GHOSTLY_OIT: OitPipelines = RenderPipeline.builder(OIT_ENTITY_SNIPPET)
+    private val GHOSTLY_OIT: Map<OitStage, RenderPipeline> = oitEntityBuilder()
         .withCull(false)
         .withDepthStencilState(DepthStencilState.DEFAULT)
-        .buildOitPipelines("entity_emissive") { accumulate ->
-            accumulate.withShaderDefine("PER_FACE_LIGHTING")
-                .withShaderDefine("EMISSIVE")
-                .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
+        .buildOitVariants("entity_emissive") {
+            withShaderDefine("PER_FACE_LIGHTING")
+            withShaderDefine("EMISSIVE")
+            withBindGroupLayout(BindGroupLayouts.SAMPLER1)
         }
 
-    val BOUND_ABYSS_PIPELINE: RenderPipeline = RenderPipeline.builder(MATRICES_FOG_LIGHT_DIR_SNIPPET)
+    val BOUND_ABYSS_PIPELINE: RenderPipeline = matricesFogLightDirBuilder()
         .withLocation(IdentifierUtil.default("pipeline/bound_abyss"))
         .withVertexShader(IdentifierUtil.default("core/bound_abyss"))
         .withFragmentShader(IdentifierUtil.default("core/bound_abyss"))
@@ -135,33 +125,20 @@ object CustomRenderPipelines {
         .withCull(false)
         .build()
 
-    val BEASTWEAVER_ATTACK_OIT: OitPipelines =
-        RenderPipeline.builder(MATRICES_FOG_LIGHT_DIR_SNIPPET)
-            .withVertexShader(IdentifierUtil.default("core/beastweaver_attack"))
-            .withFragmentShader(IdentifierUtil.default("core/beastweaver_attack"))
-            .withShaderDefine("ALPHA_CUTOUT", 0.1f)
-            .withShaderDefine("EMISSIVE")
-            .withShaderDefine("NO_OVERLAY")
-            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-            .withVertexBinding(0, CustomVertexFormats.BEASTWEAVER_ATTACK)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .withDepthStencilState(DepthStencilState.DEFAULT)
-            .withCull(false)
-            .buildOitPipelines("beastweaver_attack")
+    val BEASTWEAVER_ATTACK_PIPELINE: RenderPipeline = beastweaverAttackBuilder()
+        .withLocation(IdentifierUtil.default("pipeline/beastweaver_attack"))
+        .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
+        .build()
 
-    val BEASTWEAVER_ATTACK_PIPELINE: RenderPipeline =
-        RenderPipeline.builder(MATRICES_FOG_LIGHT_DIR_SNIPPET)
-            .withLocation(IdentifierUtil.default("pipeline/beastweaver_attack"))
-            .withVertexShader(IdentifierUtil.default("core/beastweaver_attack"))
-            .withFragmentShader(IdentifierUtil.default("core/beastweaver_attack"))
-            .withShaderDefine("ALPHA_CUTOUT", 0.1f)
-            .withShaderDefine("EMISSIVE")
-            .withShaderDefine("NO_OVERLAY")
-            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-            .withVertexBinding(0, CustomVertexFormats.BEASTWEAVER_ATTACK)
-            .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .withDepthStencilState(DepthStencilState.DEFAULT)
-            .withCull(false)
-            .build()
+    private val BEASTWEAVER_ATTACK_OIT: Map<OitStage, RenderPipeline> =
+        beastweaverAttackBuilder().buildOitVariants("beastweaver_attack")
+
+    fun linkPipeline(stage: OitStage?): RenderPipeline =
+        stage?.let(LINK_OIT::getValue) ?: LINK_PIPELINE
+
+    fun ghostlyPipeline(stage: OitStage?): RenderPipeline =
+        stage?.let(GHOSTLY_OIT::getValue) ?: GHOSTLY_PIPELINE
+
+    fun beastweaverAttackPipeline(stage: OitStage?): RenderPipeline =
+        stage?.let(BEASTWEAVER_ATTACK_OIT::getValue) ?: BEASTWEAVER_ATTACK_PIPELINE
 }
