@@ -4,7 +4,6 @@ import de.fuballer.mcendgame.main.component.item.custom.armor.materials.CustomAr
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
 import de.fuballer.mcendgame.main.component.item.custom.crystal.CrystalItem
 import de.fuballer.mcendgame.main.component.item.custom.totem.TotemItem
-import de.fuballer.mcendgame.main.util.extension.withUnsplitTooltip
 import net.fabricmc.fabric.api.`object`.builder.v1.block.entity.FabricBlockEntityTypeBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
@@ -79,8 +78,7 @@ object RegistryUtil {
     ) = registerItem(
         factory,
         Item.Properties()
-            .humanoidArmor(material.instance, type)
-            .withUnsplitTooltip(),
+            .humanoidArmor(material.instance, type),
         itemKey,
     )
 
@@ -106,8 +104,7 @@ object RegistryUtil {
     ) = registerItem(
         factory,
         Item.Properties()
-            .rarity(rarity)
-            .withUnsplitTooltip(),
+            .rarity(rarity),
         itemKey
     ) as AspectItem
 
@@ -130,8 +127,7 @@ object RegistryUtil {
         factory,
         Item.Properties()
             .rarity(rarity)
-            .stacksTo(1)
-            .withUnsplitTooltip(),
+            .stacksTo(1),
         itemKey
     ) as TotemItem
 

@@ -1,6 +1,7 @@
 package de.fuballer.mcendgame.main.component.item.custom.aspect
 
 import de.fuballer.mcendgame.main.component.dungeon.loot.drop.ItemColor
+import de.fuballer.mcendgame.main.util.TooltipDisplayUtil
 import net.minecraft.ChatFormatting
 import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
@@ -34,6 +35,7 @@ abstract class AspectItem(
         list.add(Component.translatable(TRANSLATABLE_BASE_KEY + "limit", limit).withStyle { style -> style.withItalic(false).withColor(ChatFormatting.DARK_GRAY) })
 
         stack.set(DataComponents.LORE, ItemLore(list))
+        TooltipDisplayUtil.uncapTooltipWidth(stack)
 
         return stack
     }

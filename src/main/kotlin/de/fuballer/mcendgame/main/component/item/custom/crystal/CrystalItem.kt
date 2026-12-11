@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.main.component.item.custom.crystal
 import de.fuballer.mcendgame.main.component.block.blocks.crystalforge.CrystalForgeSettings
 import de.fuballer.mcendgame.main.component.corruption.CorruptionExtensions.isCorrupted
 import de.fuballer.mcendgame.main.component.dungeon.loot.drop.ItemColor
+import de.fuballer.mcendgame.main.util.TooltipDisplayUtil
 import de.fuballer.mcendgame.main.util.extension.ItemStackExtension.isForgeable
 import net.minecraft.ChatFormatting
 import net.minecraft.core.component.DataComponents
@@ -31,7 +32,9 @@ abstract class CrystalItem(
 
         val list = mutableListOf<Component>()
         list.add(description.withStyle { style -> style.withItalic(false).withColor(ChatFormatting.GRAY) })
+
         stack.set(DataComponents.LORE, ItemLore(list))
+        TooltipDisplayUtil.uncapTooltipWidth(stack)
 
         return stack
     }

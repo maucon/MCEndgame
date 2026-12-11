@@ -8,6 +8,7 @@ import de.fuballer.mcendgame.main.component.custom_attribute.types.CustomAttribu
 import de.fuballer.mcendgame.main.component.data_component_type.CustomDataComponentType
 import de.fuballer.mcendgame.main.messaging.collect_attribute.CollectHealFactorCommand
 import de.fuballer.mcendgame.main.messaging.misc.CollectCustomAttributesCommand
+import de.fuballer.mcendgame.main.util.TooltipDisplayUtil
 import de.fuballer.mcendgame.main.util.extension.SlotExtension.isOrIsChildOf
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getCustomTypeAttributes
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
@@ -30,6 +31,7 @@ object CustomAttributesExtensions {
         slot: EquipmentSlotGroup,
     ) {
         set(CustomDataComponentType.CUSTOM_ATTRIBUTE, customAttributes)
+        TooltipDisplayUtil.uncapTooltipWidth(this)
 
         val attributeModifierComponent = getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY)
 

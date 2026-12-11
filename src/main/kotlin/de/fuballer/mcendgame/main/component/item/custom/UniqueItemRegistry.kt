@@ -1,7 +1,6 @@
 package de.fuballer.mcendgame.main.component.item.custom
 
 import de.fuballer.mcendgame.main.component.item.custom.armor.materials.CustomArmorMaterial
-import de.fuballer.mcendgame.main.util.extension.withUnsplitTooltip
 import de.fuballer.mcendgame.main.util.minecraft.RegistryUtil
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.Item
@@ -29,7 +28,7 @@ object UniqueItemRegistry {
     ): Item {
         val item = RegistryUtil.registerItem(
             factory,
-            settings.withUnsplitTooltip(),
+            settings,
             itemKey,
         )
         ENTRIES[itemKey.identifier().path] = item
