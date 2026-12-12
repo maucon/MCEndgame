@@ -109,7 +109,7 @@ class DungeonDeviceModel(
             val mesh = MeshDefinition()
             val root = mesh.root
             root.addOrReplaceChild("inner_core", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0f, -4.0f, -4.0f, 8.0f, 8.0f, 8.0f), PartPose.ZERO)
-            return LayerDefinition.create(mesh, 32, 32)
+            return LayerDefinition.create(mesh, 32, 16)
         }
     }
 }
