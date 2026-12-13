@@ -17,7 +17,7 @@ object DungeonTreeNodeTemplates {
     object BossCrystals : NodeTemplate("boss_crystals", { CrystalItems.REFORGE_CRYSTAL.defaultInstance }, descriptionProvider = {
         listOf(desc("increased_boss_crystals", pctSigned(BossCrystals.INCREASED_BOSS_CRYSTALS)))
     }) {
-        const val INCREASED_BOSS_CRYSTALS = 0.2
+        const val INCREASED_BOSS_CRYSTALS = 0.15
     }
 
     object GreaterOpposition : NodeTemplate("greater_opposition", { Items.DRAGON_HEAD.defaultInstance }, NodeType.MAJOR, descriptionProvider = {
@@ -104,7 +104,7 @@ object DungeonTreeNodeTemplates {
     object DuplicateBossCrystals : NodeTemplate("duplicate_boss_crystals", { CrystalItems.REFORGE_CRYSTAL.defaultInstance }, descriptionProvider = {
         listOf(desc("duplicate_boss_crystals_probability", pctSigned(DuplicateBossCrystals.DUPLICATE_BOSS_CRYSTALS_PROBABILITY)))
     }) {
-        const val DUPLICATE_BOSS_CRYSTALS_PROBABILITY = 0.2
+        const val DUPLICATE_BOSS_CRYSTALS_PROBABILITY = 0.15
     }
 
     object WorthyChallenger : NodeTemplate(
@@ -115,17 +115,16 @@ object DungeonTreeNodeTemplates {
         const val INCREASED_BOSS_SIGIL_PROBABILITY = 0.75
     }
 
-    object IncreasedScarredOneProbability : NodeTemplate("scarred_one", { AspectItems.ASPECT_OF_DUALITY.defaultInstance }, descriptionProvider = {
-        listOf(desc("increased_scarred_one_probability", pctSigned(IncreasedScarredOneProbability.INCREASED_SCARRED_ONE_PROBABILITY)))
-    }) {
-        const val INCREASED_SCARRED_ONE_PROBABILITY = 0.5
-    }
+    object ScarredOneAdditionalPositive : NodeTemplate("scarred_one_offer", { AspectItems.ASPECT_OF_DUALITY.defaultInstance }, descriptionProvider = {
+        listOf(desc("scarred_one_additional_positive"))
+    })
 
-    object SweetenedDeal : NodeTemplate("sweetened_deal", { AspectItems.ASPECT_OF_DUALITY.defaultInstance }, NodeType.MAJOR, descriptionProvider = {
-        listOf(desc("scarred_one_additional_positive", SweetenedDeal.ADDITIONAL_POSITIVE_PACT_EFFECTS))
-    }) {
-        const val ADDITIONAL_POSITIVE_PACT_EFFECTS = 2
-    }
+    object GuaranteedOffer : NodeTemplate("guaranteed_offer", { AspectItems.ASPECT_OF_DUALITY.defaultInstance }, NodeType.MAJOR, descriptionProvider = {
+        listOf(
+            desc("scarred_one_guaranteed"),
+            desc("scarred_one_additional_negative"),
+        )
+    })
 
     object AdditionalTotemEnemy : NodeTemplate("additional_totem_enemy", { Items.SKELETON_SPAWN_EGG.defaultInstance }, descriptionProvider = {
         listOf(desc("additional_totem_enemy"))

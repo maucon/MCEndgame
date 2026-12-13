@@ -215,16 +215,20 @@ class DungeonTreeNodeService(
     // ---------- scarred one ----------
 
     @CommandHandler
-    fun increaseScarredOneEncounterProbability(cmd: ScarredOneEncounterProbabilityCommand) {
-        cmd.dungeonTree.ifActive(DungeonTreeNodeTemplates.IncreasedScarredOneProbability) {
-            cmd.increased.add(it * DungeonTreeNodeTemplates.IncreasedScarredOneProbability.INCREASED_SCARRED_ONE_PROBABILITY)
+    fun guaranteeScarredOne(cmd: ScarredOneEncounterProbabilityCommand) {
+        cmd.dungeonTree.ifActive(DungeonTreeNodeTemplates.GuaranteedOffer) {
+            cmd.guaranteed = true
         }
     }
 
     @CommandHandler(priority = 1) // before multipliers (ie AspectOfDualityService)
-    fun addScarredOnePositiveEffects(cmd: CollectScarredOneEffectCountCommand) {
-        cmd.dungeonTree.ifActive(DungeonTreeNodeTemplates.SweetenedDeal) {
-            cmd.positive += it * DungeonTreeNodeTemplates.SweetenedDeal.ADDITIONAL_POSITIVE_PACT_EFFECTS
+    fun addScarredOneEffects(cmd: CollectScarredOneEffectCountCommand) {
+        cmd.dungeonTree.ifActive(DungeonTreeNodeTemplates.ScarredOneAdditionalPositive) {
+            cmd.positive += it
+        }
+
+        cmd.dungeonTree.ifActive(DungeonTreeNodeTemplates.GuaranteedOffer) {
+            cmd.negative += it
         }
     }
 
