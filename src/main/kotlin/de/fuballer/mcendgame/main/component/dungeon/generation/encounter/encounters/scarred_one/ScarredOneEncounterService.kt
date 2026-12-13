@@ -37,6 +37,7 @@ class ScarredOneEncounterService {
 
         val probability = ScarredOneEncounterSettings.getSpawnProbability(cmd.dungeonLevel) * probCmd.getMultiplier()
         if (cmd.random.nextDouble() > probability) return
+        cmd.add(EncounterType.SCARRED_ONE)
     }
 
     @EventSubscriber(sync = true)
