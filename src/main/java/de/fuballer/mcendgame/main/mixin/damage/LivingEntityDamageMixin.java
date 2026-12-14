@@ -196,20 +196,19 @@ public abstract class LivingEntityDamageMixin {
                 this_.dealDefaultKnockback(source, damage, blocked);
             }
         }
-        if (this_.isDeadOrDying()) {
-            /*
-             * from fabric LivingEntityMixin
-             * (https://github.com/FabricMC/fabric/blob/26.2/fabric-entity-events-v1/src/main/java/net/fabricmc/fabric/mixin/entity/event/LivingEntityMixin.java)
-             */
-            if (ServerLivingEntityEvents.ALLOW_DEATH.invoker().allowDeath(this_, source, damage)) {
 
-                if (!this.checkTotemDeathProtection(source)) {
-                    if (tookFullDamage) {
-                        this_.makeSound(this.getDeathSound());
-                        this.playSecondaryHurtSound(source);
-                    }
-                    this_.die(source);
+        /*
+         * from fabric LivingEntityMixin
+         * (https://github.com/FabricMC/fabric/blob/26.2/fabric-entity-events-v1/src/main/java/net/fabricmc/fabric/mixin/entity/event/LivingEntityMixin.java)
+         */
+        if (this_.isDeadOrDying() && ServerLivingEntityEvents.ALLOW_DEATH.invoker().allowDeath(this_, source, damage)) {
+
+            if (!this.checkTotemDeathProtection(source)) {
+                if (tookFullDamage) {
+                    this_.makeSound(this.getDeathSound());
+                    this.playSecondaryHurtSound(source);
                 }
+                this_.die(source);
             }
         } else if (tookFullDamage) {
             this.playHurtSound(source);

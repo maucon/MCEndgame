@@ -16,11 +16,6 @@ import java.util.concurrent.CompletableFuture
 // https://modrinth.com/mod/pneumono_gravestones
 private val GRAVESTONES_GRAVESTONE_TECHNICAL = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("gravestones", "gravestone_technical"))
 
-// https://modrinth.com/mod/universal-graves
-private val UNIVERSAL_GRAVES_GRAVE = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("universal_graves", "grave"))
-private val UNIVERSAL_GRAVES_VISUAL_GRAVE = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("universal_graves", "visual_grave"))
-private val UNIVERSAL_GRAVES_CONTAINER_GRAVE = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("universal_graves", "container_grave"))
-
 class CustomBlockTagProvider(
     packOutput: FabricPackOutput,
     registryLookup: CompletableFuture<HolderLookup.Provider>,
@@ -108,9 +103,6 @@ class CustomBlockTagProvider(
             .forceAddTag(BlockTags.CAVE_VINES)
             // region external mod blocks
             .addOptional(GRAVESTONES_GRAVESTONE_TECHNICAL)
-            .addOptional(UNIVERSAL_GRAVES_GRAVE)
-            .addOptional(UNIVERSAL_GRAVES_VISUAL_GRAVE)
-            .addOptional(UNIVERSAL_GRAVES_CONTAINER_GRAVE)
 
         builder(CustomTags.DUNGEON_INTERACTABLE)
             .add(CustomBlockItemIds.TOTEM_STATUE)
@@ -119,9 +111,6 @@ class CustomBlockTagProvider(
             .forceAddTag(BlockTags.BUTTONS)
             // region external mod blocks
             .addOptional(GRAVESTONES_GRAVESTONE_TECHNICAL)
-            .addOptional(UNIVERSAL_GRAVES_GRAVE)
-            .addOptional(UNIVERSAL_GRAVES_VISUAL_GRAVE)
-            .addOptional(UNIVERSAL_GRAVES_CONTAINER_GRAVE)
 
         builder(CustomTags.PHASING_BLOCKING)
             .add(BlockItemIds.BARRIER)
