@@ -6,6 +6,7 @@ import de.fuballer.mcendgame.main.messaging.misc.LivingEntityDamagedEvent;
 import de.fuballer.mcendgame.main.mixin.access.EntityAccessMixin;
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension;
 import de.maucon.mauconframework.event.EventGateway;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -188,12 +189,18 @@ public abstract class LivingEntityDamageMixin {
             }
         }
         if (this_.isDeadOrDying()) {
-            if (!this.checkTotemDeathProtection(source)) {
-                if (tookFullDamage) {
-                    this_.makeSound(this.getDeathSound());
-                    this.playSecondaryHurtSound(source);
+            /*
+             * from fabric LivingEntityMixin
+             * (https://github.com/FabricMC/fabric/blob/26.2/fabric-entity-events-v1/src/main/java/net/fabricmc/fabric/mixin/entity/event/LivingEntityMixin.java)
+             */
+            if(ServerLivingEntityEvents.ALLOW_DEATH.invoker().allowDeath(this_, source, damage)) {
+                if (!this.checkTotemDeathProtection(source)) {
+                    if (tookFullDamage) {
+                        this_.makeSound(this.getDeathSound());
+                        this.playSecondaryHurtSound(source);
+                    }
+                    this_.die(source);
                 }
-                this_.die(source);
             }
         } else if (tookFullDamage) {
             this.playHurtSound(source);
