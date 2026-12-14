@@ -35,7 +35,6 @@ public abstract class LivingEntityEventsMixin {
         }
     }
 
-
     // ---------------------------------------------------------------------------
     // region Death drop control
     //
