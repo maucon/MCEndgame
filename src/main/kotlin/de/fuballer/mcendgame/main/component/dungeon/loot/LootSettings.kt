@@ -36,7 +36,7 @@ object LootSettings {
         RandomOption(5, AspectItems.ASPECT_OF_EMINENCE),
         RandomOption(25, AspectItems.ASPECT_OF_ANCESTORS),
         RandomOption(70, AspectItems.ASPECT_OF_DUALITY),
-        //RandomOption(1, AspectItems.ASPECT_OF_THE_GROVE), doesn't drop default [AspectOfTheGroveService]
+        RandomOption(70, AspectItems.ASPECT_OF_DUALITY),
         RandomOption(80, AspectItems.ASPECT_OF_OUTLAWS),
         RandomOption(15, AspectItems.ASPECT_OF_KIN),
     )
