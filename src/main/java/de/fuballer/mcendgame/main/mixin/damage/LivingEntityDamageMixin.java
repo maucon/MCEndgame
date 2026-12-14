@@ -94,12 +94,6 @@ public abstract class LivingEntityDamageMixin {
         if (source.is(DamageTypeTags.IS_FIRE) && this_.hasEffect(MobEffects.FIRE_RESISTANCE)) {
             return false;
         }
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-        // Fabric fires ALLOW_DAMAGE right before the sleeping check.
-        if (!ServerLivingEntityEvents.ALLOW_DAMAGE.invoker().allowDamage(this_, source, damage)) {
-            return false;
-        }
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
         if (this_.isSleeping()) {
             this_.stopSleeping();
         }
@@ -137,6 +131,7 @@ public abstract class LivingEntityDamageMixin {
         source = finalSource;
 
         if (!finalSource.isDamageApplying()) {
+            ServerLivingEntityEvents.ALLOW_DAMAGE.invoker().allowDamage(this_, finalSource, 0.0F);
             return false;
         }
 
@@ -144,6 +139,14 @@ public abstract class LivingEntityDamageMixin {
 
         boolean withinIFrames = (float) this_.damageCooldownTime > 10.0F && !source.is(DamageTypeTags.BYPASSES_COOLDOWN);
         EntityMixinExtension.INSTANCE.setInInvulnerabilityFrames(this_, withinIFrames);
+
+        // Fabric dispatches ALLOW_DAMAGE with the incoming damage before mitigations. MCEndgame only
+        // knows the damage after its own scaling, so dispatch it with the value that will actually hit
+        // the entity; death-prevention listeners such as Twilight Forest's Charm of Life rely on it.
+        float finalDamage = DamageService.INSTANCE.previewDamage(this_, finalSource);
+        if (!ServerLivingEntityEvents.ALLOW_DAMAGE.invoker().allowDamage(this_, finalSource, finalDamage)) {
+            return false;
+        }
 
         var tookFullDamage = true;
         if (withinIFrames) {

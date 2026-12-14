@@ -128,6 +128,18 @@ object DamageService {
         return Optional.of(dmg)
     }
 
+    /**
+     * The final damage this source would deal to the victim, before absorption and without side effects.
+     */
+    fun previewDamage(victim: LivingEntity, source: DamageSource): Float {
+        var damage = calculateIncomingDamage(victim, source).damage.coerceAtLeast(0f)
+        if (victim.isInInvulnerabilityFrames()) {
+            if (damage <= victim.getLastHurt()) return 0f
+            damage -= victim.getLastHurt()
+        }
+        return damage
+    }
+
     private fun isDamageIgnored(
         entity: LivingEntity,
         source: DamageSource

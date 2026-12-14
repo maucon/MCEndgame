@@ -10,6 +10,7 @@ import net.minecraft.network.protocol.PacketFlow
 import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.network.CommonListenerCookie
+import net.minecraft.world.Difficulty
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.EquipmentSlot
@@ -26,12 +27,13 @@ import org.slf4j.LoggerFactory
 private val LOG = LoggerFactory.getLogger(CompatibilityGameTest::class.java)
 
 /**
- * Regression tests for third-party mod compatibility (GitHub issue #377).
+ * Regression tests for third-party mod compatibility (GitHub issues #377 and #406).
  *
  * The real mods cannot be loaded in this test source set, so this class reproduces the exact hooks they use:
- * Pufferfish's Skills injects at the tail of `LivingEntity#dropAllDeathLoot` to grant kill XP, and Better Revive
- * registers Fabric's `ALLOW_DEATH` / `AFTER_DAMAGE` events. All of them live inside methods MCEndgame used to
- * replace wholesale.
+ * Pufferfish's Skills injects at the tail of `LivingEntity#dropAllDeathLoot` to grant kill XP, Better Revive
+ * registers Fabric's `ALLOW_DEATH` / `AFTER_DAMAGE` events, and Twilight Forest's Charm of Life cancels an
+ * `ALLOW_DAMAGE` hit when the damage is lethal. All of them live inside methods MCEndgame used to replace
+ * wholesale or compute damage after.
  */
 class CompatibilityGameTest {
     init {
@@ -120,6 +122,34 @@ class CompatibilityGameTest {
             "A veto of ServerLivingEntityEvents.ALLOW_DEATH must prevent LivingEntity#die from being called"
         )
         helper.assertTrue(player.health > 0.0f, "The player should still be alive after the veto")
+        helper.succeed()
+    }
+
+    @GameTest(maxTicks = 200)
+    fun testTwilightForestCharmOfLifeSeesLethalDamage(helper: GameTestHelper) {
+        helper.prepareNormalDifficulty()
+
+        val attacker = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, Vec3(0.5, 2.0, 0.5))
+        attacker.getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 7.0
+        val player = helper.createProbePlayer()
+        player.health = 10.0f
+        CompatibilityProbe.reset(player, charm = true)
+
+        try {
+            helper.level.server.worldData.difficulty = Difficulty.HARD
+            player.hurtServer(helper.level, helper.level.damageSources().mobAttack(attacker), 7.0f)
+        } finally {
+            helper.prepareNormalDifficulty()
+        }
+
+        helper.assertTrue(
+            CompatibilityProbe.charmActivations.get() > 0,
+            "The Charm of Life listener never saw the difficulty-scaled (lethal) damage; MCEndgame adds it after ALLOW_DAMAGE"
+        )
+        helper.assertTrue(
+            player.health > 0.0f && !player.isDeadOrDying,
+            "A charm veto on ALLOW_DAMAGE must keep the player alive"
+        )
         helper.succeed()
     }
 
