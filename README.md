@@ -101,6 +101,10 @@
     <img src="assets/images/beastweaver.png" alt="Beastweaver"> 
 </details>
 <details>
+    <summary>Pinnacle Boss: Demonkin</summary>
+    <img src="assets/images/demonkin.png" alt="Demonkin"> 
+</details>
+<details>
     <summary>Bandits</summary>
     <img src="assets/images/bandits.png" alt="Bandits">
 </details>

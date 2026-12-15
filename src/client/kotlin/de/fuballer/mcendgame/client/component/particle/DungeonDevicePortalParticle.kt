@@ -41,6 +41,7 @@ class DungeonDevicePortalParticle(
     }
 
     override fun updateVelocityTowardTarget() {
+        @Suppress("SENSELESS_COMPARISON")
         if (targetPos == null) return
 
         val dx = targetPos.x - x
