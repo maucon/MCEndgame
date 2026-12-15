@@ -94,12 +94,15 @@ public abstract class LivingEntityDamageMixin {
         if (source.is(DamageTypeTags.IS_FIRE) && this_.hasEffect(MobEffects.FIRE_RESISTANCE)) {
             return false;
         }
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-        // Fabric fires ALLOW_DAMAGE right before the sleeping check.
+
+        /*
+         * from fabric LivingEntityMixin
+         * (https://github.com/FabricMC/fabric/blob/26.2/fabric-entity-events-v1/src/main/java/net/fabricmc/fabric/mixin/entity/event/LivingEntityMixin.java)
+         */
         if (!ServerLivingEntityEvents.ALLOW_DAMAGE.invoker().allowDamage(this_, source, damage)) {
             return false;
         }
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
         if (this_.isSleeping()) {
             this_.stopSleeping();
         }
@@ -161,7 +164,6 @@ public abstract class LivingEntityDamageMixin {
             this_.hurtDuration = 10;
             this_.hurtTime = this_.hurtDuration;
         }
-
         //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 //        boolean tookFullDamage = true;
@@ -194,8 +196,13 @@ public abstract class LivingEntityDamageMixin {
                 this_.dealDefaultKnockback(source, damage, blocked);
             }
         }
-        if (this_.isDeadOrDying()
-                && ServerLivingEntityEvents.ALLOW_DEATH.invoker().allowDeath(this_, source, damage)) {
+
+        /*
+         * from fabric LivingEntityMixin
+         * (https://github.com/FabricMC/fabric/blob/26.2/fabric-entity-events-v1/src/main/java/net/fabricmc/fabric/mixin/entity/event/LivingEntityMixin.java)
+         */
+        if (this_.isDeadOrDying() && ServerLivingEntityEvents.ALLOW_DEATH.invoker().allowDeath(this_, source, damage)) {
+
             if (!this.checkTotemDeathProtection(source)) {
                 if (tookFullDamage) {
                     this_.makeSound(this.getDeathSound());
@@ -231,12 +238,15 @@ public abstract class LivingEntityDamageMixin {
             EntityMixinExtension.INSTANCE.clearPendingDamageEvent(this_);
             EventGateway.INSTANCE.publish(new LivingEntityDamagedEvent(this_, source, eventDamage));
         }
-        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-        // Fabric fires AFTER_DAMAGE from the tail of hurtServer (only while the entity survived).
+
+        /*
+         * from fabric LivingEntityMixin
+         * (https://github.com/FabricMC/fabric/blob/26.2/fabric-entity-events-v1/src/main/java/net/fabricmc/fabric/mixin/entity/event/LivingEntityMixin.java)
+         */
         if (!this_.isDeadOrDying()) {
             ServerLivingEntityEvents.AFTER_DAMAGE.invoker().afterDamage(this_, source, originalDamage, damage, blocked);
         }
-        //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
         return success;
     }
 
