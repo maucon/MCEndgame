@@ -59,6 +59,34 @@ private fun oitEntityBuilder(): RenderPipeline.Builder =
         .withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
         .withShaderDefine("ALPHA_CUTOUT", 0.1F)
 
+private fun demonkinEmissiveBuilder(): RenderPipeline.Builder =
+    RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withVertexShader("core/entity")
+        .withFragmentShader(IdentifierUtil.default("core/demonkin_emissive"))
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+        .withBindGroupLayout(BindGroupLayouts.LIGHTING)
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER2)
+        .withVertexBinding(0, DefaultVertexFormat.ENTITY)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+
+private fun demonkinOitBuilder(): RenderPipeline.Builder =
+    oitEntityBuilder()
+        .withFragmentShader(IdentifierUtil.default("core/demonkin_emissive"))
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER2)
+        .withShaderDefine("PER_FACE_LIGHTING")
+        .withCull(false)
+
+private fun opaqueParticleNoCullBuilder(): RenderPipeline.Builder =
+    RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withVertexShader("core/particle")
+        .withFragmentShader("core/particle")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER2)
+        .withVertexBinding(0, DefaultVertexFormat.PARTICLE)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+
 private fun linkBuilder(): RenderPipeline.Builder =
     RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
         .withVertexShader("core/position_color")
@@ -133,6 +161,24 @@ object CustomRenderPipelines {
     private val BEASTWEAVER_ATTACK_OIT: Map<OitStage, RenderPipeline> =
         beastweaverAttackBuilder().buildOitVariants("beastweaver_attack")
 
+    val OPAQUE_PARTICLE_NO_CULL: RenderPipeline = opaqueParticleNoCullBuilder()
+        .withLocation(IdentifierUtil.default("pipeline/opaque_particle_no_cull"))
+        .withColorTargetState(ColorTargetState.DEFAULT)
+        .withCull(false)
+        .build()
+
+    val DEMONKIN_EMISSIVE: RenderPipeline = demonkinEmissiveBuilder()
+        .withLocation("pipeline/demonkin_emissive")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
+        .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
+        .withShaderDefine("ALPHA_CUTOUT", 0.1F)
+        .withShaderDefine("PER_FACE_LIGHTING")
+        .withCull(false)
+        .build()
+
+    private val OIT_DEMONKIN_EMISSIVE: Map<OitStage, RenderPipeline> =
+        demonkinOitBuilder().buildOitVariants("demonkin_emissive")
+
     fun linkPipeline(stage: OitStage?): RenderPipeline =
         stage?.let(LINK_OIT::getValue) ?: LINK_PIPELINE
 
@@ -141,4 +187,7 @@ object CustomRenderPipelines {
 
     fun beastweaverAttackPipeline(stage: OitStage?): RenderPipeline =
         stage?.let(BEASTWEAVER_ATTACK_OIT::getValue) ?: BEASTWEAVER_ATTACK_PIPELINE
+
+    fun demonkinEmissivePipeline(stage: OitStage?): RenderPipeline =
+        stage?.let(OIT_DEMONKIN_EMISSIVE::getValue) ?: DEMONKIN_EMISSIVE
 }

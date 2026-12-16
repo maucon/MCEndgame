@@ -20,7 +20,7 @@ public class AnvilMenuCorruptionUnmodifiableMixin {
 
     @Inject(method = "createResult", at = @At("HEAD"), cancellable = true)
     void on(CallbackInfo ci) {
-        var accessor = (ItemCombinerMenuOutputAccessorMixin) this;
+        var accessor = (ItemCombinerMenuOutputAccessor) this;
 
         var input = accessor.getInputSlots();
         var stack0 = input.getItem(0);

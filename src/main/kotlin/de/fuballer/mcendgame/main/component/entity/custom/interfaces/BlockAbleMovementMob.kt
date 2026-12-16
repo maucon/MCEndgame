@@ -10,7 +10,7 @@ interface BlockAbleMovementMob<T> where T : Mob, T : DisableAbleGoalsMob {
     fun tickBlockedMovement() {
         updateAirborneBlocked()
 
-        if (isMovementBlocked()){
+        if (isMovementBlocked()) {
             blockAbleMovementEntity.moveControl.strafe(0F, 0F)
             blockAbleMovementEntity.navigation.stop()
             blockAbleMovementEntity.moveControl.setWait()

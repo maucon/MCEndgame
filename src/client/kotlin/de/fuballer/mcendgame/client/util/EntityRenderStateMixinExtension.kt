@@ -47,11 +47,6 @@ object EntityRenderStateMixinExtension {
         return accessor.`mcendgame$getMaxHealth`()
     }
 
-    fun LivingEntityRenderState.setLowHealthTicks(ticks: Int) {
-        val accessor = this as LivingEntityRenderStateAccessor
-        accessor.`mcendgame$setLowHealthTicks20`(ticks)
-    }
-
     fun LivingEntityRenderState.getLowHealthTicks(): Int {
         val accessor = this as LivingEntityRenderStateAccessor
         return accessor.`mcendgame$getLowHealthTicks20`()

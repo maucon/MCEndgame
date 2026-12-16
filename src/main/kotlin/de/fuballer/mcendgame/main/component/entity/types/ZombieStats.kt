@@ -4,7 +4,6 @@ import de.fuballer.mcendgame.main.component.entity.EnemyEquipmentClass
 import de.fuballer.mcendgame.main.component.entity.EntityTypeStats
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EntityTypes
-import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.monster.zombie.Zombie
 

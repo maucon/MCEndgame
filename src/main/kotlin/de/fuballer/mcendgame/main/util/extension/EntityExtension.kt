@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.main.util.extension
 
-import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.asDoubleRoll
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.asIntRoll
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.getAllCustomAttributes
 import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.hasBlockPhasing
@@ -33,6 +32,7 @@ import net.minecraft.world.entity.decoration.ArmorStand
 import net.minecraft.world.entity.monster.Enemy
 import net.minecraft.world.entity.npc.villager.Villager
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
@@ -41,7 +41,6 @@ import net.minecraft.world.phys.shapes.BooleanOp
 import net.minecraft.world.phys.shapes.Shapes
 import kotlin.math.atan2
 import kotlin.math.cos
-
 
 object EntityExtension {
     fun LivingEntity.isAlly(entity: Entity): Boolean {
@@ -174,18 +173,6 @@ object EntityExtension {
         return angle < maxAngle
     }
 
-    fun LivingEntity.getTotalCustomAttributeLootMultiplier(): Double {
-        val attributes = getAllCustomAttributes()
-
-        val increasedAttributes = attributes[CustomAttributeTypes.DROP_INCREASED_LOOT]
-        val increasedFactor = 1.0 + (increasedAttributes?.sumOf { it.rolls[0].asDoubleRoll().getValue() } ?: 0.0)
-
-        val moreAttributes = attributes[CustomAttributeTypes.DROP_MORE_LOOT]
-        val moreFactor = moreAttributes?.map { it.rolls[0].asDoubleRoll().getValue() }?.fold(1.0) { a, b -> a * (1 + b) } ?: 1.0
-
-        return increasedFactor * moreFactor
-    }
-
     fun Entity.isInDungeonWorld() = level().isDungeonWorld()
 
     fun LivingEntity.applyPeriodicEffectIfTicksPassed(
@@ -226,15 +213,17 @@ object EntityExtension {
         }
     }
 
-    fun LivingEntity.needsCapeData(): Boolean {
-        if (getItemBySlot(EquipmentSlot.CHEST).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.HEAD).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.LEGS).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.FEET).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.MAINHAND).item is ItemWithCape) return true
-        if (getItemBySlot(EquipmentSlot.OFFHAND).item is ItemWithCape) return true
-        return false
-    }
+    private val CAPE_SLOTS = listOf(
+        EquipmentSlot.CHEST,
+        EquipmentSlot.HEAD,
+        EquipmentSlot.LEGS,
+        EquipmentSlot.FEET,
+        EquipmentSlot.MAINHAND,
+        EquipmentSlot.OFFHAND,
+    )
+
+    fun LivingEntity.needsCapeData(): Boolean =
+        CAPE_SLOTS.any { getItemBySlot(it).item is ItemWithCape }
 
     fun Entity.rotateToEntity(target: Entity) {
         val dx = target.x - x
@@ -310,4 +299,9 @@ object EntityExtension {
         if (offHandStack.isEmpty) return false
         return mainHandStack.item == offHandStack.item
     }
+
+    fun LivingEntity.getEquipment(): Map<EquipmentSlot, ItemStack> =
+        EquipmentSlot.entries
+            .associateWith { getItemBySlot(it) }
+            .filter { !it.value.isEmpty }
 }

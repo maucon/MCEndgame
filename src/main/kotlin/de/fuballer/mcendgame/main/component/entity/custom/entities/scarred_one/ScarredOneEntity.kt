@@ -5,7 +5,8 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache
 import com.geckolib.animatable.manager.AnimatableManager
 import com.geckolib.util.GeckoLibUtil
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.data.RolledScarredOneEffect
-import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.encounters.scarred_one.messaging.ScarredOneInteractEvent
+import de.fuballer.mcendgame.main.messaging.scarred_one.ScarredOneDespawnEvent
+import de.fuballer.mcendgame.main.messaging.scarred_one.ScarredOneInteractEvent
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.addCustomAttribute
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.server.level.ServerLevel

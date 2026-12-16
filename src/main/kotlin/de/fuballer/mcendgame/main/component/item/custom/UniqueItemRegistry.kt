@@ -26,11 +26,7 @@ object UniqueItemRegistry {
         settings: Item.Properties,
         itemKey: ResourceKey<Item>
     ): Item {
-        val item = RegistryUtil.registerItem(
-            factory,
-            settings,
-            itemKey,
-        )
+        val item = RegistryUtil.registerItem(factory, settings, itemKey)
         ENTRIES[itemKey.identifier().path] = item
         return item
     }

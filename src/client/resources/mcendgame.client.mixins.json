@@ -36,7 +36,7 @@
     "renderer.EntityRenderDispatcherBanditMixin",
     "renderer.HumanoidArmorLayerMixin",
     "renderer.ItemStackAttributeRenderMixin",
-    "renderer.SkullBlockRendererAccessorMixin",
+    "renderer.SkullBlockRendererAccessor",
     "sound.RangeDefinedSoundEngineMixin",
     "stats.GeneralStatsListWidgetMixin",
     "stats.StatsScreenMixin",
@@ -46,5 +46,8 @@
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "mixins": [
+    "advancement.ClientAdvancementsCompletedMixin"
+  ]
 }

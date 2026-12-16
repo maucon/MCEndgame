@@ -2,10 +2,11 @@ package de.fuballer.mcendgame.main.component.damage
 
 import com.mojang.logging.LogUtils
 import de.fuballer.mcendgame.main.component.damage.data.*
-import de.fuballer.mcendgame.main.component.damage.dodge.DodgeCalculationCommand
-import de.fuballer.mcendgame.main.component.damage.ignore_damage.IgnoreDamageCommand
 import de.fuballer.mcendgame.main.component.tags.CustomTags
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
+import de.fuballer.mcendgame.main.messaging.damage.DamageCalculationCommand
+import de.fuballer.mcendgame.main.messaging.damage.DodgeCalculationCommand
+import de.fuballer.mcendgame.main.messaging.damage.IgnoreDamageCommand
 import de.fuballer.mcendgame.main.messaging.misc.LivingEntityDodgedEvent
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.clearPendingDamageEvent
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.getLastHurt
@@ -70,7 +71,7 @@ object DamageService {
 
         debug {
             "${victim.javaClass.simpleName}: ${incomingDamage.category} raw=${incomingDamage.amount} calculated=$calculated " +
-                    "moreDamageTaken=${cmd.moreDamageTaken} flatDamageTaken=${cmd.flatDamageTaken}"
+                    "moreDamageTaken=${cmd.moreDamageTaken} flatDamageTaken=${cmd.flatDamageTaken} type=${damageSource.type().msgId}"
         }
         return DamageSourceResult.Applied(categorizedDamage, cmd, vanillaDamageContext, damageSource)
     }

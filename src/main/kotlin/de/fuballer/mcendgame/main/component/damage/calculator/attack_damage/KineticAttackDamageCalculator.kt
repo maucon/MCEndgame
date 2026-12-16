@@ -1,9 +1,9 @@
 package de.fuballer.mcendgame.main.component.damage.calculator.attack_damage
 
-import de.fuballer.mcendgame.main.component.damage.DamageCalculationCommand
 import de.fuballer.mcendgame.main.component.damage.DamageUtil
 import de.fuballer.mcendgame.main.component.damage.calculator.DamageCalculator
 import de.fuballer.mcendgame.main.component.damage.custom_type.CustomDamageTypes
+import de.fuballer.mcendgame.main.messaging.damage.DamageCalculationCommand
 import de.fuballer.mcendgame.main.util.extension.DamageTypeExtension.isOf
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.damagesource.DamageSource

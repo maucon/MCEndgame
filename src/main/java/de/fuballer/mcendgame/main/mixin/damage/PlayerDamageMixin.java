@@ -3,7 +3,7 @@ package de.fuballer.mcendgame.main.mixin.damage;
 import de.fuballer.mcendgame.main.component.damage.DamageService;
 import de.fuballer.mcendgame.main.component.damage.DifficultyScaling;
 import de.fuballer.mcendgame.main.component.damage.data.DamageSourceDraft;
-import de.fuballer.mcendgame.main.mixin.access.PlayerAccessMixin;
+import de.fuballer.mcendgame.main.mixin.access.PlayerAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.DamageTypeTags;
@@ -46,7 +46,7 @@ public abstract class PlayerDamageMixin extends LivingEntity {
             if (this.isDeadOrDying()) {
                 return false;
             } else {
-                ((PlayerAccessMixin) this).invokeRemoveEntitiesOnShoulder();
+                ((PlayerAccessor) this).invokeRemoveEntitiesOnShoulder();
 
                 //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
                 var difficultyScaling = DifficultyScaling.NONE;

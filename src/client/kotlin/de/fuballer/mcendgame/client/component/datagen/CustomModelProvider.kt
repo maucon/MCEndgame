@@ -1,5 +1,6 @@
 package de.fuballer.mcendgame.client.component.datagen
 
+import de.fuballer.mcendgame.client.component.block.dungeon_device.DungeonDeviceSpecialRenderer
 import de.fuballer.mcendgame.client.component.datagen.property.BowPullDurationProperty
 import de.fuballer.mcendgame.main.component.block.CustomBlocks
 import de.fuballer.mcendgame.main.component.item.custom.armor.CustomArmorItems
@@ -17,15 +18,18 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import java.util.*
 
 class CustomModelProvider(
     packOutput: FabricPackOutput,
 ) : FabricModelProvider(packOutput) {
     override fun generateBlockStateModels(generator: BlockModelGenerators) {
-        generator.createCraftingTableLike(CustomBlocks.DUNGEON_DEVICE, CustomBlocks.DUNGEON_DEVICE) { block, _ -> sideTopBottomTextureMap(block) }
         generator.createCrossBlockWithDefaultItem(CustomBlocks.DECAYING_COBWEB, BlockModelGenerators.PlantType.NOT_TINTED)
         generator.createParticleOnlyBlock(CustomBlocks.TOTEM_STATUE, Blocks.STONE)
         generator.createAirLikeBlock(CustomBlocks.DUNGEON_ENEMY_BLOCKER, Items.BARRIER)
+
+        generator.createParticleOnlyBlock(CustomBlocks.DUNGEON_DEVICE, Blocks.NETHERITE_BLOCK)
+        generator.generateSimpleSpecialItemModel(CustomBlocks.DUNGEON_DEVICE, Optional.empty(), DungeonDeviceSpecialRenderer.Unbaked())
     }
 
     override fun generateItemModels(generator: ItemModelGenerators) {
@@ -33,6 +37,7 @@ class CustomModelProvider(
         generator.generateFlatItem(CustomToolItems.FATESPLITTER, ModelTemplates.FLAT_HANDHELD_ITEM)
         generator.generateFlatItem(CustomToolItems.SERPENTS_FANG, ModelTemplates.FLAT_HANDHELD_ITEM)
         generator.generateFlatItem(CustomToolItems.NIGHTREAVER, ModelTemplates.FLAT_HANDHELD_ITEM)
+        generator.generateFlatItem(CustomToolItems.SCORCHING_HUNGER, ModelTemplates.FLAT_HANDHELD_ITEM)
         registerCustomBow(generator, CustomToolItems.WINDSTRING)
         registerCustomBow(generator, CustomToolItems.HAILSTORM)
         registerCustomBow(generator, CustomToolItems.DUSK_PIERCER)
@@ -80,9 +85,13 @@ class CustomModelProvider(
         generator.generateFlatItem(AspectItems.ASPECT_OF_IMPATIENCE, ModelTemplates.FLAT_ITEM)
         generator.generateFlatItem(AspectItems.ASPECT_OF_OUTLAWS, ModelTemplates.FLAT_ITEM)
         generator.generateFlatItem(AspectItems.ASPECT_OF_SAVAGERY, ModelTemplates.FLAT_ITEM)
-        generator.generateFlatItem(AspectItems.ASPECT_OF_THE_GROVE, ModelTemplates.FLAT_ITEM)
         generator.generateFlatItem(AspectItems.ASPECT_OF_TYRANNY, ModelTemplates.FLAT_ITEM)
         generator.generateFlatItem(AspectItems.ASPECT_OF_ZEAL, ModelTemplates.FLAT_ITEM)
+
+        generator.generateFlatItem(AspectItems.DEMONIC_KEY, ModelTemplates.FLAT_ITEM)
+
+        generator.generateFlatItem(AspectItems.VERDANT_SIGIL, ModelTemplates.FLAT_ITEM)
+        generator.generateFlatItem(AspectItems.SCORCHED_SIGIL, ModelTemplates.FLAT_ITEM)
 
         generator.generateFlatItem(CrystalItems.CALIBRATION_CRYSTAL, ModelTemplates.FLAT_ITEM)
         generator.generateFlatItem(CrystalItems.SACRIFICIAL_CRYSTAL, ModelTemplates.FLAT_ITEM)

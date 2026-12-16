@@ -1,6 +1,6 @@
 package de.fuballer.mcendgame.main.component.dungeon.seed
 
-import de.fuballer.mcendgame.main.component.dungeon.completion.DungeonCompletedEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonCompletedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGeneratedEvent
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.clearDungeonSeed
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonSeed

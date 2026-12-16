@@ -23,20 +23,20 @@ object LootSettings {
     val ASPECTS = listOf(
         RandomOption(100, AspectItems.ASPECT_OF_HORDES),
         RandomOption(80, AspectItems.ASPECT_OF_TYRANNY),
-        RandomOption(15, AspectItems.ASPECT_OF_ASCENSION),
+        RandomOption(10, AspectItems.ASPECT_OF_ASCENSION),
         RandomOption(80, AspectItems.ASPECT_OF_DOMINION),
-        RandomOption(100, AspectItems.ASPECT_OF_IMPATIENCE),
-        RandomOption(50, AspectItems.ASPECT_OF_ZEAL),
-        RandomOption(30, AspectItems.ASPECT_OF_CURIO),
+        RandomOption(80, AspectItems.ASPECT_OF_IMPATIENCE),
+        RandomOption(40, AspectItems.ASPECT_OF_ZEAL),
+        RandomOption(20, AspectItems.ASPECT_OF_CURIO),
         RandomOption(100, AspectItems.ASPECT_OF_GREED),
-        RandomOption(35, AspectItems.ASPECT_OF_FORTUNE),
+        RandomOption(25, AspectItems.ASPECT_OF_FORTUNE),
         //RandomOption(1, AspectItems.ASPECT_OF_GHOSTS), doesn't drop default [AspectOfGhostsService]
         RandomOption(75, AspectItems.ASPECT_OF_FORTITUDE),
         RandomOption(75, AspectItems.ASPECT_OF_SAVAGERY),
-        RandomOption(8, AspectItems.ASPECT_OF_EMINENCE),
-        RandomOption(40, AspectItems.ASPECT_OF_ANCESTORS),
+        RandomOption(5, AspectItems.ASPECT_OF_EMINENCE),
+        RandomOption(25, AspectItems.ASPECT_OF_ANCESTORS),
         RandomOption(70, AspectItems.ASPECT_OF_DUALITY),
-        //RandomOption(1, AspectItems.ASPECT_OF_THE_GROVE), doesn't drop default [AspectOfTheGroveService]
+        RandomOption(70, AspectItems.ASPECT_OF_DUALITY),
         RandomOption(80, AspectItems.ASPECT_OF_OUTLAWS),
         RandomOption(15, AspectItems.ASPECT_OF_KIN),
     )
@@ -76,6 +76,14 @@ object LootSettings {
             RandomOption(1, Pair(CustomArmorItems.SKIN_OF_THE_RHINO, 1)),
             RandomOption(1, Pair(CustomToolItems.CLAWS_OF_THE_BEAR, 2)),
             RandomOption(1, Pair(CustomMiscItems.HOWL_OF_THE_WOLF, 1))
+        ),
+        CustomEntities.THAR_ZUL to BossUniqueItemDrops(
+            probability = 0.3,
+            RandomOption(1, Pair(CustomToolItems.SCORCHING_HUNGER, 1)),
+        ),
+        CustomEntities.THAL_VEYRA to BossUniqueItemDrops(
+            probability = 0.3,
+            RandomOption(1, Pair(CustomToolItems.SEETHING_MALICE, 1)),
         ),
     )
 

@@ -1,7 +1,7 @@
 package de.fuballer.mcendgame.main.component.item.custom
 
 import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.BanditEntity
-import de.fuballer.mcendgame.main.component.item.custom.misc.horn.command.HornUseCommand
+import de.fuballer.mcendgame.main.messaging.misc.HornUseCommand
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.isAlly
 import de.maucon.mauconframework.command.CommandGateway
 import net.minecraft.ChatFormatting

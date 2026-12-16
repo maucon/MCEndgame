@@ -20,12 +20,16 @@ object CustomTags {
     val DUNGEON_DROP_DISABLED: TagKey<Item> = createItemTag("dungeon_drop_disabled")
     val CRYSTAL: TagKey<Item> = createItemTag("crystal")
     val TOTEM: TagKey<Item> = createItemTag("totem")
+    val ASPECT: TagKey<Item> = createItemTag("aspect")
+    val UNIQUE: TagKey<Item> = createItemTag("unique")
     val REPAIRS_SPIDER_ARMOR: TagKey<Item> = createItemTag("repairs_spider_armor")
 
     val DUNGEON_BREAKABLE: TagKey<Block> = createBlockTag("dungeon_breakable")
     val DUNGEON_INTERACTABLE: TagKey<Block> = createBlockTag("dungeon_interactable")
     val PHASING_BLOCKING: TagKey<Block> = createBlockTag("phasing_blocking")
     val NO_PHASING_SLOW_AND_FOG: TagKey<Block> = createBlockTag("no_phasing_slow_and_fog")
+
+    val SCORCH_PALETTE: TagKey<Block> = createBlockTag("scorch_palette")
 
     val MELEE_ATTACK: TagKey<DamageType> = createDamageTypeTag("melee_attack")
     val BLOCK_PHASING_IMMUNE: TagKey<DamageType> = createDamageTypeTag("block_phasing_immune")

@@ -5,8 +5,6 @@ import de.fuballer.mcendgame.main.component.entity.custom.entities.bandit.Bandit
 import de.fuballer.mcendgame.main.component.item.custom.UniqueAttributesHornItem
 import de.fuballer.mcendgame.main.component.tags.CustomTags
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.isFacingTowards
-import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -106,45 +104,12 @@ open class BanditMeleeGoal(
         tickCombatModes(banditType, target)
 
         tryUseHorn(banditType, target)
-
-        // debug
-        //displayPathParticles()
     }
 
     private fun tickTargetSeen(
         target: LivingEntity,
     ) {
         targetSeenTicks = if (banditEntity.sensing.hasLineOfSight(target)) min(targetSeenTicks + 1, 10) else max(targetSeenTicks - 1, 0)
-    }
-
-    // debug
-    fun displayPathParticles() {
-        val level = banditEntity.level() as? ServerLevel ?: return
-
-        val path = banditEntity.navigation.path ?: return
-        val nextNode = path.nextNodeIndex
-
-        for (i in 0 until path.nodeCount) {
-            val node = path.getNode(i)
-
-            val particle = if (i == nextNode) {
-                ParticleTypes.FLAME
-            } else {
-                ParticleTypes.END_ROD
-            }
-
-            level.sendParticles(
-                particle,
-                node.x + 0.5,
-                node.y + 0.5,
-                node.z + 0.5,
-                1,
-                0.0,
-                0.0,
-                0.0,
-                0.0
-            )
-        }
     }
 
     private fun tickCombatModes(

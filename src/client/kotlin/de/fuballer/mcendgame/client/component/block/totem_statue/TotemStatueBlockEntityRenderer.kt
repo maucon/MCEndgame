@@ -104,14 +104,13 @@ class TotemStatueBlockEntityRenderer(
             matrices.rotateDegrees(Axis.YP, hoverRot)
         }
 
-        val modelState = TotemStatueBlockEntityModel.TotemStatueModelState()
         val texture = if (activeTicks >= 0) ACTIVE_TEXTURE else TEXTURE
         val renderLayer = RenderTypes.entityCutout(texture)
         val lightCoords = state.lightCoords
 
         queue.submitModel(
             model,
-            modelState,
+            Unit,
             matrices,
             renderLayer,
             lightCoords,
@@ -123,7 +122,7 @@ class TotemStatueBlockEntityRenderer(
         state.breakProgress?.let { crumblingOverlay ->
             queue.submitCrumblingOverlay(
                 model,
-                modelState,
+                Unit,
                 matrices,
                 renderLayer,
                 lightCoords,

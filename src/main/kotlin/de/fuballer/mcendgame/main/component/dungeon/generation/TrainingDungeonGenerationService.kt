@@ -28,7 +28,8 @@ class TrainingDungeonGenerationService(
         log.info("Training dungeon opened by ${player.gameProfile.name}")
 
         val originWorld = player.level()
-        val dungeonDevicePos = event.dungeonDeviceBlockEntity.blockPos
+        val dungeonDeviceBlockEntity = event.dungeonDeviceBlockEntity
+        val dungeonDevicePos = dungeonDeviceBlockEntity.blockPos
         val dungeonDeviceGlobalPos = GlobalPos(originWorld.dimension(), dungeonDevicePos)
 
         val random = Random.Default
@@ -43,7 +44,7 @@ class TrainingDungeonGenerationService(
             dungeonBuilderService.build(dungeonWorld, layout.rooms)
             trainingDummyGenerationService.generate(dungeonWorld, layout.bossSpawnPos) // using same marker as boss for now
 
-            val dungeonGeneratedEvent = DungeonGeneratedEvent(player, originWorld, dungeonWorld, layout.spawnPos, dungeonDevicePos, isTraining = true)
+            val dungeonGeneratedEvent = DungeonGeneratedEvent(player, originWorld, dungeonWorld, layout.spawnPos, dungeonDevicePos, dungeonDeviceBlockEntity, isTraining = true)
             EventGateway.publish(dungeonGeneratedEvent)
         }
     }

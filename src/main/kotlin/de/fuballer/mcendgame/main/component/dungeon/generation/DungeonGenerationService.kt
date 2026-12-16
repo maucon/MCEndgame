@@ -6,12 +6,14 @@ import de.fuballer.mcendgame.main.component.dungeon.enemy.boss.BossGenerationSer
 import de.fuballer.mcendgame.main.component.dungeon.generation.builder.DungeonBuilderService
 import de.fuballer.mcendgame.main.component.dungeon.generation.encounter.DungeonEncounterGenerationService
 import de.fuballer.mcendgame.main.component.dungeon.seed.DungeonSeedService
+import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
 import de.fuballer.mcendgame.main.component.dungeon.world.DungeonWorldService
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectService
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
 import de.fuballer.mcendgame.main.messaging.dungeon.*
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonLevel
+import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonTree
 import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.di.annotation.Logging
@@ -38,7 +40,8 @@ class DungeonGenerationService(
         log.info("Dungeon opened by ${player.gameProfile.name}")
 
         val originWorld = player.level()
-        val dungeonDevicePos = event.dungeonDeviceBlockEntity.blockPos
+        val dungeonDeviceBlockEntity = event.dungeonDeviceBlockEntity
+        val dungeonDevicePos = dungeonDeviceBlockEntity.blockPos
         val dungeonDeviceGlobalPos = GlobalPos(originWorld.dimension(), dungeonDevicePos)
         val affectingAspects = getAffectingAspects(event.dungeonDeviceBlockEntity)
         val playerSeed = dungeonSeedService.rollSeed(player)
@@ -56,14 +59,17 @@ class DungeonGenerationService(
         val dungeonGeneratingEvent = DungeonGeneratingEvent(player, affectingAspects)
         EventGateway.publish(dungeonGeneratingEvent)
 
-        val dungeonGenerateCommand = DungeonGenerateCommand(playerDungeonLevel, dungeonType.enemyCount, dungeonType.bossCount, affectingAspects)
+        val affectedByTreeCmd = CommandGateway.apply(DungeonAffectedByDungeonTreeCommand(affectingAspects))
+        val playerTree = if (affectedByTreeCmd.affected) player.getDungeonTree().copy() else PlayerDungeonTree()
+
+        val dungeonGenerateCommand = DungeonGenerateCommand(playerDungeonLevel, dungeonType.enemyCount, dungeonType.bossCount, affectingAspects, playerTree)
         val (dungeonLevel, enemyCount, bossCount, _) = CommandGateway.apply(dungeonGenerateCommand)
 
         val layoutGenerator = mapType.layoutGeneratorProvider()
         val layout = layoutGenerator.generateDungeon(random, dungeonLevel, bossCount, enemyCount)
 
         RuntimeConfig.SERVER.execute {
-            val dungeonWorld = dungeonWorldService.create(dungeonLevel, player, seed, affectingAspects, dungeonType, dungeonDeviceGlobalPos)
+            val dungeonWorld = dungeonWorldService.create(dungeonLevel, player, seed, affectingAspects, playerTree, dungeonType, dungeonDeviceGlobalPos)
 
             dungeonBuilderService.build(dungeonWorld, layout.rooms)
             dungeonEncounterGenerationService.generate(dungeonWorld, playerSeed, dungeonLevel, layout.encounterLocations, layout.startEncounterLocations, affectingAspects, random)
@@ -71,7 +77,7 @@ class DungeonGenerationService(
             enemyGenerationService.generate(dungeonWorld, !playerSeed.hasBeenUsed, dungeonLevel, enemyTypes, applyMisc, layout.enemySpawnPos)
             bossGenerationService.generate(dungeonWorld, bossTypes, applyMisc, layout.bossSpawnPos)
 
-            val dungeonGeneratedEvent = DungeonGeneratedEvent(player, originWorld, dungeonWorld, layout.spawnPos, dungeonDevicePos)
+            val dungeonGeneratedEvent = DungeonGeneratedEvent(player, originWorld, dungeonWorld, layout.spawnPos, dungeonDevicePos, dungeonDeviceBlockEntity)
             EventGateway.publish(dungeonGeneratedEvent)
         }
     }

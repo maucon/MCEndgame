@@ -1,4 +1,5 @@
 package de.fuballer.mcendgame.main.component.damage.ignore_damage
+import de.fuballer.mcendgame.main.messaging.damage.IgnoreDamageCommand
 
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.isAlly
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld

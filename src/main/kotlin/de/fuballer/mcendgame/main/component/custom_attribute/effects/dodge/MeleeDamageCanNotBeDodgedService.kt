@@ -1,8 +1,8 @@
 package de.fuballer.mcendgame.main.component.custom_attribute.effects.dodge
 
 import de.fuballer.mcendgame.main.component.custom_attribute.types.CustomAttributeTypes
-import de.fuballer.mcendgame.main.component.damage.dodge.DodgeCalculationCommand
 import de.fuballer.mcendgame.main.component.tags.CustomTags
+import de.fuballer.mcendgame.main.messaging.damage.DodgeCalculationCommand
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 

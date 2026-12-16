@@ -1,7 +1,7 @@
 package de.fuballer.mcendgame.main.component.dungeon.level
 
-import de.fuballer.mcendgame.main.component.dungeon.completion.DungeonCompletedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.ClientDungeonLevelUpdateEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonCompletedEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerDeathEvent
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerDecreaseProgressCommand
 import de.fuballer.mcendgame.main.messaging.dungeon.DungeonPlayerIncreaseProgressCommand

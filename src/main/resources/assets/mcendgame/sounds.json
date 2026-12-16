@@ -23,6 +23,14 @@
       }
     ]
   },
+  "burning_cathedral_music": {
+    "sounds": [
+      {
+        "name": "mcendgame:music/burning_cathedral_music",
+        "stream": true
+      }
+    ]
+  },
   "entity.wolf_howl": {
     "sounds": [
       {

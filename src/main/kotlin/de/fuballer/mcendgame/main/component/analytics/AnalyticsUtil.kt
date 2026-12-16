@@ -13,6 +13,7 @@ import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getCr
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonLevel
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonSeed
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
@@ -41,15 +42,18 @@ object AnalyticsUtil {
         return PayloadItem(id, enchants, customAttributes)
     }
 
-    fun getArmorItems(entity: LivingEntity): List<PayloadItem?> = listOf(
-        toPayloadItem(entity.getItemBySlot(EquipmentSlot.HEAD)),
-        toPayloadItem(entity.getItemBySlot(EquipmentSlot.CHEST)),
-        toPayloadItem(entity.getItemBySlot(EquipmentSlot.LEGS)),
-        toPayloadItem(entity.getItemBySlot(EquipmentSlot.FEET)),
+    private val ARMOR_SLOTS = listOf(
+        EquipmentSlot.HEAD,
+        EquipmentSlot.CHEST,
+        EquipmentSlot.LEGS,
+        EquipmentSlot.FEET,
     )
 
-    fun getMainhandItems(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.MAINHAND))
-    fun getOffhandItems(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.OFFHAND))
+    fun getArmorItems(entity: LivingEntity): List<PayloadItem?> =
+        ARMOR_SLOTS.map { toPayloadItem(entity.getItemBySlot(it)) }
+
+    fun getMainhandItem(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.MAINHAND))
+    fun getOffhandItem(entity: LivingEntity) = toPayloadItem(entity.getItemBySlot(EquipmentSlot.OFFHAND))
 
     fun getHotbarItems(player: Player) = (0..8).map { toPayloadItem(player.inventory.getItem(it)) }
 
@@ -81,8 +85,8 @@ object AnalyticsUtil {
         playerTotemsRepository: PlayerTotemsRepository
     ) = PlayerLoadoutPayload(
         armor = getArmorItems(player),
-        mainhand = getMainhandItems(player),
-        offhand = getOffhandItems(player),
+        mainhand = getMainhandItem(player),
+        offhand = getOffhandItem(player),
         hotbar = getHotbarItems(player),
         effects = getActiveEffects(player),
         totems = getPlayerTotems(player, playerTotemsRepository),
@@ -93,8 +97,8 @@ object AnalyticsUtil {
         entity = BuiltInRegistries.ENTITY_TYPE.getKey(killer.type).toString(),
         customName = if (killer is Player) null else killer.customName?.string,
         armor = getArmorItems(killer),
-        mainhand = getMainhandItems(killer),
-        offhand = getOffhandItems(killer),
+        mainhand = getMainhandItem(killer),
+        offhand = getOffhandItem(killer),
         effects = getActiveEffects(killer),
     )
 
@@ -103,12 +107,15 @@ object AnalyticsUtil {
             seed = dungeonLevel.getDungeonSeed(),
             dungeonLevel = dungeonLevel.getDungeonLevel(),
             aspects = getAspectItems(dungeonLevel),
+            dungeonTree = getTreeNodes(dungeonLevel),
             timeSinceCreation = dungeonLevel.gameTime - dungeonLevel.getCreationTime(),
         )
 
     fun getAspectItems(dungeonLevel: ServerLevel) = dungeonLevel.getDungeonAspects()
         .flatMap { (item, count) -> List(count) { item } }
         .map { BuiltInRegistries.ITEM.getKey(it).toString() }
+
+    fun getTreeNodes(dungeonLevel: ServerLevel) = dungeonLevel.getDungeonTree().activeNodes.map { it.id }
 
     fun getScarredOneEffectsJson(effects: List<RolledScarredOneEffect>): JsonElement = RolledScarredOneEffect.LIST_CODEC
         .encodeStart(JsonOps.INSTANCE, effects)

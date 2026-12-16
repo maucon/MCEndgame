@@ -1,7 +1,7 @@
 package de.fuballer.mcendgame.main.runtime_worlds;
 
 import com.mojang.logging.LogUtils;
-import de.fuballer.mcendgame.main.mixin.runtime_worlds.MinecraftServerAccess;
+import de.fuballer.mcendgame.main.mixin.runtime_worlds.MinecraftServerAccessor;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.RegistrationInfo;
@@ -23,11 +23,11 @@ final class RuntimeLevelManager {
     private final Logger LOG = LogUtils.getLogger();
 
     private final MinecraftServer server;
-    private final MinecraftServerAccess serverAccess;
+    private final MinecraftServerAccessor serverAccess;
 
     RuntimeLevelManager(MinecraftServer server) {
         this.server = server;
-        this.serverAccess = (MinecraftServerAccess) server;
+        this.serverAccess = (MinecraftServerAccessor) server;
     }
 
     RuntimeLevel add(ResourceKey<Level> levelKey, RuntimeLevelConfig config) {

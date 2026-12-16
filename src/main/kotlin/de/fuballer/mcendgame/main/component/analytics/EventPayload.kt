@@ -64,8 +64,9 @@ data class DungeonDataPayload(
     val seed: Long,
     val dungeonLevel: Int,
     val aspects: List<String>,
+    val dungeonTree: List<String>,
     val timeSinceCreation: Long,
-    val schemaVersion: Int = 1,
+    val schemaVersion: Int = 2,
 )
 
 data class PlayerLoadoutPayload(

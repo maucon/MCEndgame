@@ -1,5 +1,6 @@
 package de.fuballer.mcendgame.main.accessor;
 
+import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree;
 import de.fuballer.mcendgame.main.component.dungeon.type.DungeonType;
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem;
 import net.minecraft.core.GlobalPos;
@@ -19,6 +20,10 @@ public interface DungeonWorldAccessor {
     long mcendgame$getDungeonSeed();
 
     void mcendgame$setDungeonSeed(long dungeonSeed);
+
+    PlayerDungeonTree mcendgame$getDungeonTree();
+
+    void mcendgame$setDungeonTree(PlayerDungeonTree tree);
 
     int mcendgame$getLevel();
 

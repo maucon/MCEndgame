@@ -2,7 +2,7 @@ package de.fuballer.mcendgame.main.component.item.custom.misc.horn
 
 import de.fuballer.mcendgame.main.component.custom_attribute.data.RollableCustomAttribute
 import de.fuballer.mcendgame.main.component.item.custom.UniqueAttributesHornItem
-import de.fuballer.mcendgame.main.component.item.custom.misc.horn.command.HornUseCommand
+import de.fuballer.mcendgame.main.messaging.misc.HornUseCommand
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.isEnemy
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
@@ -10,7 +10,6 @@ import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EquipmentSlotGroup
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.level.Level
 
 class FrigidCry(
     settings: Properties,

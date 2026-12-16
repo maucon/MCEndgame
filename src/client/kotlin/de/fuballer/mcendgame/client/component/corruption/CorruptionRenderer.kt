@@ -1,6 +1,6 @@
 package de.fuballer.mcendgame.client.component.corruption
 
-import de.fuballer.mcendgame.client.messaging.RenderItemTooltipCommand
+import de.fuballer.mcendgame.client.messaging.commands.RenderItemTooltipCommand
 import de.fuballer.mcendgame.main.component.corruption.CorruptionExtensions.isCorrupted
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable

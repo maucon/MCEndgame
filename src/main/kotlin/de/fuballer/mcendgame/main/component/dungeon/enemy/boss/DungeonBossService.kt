@@ -1,11 +1,12 @@
 package de.fuballer.mcendgame.main.component.dungeon.enemy.boss
 
-import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.addCustomAttribute
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonFinalBossDeathEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.*
 import de.fuballer.mcendgame.main.messaging.misc.LivingEntityDamagedEvent
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isDungeonBoss
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.addCustomAttribute
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getBossesKilled
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonTree
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getTotalBossCount
 import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.increaseBossesKilled
 import de.maucon.mauconframework.command.CommandGateway
@@ -19,18 +20,36 @@ import net.minecraft.world.entity.player.Player
 @Injectable
 object DungeonBossService {
     @EventSubscriber(sync = true)
-    fun on(event: DungeonBossDeathEvent) {
+    fun on(event: DungeonEnemyDeathEvent) {
+        val entity = event.enemyEntity as? Mob ?: return
+        if (!entity.isDungeonBoss()) return
+
         val world = event.world as? ServerLevel ?: return
         world.increaseBossesKilled()
-
-        playBossDeathEffects(world, event.bossEntity)
-
         val finalBoss = world.getBossesKilled() == world.getTotalBossCount()
-        sendBossKilledMessage(world, finalBoss)
 
-        if (!finalBoss) return
-        val finalBossKilledEvent = DungeonFinalBossDeathEvent.of(event)
-        EventGateway.publish(finalBossKilledEvent)
+        val dungeonBossDeathEvent = DungeonBossDeathEvent(event.isClient, event.world, entity, event.killer, finalBoss)
+        EventGateway.publish(dungeonBossDeathEvent)
+    }
+
+    @EventSubscriber(sync = true)
+    fun on(event: DungeonBossDeathEvent) {
+        val world = event.world as? ServerLevel ?: return
+        playBossDeathEffects(world, event.bossEntity)
+        sendBossKilledMessage(world, event.bossEntity, event.final)
+
+        enhanceDungeon(world, event.bossEntity)
+    }
+
+    private fun enhanceDungeon(
+        world: ServerLevel,
+        bossEntity: Mob,
+    ) {
+        val cmd = CommandGateway.apply(EnhanceDungeonOnBossDeathCommand(world.getDungeonTree()))
+        val attributes = DungeonBossSettings.getEnhanceAttributes()
+        attributes.forEach { attr ->
+            world.addCustomAttribute(attr, cmd.affected.and { it != bossEntity })
+        }
     }
 
     private fun playBossDeathEffects(
@@ -51,9 +70,13 @@ object DungeonBossService {
 
     private fun sendBossKilledMessage(
         level: ServerLevel,
+        boss: Mob,
         finalBoss: Boolean,
     ) {
-        level.players().forEach { it.sendSystemMessage(DungeonBossSettings.getBossKilledMessage(finalBoss)) }
+        val command = DungeonBossKilledMessageCommand(level.getDungeonAspects(), level.getDungeonTree(), boss, finalBoss, DungeonBossSettings.getBossKilledMessage(finalBoss))
+        val cmd = CommandGateway.apply(command)
+        if (!cmd.shouldSend) return
+        level.players().forEach { it.sendSystemMessage(cmd.message) }
     }
 
     @EventSubscriber(sync = true)
@@ -71,18 +94,9 @@ object DungeonBossService {
         activatedBy: Player? = null,
     ) {
         boss.isNoAi = false
-        enhanceBoss(boss)
 
         if (activatedBy == null) return
         if (activatedBy.isCreative || activatedBy.isSpectator) return
         boss.target = activatedBy
-    }
-
-    fun enhanceBoss(boss: Mob) {
-        val world = boss.level() as? ServerLevel ?: return
-        val killedBosses = world.getBossesKilled()
-        if (killedBosses == 0) return
-
-        DungeonBossSettings.getAttributePerKilledBoss(killedBosses).forEach { boss.addCustomAttribute(it) }
     }
 }

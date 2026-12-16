@@ -24,7 +24,7 @@ class PortalRenderer(
 
     // do not render the name label
     override fun submitNameDisplay(state: PortalRenderState, poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector, camera: CameraRenderState) {}
-    
+
     override fun getTextureLocation(state: PortalRenderState): Identifier = state.type.getTexture(state.ageInTicks)
 
     override fun getRenderType(state: PortalRenderState, showBody: Boolean, translucent: Boolean, showOutline: Boolean): RenderType? {

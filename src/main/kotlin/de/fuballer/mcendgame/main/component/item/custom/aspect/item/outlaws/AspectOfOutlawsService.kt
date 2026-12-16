@@ -9,6 +9,7 @@ import de.maucon.mauconframework.di.annotation.Injectable
 object AspectOfOutlawsService {
     @CommandHandler
     fun generateDungeonBandits(cmd: DungeonGenerateBanditsCommand) {
+        if (cmd.isEncounter()) return
         val count = cmd.aspects[AspectItems.ASPECT_OF_OUTLAWS] ?: return
         cmd.addBandits(AspectOfOutlaws.ADDITIONAL_BANDITS * count)
     }

@@ -1,23 +1,22 @@
 package de.fuballer.mcendgame.main.component.dungeon.teleport.portal
 
-import de.fuballer.mcendgame.main.component.block.blocks.dungeon_device.DungeonDeviceBrokenEvent
-import de.fuballer.mcendgame.main.component.dungeon.world.DungeonWorldClosedEvent
 import de.fuballer.mcendgame.main.component.portal.PortalEntity
 import de.fuballer.mcendgame.main.component.portal.Portals
 import de.fuballer.mcendgame.main.component.portal.teleport.TeleportLocation
 import de.fuballer.mcendgame.main.component.portal.type.DefaultPortalType
 import de.fuballer.mcendgame.main.component.portal.type.PortalType
 import de.fuballer.mcendgame.main.configuration.RuntimeConfig
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonBossDeathEvent
-import de.fuballer.mcendgame.main.messaging.dungeon.DungeonGeneratedEvent
-import de.fuballer.mcendgame.main.messaging.dungeon.OpenDungeonButtonPressedEvent
-import de.fuballer.mcendgame.main.messaging.dungeon.OpenTrainingDungeonButtonPressedEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.*
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonDeviceBrokenEvent
+import de.fuballer.mcendgame.main.messaging.dungeon.DungeonWorldClosedEvent
 import de.fuballer.mcendgame.main.messaging.portal.PortalUsedEvent
 import de.fuballer.mcendgame.main.messaging.portal.ResolvePortalTeleportLocationCommand
 import de.fuballer.mcendgame.main.util.extension.BlockPosExtension.toVec3d
 import de.fuballer.mcendgame.main.util.extension.Vec3iExtension.toCenter
 import de.fuballer.mcendgame.main.util.extension.WorldExtension.isDungeonWorld
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.getDungeonBossSpawnPosition
+import de.fuballer.mcendgame.main.util.extension.mixin.WorldMixinExtension.getDungeonAspects
+import de.maucon.mauconframework.command.CommandGateway
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.event.EventSubscriber
@@ -48,7 +47,9 @@ class DungeonPortalService(
         RuntimeConfig.SERVER.execute {
             val portals = createEntryPortals(deviceCenterPos, portalType, event.originWorld, dungeonTeleportLocation)
                 .mapNotNull { EntityReference.of(it) }
-                .toMutableList()
+                .toMutableSet()
+
+            event.dungeonDeviceBlockEntity.setPortals(portals)
 
             val entity = DungeonPortalEntity(deviceId, dungeonWorld, leaveLocation, portals)
             dungeonPortalRepo.save(entity)
@@ -76,7 +77,10 @@ class DungeonPortalService(
         if (event.isClient) return
 
         val world = event.world as ServerLevel
-        if (!event.world.isDungeonWorld()) return
+        if (!world.isDungeonWorld()) return
+
+        val command = DungeonBossSpawnPortalCommand(world.getDungeonAspects())
+        if (!CommandGateway.apply(command).shouldCreatePortal) return
 
         val spawnPosition = event.bossEntity.getDungeonBossSpawnPosition()
         val dungeonPortalEntity = dungeonPortalRepo.findByDungeonWorld(world) ?: return

@@ -3,6 +3,7 @@ package de.fuballer.mcendgame.main.util.extension.mixin
 import de.fuballer.mcendgame.main.accessor.DungeonWorldAccessor
 import de.fuballer.mcendgame.main.accessor.WorldAttributesAccessor
 import de.fuballer.mcendgame.main.component.custom_attribute.data.CustomAttribute
+import de.fuballer.mcendgame.main.component.dungeon.tree.PlayerDungeonTree
 import de.fuballer.mcendgame.main.component.dungeon.type.DungeonType
 import de.fuballer.mcendgame.main.component.item.custom.aspect.AspectItem
 import de.fuballer.mcendgame.main.component.world.VanillaTypeWorldAttributeInstance
@@ -44,6 +45,16 @@ object WorldMixinExtension {
     fun ServerLevel.getDungeonSeed(): Long {
         val accessor = this as DungeonWorldAccessor
         return accessor.`mcendgame$getDungeonSeed`()
+    }
+
+    fun ServerLevel.setDungeonTree(dungeonTree: PlayerDungeonTree) {
+        val accessor = this as DungeonWorldAccessor
+        accessor.`mcendgame$setDungeonTree`(dungeonTree)
+    }
+
+    fun ServerLevel.getDungeonTree(): PlayerDungeonTree {
+        val accessor = this as DungeonWorldAccessor
+        return accessor.`mcendgame$getDungeonTree`()
     }
 
     fun ServerLevel.setDungeonLevel(dungeonLevel: Int) {

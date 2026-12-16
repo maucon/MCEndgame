@@ -8,7 +8,6 @@ import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.item.ItemEntity
-import org.joml.Vector3d
 import kotlin.random.Random
 
 class DungeonDropEffect(
@@ -16,16 +15,10 @@ class DungeonDropEffect(
     val particleType: ParticleOptions? = null,
     val glowColor: ItemColor? = null,
 ) {
-    private var soundCategory = SoundSource.MASTER
     private var volume = 1F
-    private var pitch = 1F
-    private var pitchVariance = 0.05F
 
     private var particleCount = 5
     private var particleSpeed = 1.0
-    private var particleOffset = Vector3d(0.0, 0.0, 0.0)
-
-    private var additionalEffects: ((ItemEntity, ServerLevel) -> Unit)? = null
 
     fun apply(
         itemEntity: ItemEntity,
@@ -37,7 +30,6 @@ class DungeonDropEffect(
             itemEntity.setGlowingTag(true)
             itemEntity.setForcedGlowColor(glowColor.intColor)
         }
-        additionalEffects?.invoke(itemEntity, world)
     }
 
     private fun spawnParticles(
@@ -51,9 +43,9 @@ class DungeonDropEffect(
             itemEntity.y + itemEntity.bbHeight / 2,
             itemEntity.z,
             particleCount,
-            particleOffset.x,
-            particleOffset.y,
-            particleOffset.z,
+            0.0,
+            0.0,
+            0.0,
             particleSpeed
         )
     }
@@ -67,29 +59,14 @@ class DungeonDropEffect(
             itemEntity,
             itemEntity.blockPosition(),
             sound,
-            soundCategory,
+            SoundSource.MASTER,
             volume,
-            pitch + pitchVariance * Random.nextDouble(-1.0, 1.0).toFloat()
+            1F + 0.05F * Random.nextDouble(-1.0, 1.0).toFloat()
         )
-    }
-
-    fun withSoundCategory(category: SoundSource): DungeonDropEffect {
-        soundCategory = category
-        return this
     }
 
     fun withVolume(volume: Float): DungeonDropEffect {
         this.volume = volume
-        return this
-    }
-
-    fun withPitch(pitch: Float): DungeonDropEffect {
-        this.pitch = pitch
-        return this
-    }
-
-    fun withPitchVariance(variance: Float): DungeonDropEffect {
-        pitchVariance = variance
         return this
     }
 
@@ -103,13 +80,4 @@ class DungeonDropEffect(
         return this
     }
 
-    fun withParticleOffset(offset: Vector3d): DungeonDropEffect {
-        particleOffset = offset
-        return this
-    }
-
-    fun withAdditionalEffects(effects: (ItemEntity, ServerLevel) -> Unit): DungeonDropEffect {
-        additionalEffects = effects
-        return this
-    }
 }

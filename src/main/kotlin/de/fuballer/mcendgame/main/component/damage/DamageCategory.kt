@@ -9,6 +9,7 @@ import de.fuballer.mcendgame.main.component.damage.reducer.AttackDamageReducer
 import de.fuballer.mcendgame.main.component.damage.reducer.DamageReducer
 import de.fuballer.mcendgame.main.component.damage.reducer.SpellDamageReducer
 import de.fuballer.mcendgame.main.component.damage.reducer.TrueDamageReducer
+import de.fuballer.mcendgame.main.messaging.damage.DamageCalculationCommand
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.LivingEntity
 

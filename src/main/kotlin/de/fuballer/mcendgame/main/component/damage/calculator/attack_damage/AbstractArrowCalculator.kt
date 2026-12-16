@@ -1,8 +1,8 @@
 package de.fuballer.mcendgame.main.component.damage.calculator.attack_damage
 
-import de.fuballer.mcendgame.main.component.damage.DamageCalculationCommand
 import de.fuballer.mcendgame.main.component.damage.DamageUtil
 import de.fuballer.mcendgame.main.component.damage.calculator.DamageCalculator
+import de.fuballer.mcendgame.main.messaging.damage.DamageCalculationCommand
 import de.fuballer.mcendgame.main.util.extension.mixin.AbstractArrowMixinExtension.getDamage
 import de.fuballer.mcendgame.main.util.extension.mixin.AbstractArrowMixinExtension.getDamageFactor
 import net.minecraft.server.level.ServerLevel

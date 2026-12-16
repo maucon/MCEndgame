@@ -11,6 +11,6 @@ class DungeonPortalEntity(
     override var id: Int,
     val dungeonWorld: ServerLevel,
     val leaveLocation: TeleportLocation,
-    val portals: MutableList<EntityReference<PortalEntity>>,
+    val portals: MutableSet<EntityReference<PortalEntity>>,
     val entryLocations: MutableMap<UUID, TeleportLocation> = mutableMapOf(),
 ) : Entity<Int>
