@@ -136,7 +136,7 @@ class TharZulEntity(
             )
         private val BLOCK_HIT_SOUND =
             RangeDefinedSoundData(
-                SoundEvents.DEEPSLATE_BREAK,
+                SoundEvents.DEEPSLATE.breakSound().orElseThrow().value(),
                 { 1.0f },
                 { Random.nextDouble(0.95, 1.05).toFloat() },
                 SoundSource.HOSTILE,

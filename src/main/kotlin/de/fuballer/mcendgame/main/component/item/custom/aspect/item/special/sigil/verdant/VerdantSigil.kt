@@ -63,7 +63,7 @@ class VerdantSigil(
 
     override val bossDeathSounds = listOf(
         RangeDefinedSoundData(
-            SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,
+            SoundEvents.UI_TOAST_CHALLENGE_COMPLETE.value(),
             { 1f },
             { 1F },
             SoundSource.PLAYERS,

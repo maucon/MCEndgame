@@ -9,7 +9,7 @@ import de.fuballer.mcendgame.main.accessor.LivingEntityLinkAttributeAccessor
 import de.fuballer.mcendgame.main.component.custom_attribute.effects.link.LinkSettings
 import de.maucon.mauconframework.command.CommandHandler
 import de.maucon.mauconframework.di.annotation.Injectable
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext
 import net.minecraft.client.Minecraft
 import net.minecraft.client.player.LocalPlayer
 import net.minecraft.core.BlockPos
@@ -45,7 +45,7 @@ class LinkRenderService {
     private fun renderPotentialLinks(
         entity: LivingEntity,
         tickDelta: Float,
-        context: LevelRenderContext,
+        context: LevelSubmitContext,
         cameraPos: Vec3,
         player: LocalPlayer?,
         firstPerson: Boolean,
@@ -117,7 +117,7 @@ class LinkRenderService {
     }
 
     private fun renderLinks(
-        context: LevelRenderContext,
+        context: LevelSubmitContext,
         data: MultipleEntityConnectionData,
         age: Float,
     ) {

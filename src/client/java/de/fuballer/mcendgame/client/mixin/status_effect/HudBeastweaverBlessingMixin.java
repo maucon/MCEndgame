@@ -21,8 +21,9 @@ public class HudBeastweaverBlessingMixin {
             method = "extractEffects",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"
-            )
+                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"
+            ),
+            index = 1
     )
     Identifier mcendgame$blitBeastweaverBlessingSprite(
             Identifier location,

@@ -10,9 +10,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -110,7 +110,7 @@ class DungeonTreeScreen(
             if (hovered != null) hovering = true
         }
 
-        fade = Mth.clamp(fade + if (hovering) 0.1f else -0.1f, 0.0f, 0.3f)
+        fade = Math.clamp(fade + if (hovering) 0.1f else -0.1f, 0.0f, 0.3f)
     }
 
     private fun isMouseOverNode(
@@ -138,13 +138,11 @@ class DungeonTreeScreen(
         pointsY = topPos + INSIDE_Y + INSIDE_HEIGHT - font.lineHeight - POINTS_TEXT_PADDING
     }
 
-    override fun extractRenderState(
-        graphics: GuiGraphicsExtractor,
-        mouseX: Int,
-        mouseY: Int,
-        partialTick: Float,
-    ) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
+
+        val mouseX = minecraft.mouseHandler.getScaledXPos(minecraft.window).toInt()
+        val mouseY = minecraft.mouseHandler.getScaledYPos(minecraft.window).toInt()
 
         graphics.nextStratum()
         extractInside(graphics)
@@ -169,7 +167,7 @@ class DungeonTreeScreen(
 
         for (x in -1..INSIDE_WIDTH / 16 + 1) {
             for (y in -1..INSIDE_HEIGHT / 16 + 1) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, left + 16 * x, top + 16 * y, 0.0F, 0.0F, 16, 16, 16, 16)
+                graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, left + 16 * x, top + 16 * y, 0.0F, 0.0F, 16, 16, 16, 16)
             }
         }
 
@@ -239,7 +237,7 @@ class DungeonTreeScreen(
         val xPos = node.xPos + xOffset - NODE_SIZE / 2
         val yPos = node.yPos + yOffset - NODE_SIZE / 2
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, xPos, yPos, NODE_SIZE, NODE_SIZE)
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, xPos, yPos, NODE_SIZE, NODE_SIZE)
         graphics.fakeItem(template.stackProvider(), xPos + NODE_ICON_OFFSET, yPos + NODE_ICON_OFFSET)
     }
 
@@ -254,7 +252,7 @@ class DungeonTreeScreen(
     }
 
     private fun extractWindow(graphics: GuiGraphicsExtractor) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, FRAME, leftPos, topPos, 0.0F, 0.0F, WINDOW_WIDTH, WINDOW_HEIGHT, BACKGROUND_TEXTURE_WIDTH, BACKGROUND_TEXTURE_HEIGHT)
+        graphics.blit(GuiPipeline.TEXTURED, FRAME, leftPos, topPos, 0.0F, 0.0F, WINDOW_WIDTH, WINDOW_HEIGHT, BACKGROUND_TEXTURE_WIDTH, BACKGROUND_TEXTURE_HEIGHT)
         graphics.text(font, TITLE, leftPos + WINDOW_TITLE_X, topPos + WINDOW_TITLE_Y, -12566464, false)
     }
 
@@ -327,8 +325,8 @@ class DungeonTreeScreen(
     }
 
     private fun scroll(dx: Double, dy: Double) {
-        scrollX = Mth.clamp(scrollX + dx, MIN_SCROLL_X, MAX_SCROLL_X)
-        scrollY = Mth.clamp(scrollY + dy, MIN_SCROLL_Y, MAX_SCROLL_Y)
+        scrollX = Math.clamp(scrollX + dx, MIN_SCROLL_X, MAX_SCROLL_X)
+        scrollY = Math.clamp(scrollY + dy, MIN_SCROLL_Y, MAX_SCROLL_Y)
     }
 
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
@@ -338,7 +336,7 @@ class DungeonTreeScreen(
         val payload = DungeonTreeClickedPayload(nodeId)
         ClientPlayNetworking.send(payload)
 
-        val sound = SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f)
+        val sound = SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f, 0.25f)
         Minecraft.getInstance().soundManager.play(sound)
 
         return true

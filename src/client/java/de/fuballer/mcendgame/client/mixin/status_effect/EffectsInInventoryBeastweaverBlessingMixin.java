@@ -6,7 +6,7 @@ import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.EffectsInInventory;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -62,7 +62,7 @@ public abstract class EffectsInInventoryBeastweaverBlessingMixin {
         int nameWidth = 32 + font.width(effectName) + 7;
         int durationWidth = 32 + font.width(duration) + 7;
         int textureWidth = Math.min(maxTextureWidth, Math.max(nameWidth, durationWidth));
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EFFECT_BACKGROUND_BEASTWEAVER_BLESSING_SPRITE, x0, y0, textureWidth, 32);
+        graphics.blitSprite(GuiPipeline.TEXTURED, EFFECT_BACKGROUND_BEASTWEAVER_BLESSING_SPRITE, x0, y0, textureWidth, 32);
         return textureWidth;
     }
 }

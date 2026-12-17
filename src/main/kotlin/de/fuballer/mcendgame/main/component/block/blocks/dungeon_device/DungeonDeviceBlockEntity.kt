@@ -8,7 +8,7 @@ import de.fuballer.mcendgame.main.functional.inventory.ImplementedInventory
 import de.fuballer.mcendgame.main.util.extension.mixin.PlayerEntityMixinExtension.getDungeonLevel
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.NonNullList
 import net.minecraft.core.UUIDUtil
 import net.minecraft.nbt.CompoundTag
@@ -64,7 +64,7 @@ class DungeonDeviceBlockEntity(
 
     override fun getUpdatePacket(): Packet<ClientGamePacketListener> = ClientboundBlockEntityDataPacket.create(this)
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderGetter.Provider): CompoundTag = saveWithoutMetadata(registries)
 
     override fun loadAdditional(view: ValueInput) {
         super.loadAdditional(view)

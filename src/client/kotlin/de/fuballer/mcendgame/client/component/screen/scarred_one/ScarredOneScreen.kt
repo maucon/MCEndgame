@@ -78,13 +78,8 @@ class ScarredOneScreen(
         backgroundY = (height / 2) - (backgroundHeight / 2)
     }
 
-    override fun extractRenderState(
-        graphics: GuiGraphicsExtractor,
-        mouseX: Int,
-        mouseY: Int,
-        delta: Float
-    ) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
 
         TooltipRenderUtil.extractTooltipBackground(graphics, backgroundX, backgroundY, backgroundWidth, backgroundHeight, null)
 

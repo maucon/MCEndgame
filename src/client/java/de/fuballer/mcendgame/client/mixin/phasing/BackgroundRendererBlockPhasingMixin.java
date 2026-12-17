@@ -51,6 +51,7 @@ public abstract class BackgroundRendererBlockPhasingMixin {
             DeltaTracker deltaTracker,
             float darkenWorldAmount,
             ClientLevel level,
+            boolean shouldCreateBossFog,
             CallbackInfoReturnable<FogData> cir
     ) {
         Entity entity = camera.entity();
@@ -66,6 +67,7 @@ public abstract class BackgroundRendererBlockPhasingMixin {
         fogData.renderDistanceEnd = 4F;
         fogData.skyEnd = 4F;
         fogData.cloudEnd = 4F;
+        fogData.shouldCreateBossFog = shouldCreateBossFog;
 
         cir.setReturnValue(fogData);
     }

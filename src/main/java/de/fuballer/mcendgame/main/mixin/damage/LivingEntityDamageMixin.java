@@ -7,6 +7,7 @@ import de.fuballer.mcendgame.main.mixin.access.EntityAccessor;
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension;
 import de.maucon.mauconframework.event.EventGateway;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,7 +25,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.level.gameevent.GameEvent;
-import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -33,16 +33,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Optional;
+
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityDamageMixin {
     @Shadow
     protected float lastHurt;
     @Shadow
     protected int noActionTime;
-    @Shadow
-    private long lastDamageStamp;
-    @Shadow
-    private @Nullable DamageSource lastDamageSource;
 
     @Shadow
     protected abstract void resolveMobResponsibleForDamage(DamageSource source);
@@ -82,9 +80,6 @@ public abstract class LivingEntityDamageMixin {
         var draftSource = source instanceof DamageSourceDraft d ? d : new DamageSourceDraft(source);
         //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-        Entity entity;
-        boolean success;
-        boolean blocked;
         if (this_.isInvulnerableTo(level, source)) {
             return false;
         }
@@ -106,15 +101,19 @@ public abstract class LivingEntityDamageMixin {
         if (this_.isSleeping()) {
             this_.stopSleeping();
         }
+
         this.noActionTime = 0;
         if (damage < 0.0f) {
             damage = 0.0f;
         }
+
         float originalDamage = damage;
         ItemStack itemInUse = this_.getUseItem();
-        float damageBlocked = this_.applyItemBlocking(level, source, damage);
-        damage -= damageBlocked;
-        boolean bl = blocked = damageBlocked > 0.0f;
+        Optional<Float> damageBlocked = this_.applyItemBlocking(level, source, damage);
+        boolean blocked = damageBlocked.isPresent();
+        if (blocked) {
+            damage -= (Float) damageBlocked.get();
+        }
         //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         draftSource.getVanillaDamageContext().setBlocked(blocked);
         //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
@@ -166,24 +165,26 @@ public abstract class LivingEntityDamageMixin {
         }
         //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-//        boolean tookFullDamage = true;
-//        if ((float)this.damageCooldownTime > 10.0f && !source.is(DamageTypeTags.BYPASSES_COOLDOWN)) {
-//            if (damage <= this.lastHurt) {
-//                return false;
-//            }
-//            this.actuallyHurt(level, source, damage - this.lastHurt);
-//            this.lastHurt = damage;
-//            tookFullDamage = false;
-//        } else {
-//            this.lastHurt = damage;
-//            this.damageCooldownTime = 20;
-//            this.actuallyHurt(level, source, damage);
-//            this.hurtTime = this.hurtDuration = 10;
-//        }
+        //boolean tookFullDamage = true;
+        //if ((float)this.damageCooldownTime > 10.0F && !source.is(DamageTypeTags.BYPASSES_COOLDOWN)) {
+        //    if (damage <= this.lastHurt) {
+        //        return false;
+        //    }
+        //
+        //    this.actuallyHurt(level, source, damage - this.lastHurt);
+        //    this.lastHurt = damage;
+        //    tookFullDamage = false;
+        //} else {
+        //    this.lastHurt = damage;
+        //    this.damageCooldownTime = 20;
+        //    this.actuallyHurt(level, source, damage);
+        //    this.hurtDuration = 10;
+        //    this.hurtTime = this.hurtDuration;
+        //}
         this.resolveMobResponsibleForDamage(source);
         this.resolvePlayerResponsibleForDamage(source);
         if (tookFullDamage) {
-            BlocksAttacks blocksAttacks = itemInUse.get(DataComponents.BLOCKS_ATTACKS);
+            BlocksAttacks blocksAttacks = (BlocksAttacks) itemInUse.get(DataComponents.BLOCKS_ATTACKS);
             if (blocked && blocksAttacks != null) {
                 blocksAttacks.onBlocked(level, this_);
             } else {
@@ -192,7 +193,9 @@ public abstract class LivingEntityDamageMixin {
             if (!(source.is(DamageTypeTags.NO_IMPACT) || blocked && !(damage > 0.0f))) {
                 ((EntityAccessor) this_).invokeMarkHurt();
             }
-            if (!source.is(DamageTypeTags.NO_KNOCKBACK)) {
+
+            boolean fullyBlocked = blocked && damage <= 0.0F;
+            if (!source.is(DamageTypeTags.NO_KNOCKBACK) && !fullyBlocked) {
                 this_.dealDefaultKnockback(source, damage, blocked);
             }
         }
@@ -208,31 +211,38 @@ public abstract class LivingEntityDamageMixin {
                     this_.makeSound(this.getDeathSound());
                     this.playSecondaryHurtSound(source);
                 }
+
                 this_.die(source);
             }
         } else if (tookFullDamage) {
             this.playHurtSound(source);
             this.playSecondaryHurtSound(source);
         }
-        boolean bl2 = success = !blocked || damage > 0.0f;
+
+        boolean success = !blocked || damage > 0.0F;
         if (success) {
-            this.lastDamageSource = source;
-            this.lastDamageStamp = this_.level().getGameTime();
+            this_.setLastDamageSource(source);
+
             for (MobEffectInstance effect : this_.getActiveEffects()) {
                 effect.onMobHurt(level, this_, source, damage);
             }
         }
-        if ((entity = this_) instanceof ServerPlayer) {
-            ServerPlayer serverPlayer = (ServerPlayer) entity;
-            net.minecraft.advancements.triggers.CriteriaTriggers.ENTITY_HURT_PLAYER.trigger(serverPlayer, source, originalDamage, damage, blocked);
-            if (damageBlocked > 0.0f && damageBlocked < 3.4028235E37f) {
-                serverPlayer.awardStat(Stats.DAMAGE_BLOCKED_BY_SHIELD, Math.round(damageBlocked * 10.0f));
+
+        if (this_ instanceof ServerPlayer) {
+            ServerPlayer serverPlayer = (ServerPlayer) this_;
+            CriteriaTriggers.ENTITY_HURT_PLAYER.trigger(serverPlayer, source, originalDamage, damage, blocked);
+            if (damageBlocked.isPresent() && (Float) damageBlocked.get() < 3.4028235E37F) {
+                serverPlayer.awardStat(Stats.DAMAGE_BLOCKED_BY_SHIELD, Math.round((Float) damageBlocked.get() * 10.0F));
             }
         }
-        if ((entity = source.getEntity()) instanceof ServerPlayer) {
-            ServerPlayer sourcePlayer = (ServerPlayer) entity;
-            net.minecraft.advancements.triggers.CriteriaTriggers.PLAYER_HURT_ENTITY.trigger(sourcePlayer, this_, source, originalDamage, damage, blocked);
+
+        Entity var16 = source.getEntity();
+        if (var16 instanceof ServerPlayer) {
+            ServerPlayer sourcePlayer = (ServerPlayer) var16;
+            CriteriaTriggers.PLAYER_HURT_ENTITY.trigger(sourcePlayer, this_, source, originalDamage, damage, blocked);
         }
+
+        //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         if (EntityMixinExtension.INSTANCE.hasPendingDamageEvent(this_)) {
             float eventDamage = EntityMixinExtension.INSTANCE.getPendingDamageEventAmount(this_);
             EntityMixinExtension.INSTANCE.clearPendingDamageEvent(this_);
@@ -260,7 +270,6 @@ public abstract class LivingEntityDamageMixin {
     private void callApplyDamage(ServerLevel level, DamageSource source, float dmg) {
         LivingEntity this_ = (LivingEntity) (Object) this;
 
-        Entity entity;
         if (this_.isInvulnerableTo(level, source)) {
             return;
         }
@@ -274,22 +283,25 @@ public abstract class LivingEntityDamageMixin {
         dmg = damageOptional.get();
         //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-        //dmg = this_.getDamageAfterArmorAbsorb(source, dmg);
-        //float originalDamage = dmg = this_.getDamageAfterMagicAbsorb(source, dmg);
+        //dmg = this.getDamageAfterArmorAbsorb(source, dmg);
+        //dmg = this.getDamageAfterMagicAbsorb(source, dmg);
         float originalDamage = dmg;
-        dmg = Math.max(dmg - this_.getAbsorptionAmount(), 0.0f);
+        dmg = Math.max(dmg - this_.getAbsorptionAmount(), 0.0F);
         this_.setAbsorptionAmount(this_.getAbsorptionAmount() - (originalDamage - dmg));
         float absorbedDamage = originalDamage - dmg;
-        if (absorbedDamage > 0.0f && absorbedDamage < 3.4028235E37f && (entity = source.getEntity()) instanceof ServerPlayer) {
-            ServerPlayer serverPlayer = (ServerPlayer) entity;
-            serverPlayer.awardStat(Stats.DAMAGE_DEALT_ABSORBED, Math.round(absorbedDamage * 10.0f));
+        if (absorbedDamage > 0.0F && absorbedDamage < 3.4028235E37F) {
+            Entity var7 = source.getEntity();
+            if (var7 instanceof ServerPlayer) {
+                ServerPlayer serverPlayer = (ServerPlayer) var7;
+                serverPlayer.awardStat(Stats.DAMAGE_DEALT_ABSORBED, Math.round(absorbedDamage * 10.0F));
+            }
         }
-        if (dmg == 0.0f) {
-            return;
+
+        if (dmg != 0.0F) {
+            this_.getCombatTracker().recordDamage(source, dmg);
+            this_.setHealth(this_.getHealth() - dmg);
+            this_.setAbsorptionAmount(this_.getAbsorptionAmount() - dmg);
+            this_.gameEvent(GameEvent.ENTITY_DAMAGE);
         }
-        this_.getCombatTracker().recordDamage(source, dmg);
-        this_.setHealth(this_.getHealth() - dmg);
-        this_.setAbsorptionAmount(this_.getAbsorptionAmount() - dmg);
-        this_.gameEvent(GameEvent.ENTITY_DAMAGE);
     }
 }

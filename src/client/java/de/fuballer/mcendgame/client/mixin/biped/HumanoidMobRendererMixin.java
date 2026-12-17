@@ -76,7 +76,7 @@ public class HumanoidMobRendererMixin {
         var renderStateAccessor = (BipedEntityRenderStateAccessor) state;
 
         var verticalLift = (float) e * 10.0F;
-        verticalLift = Mth.clamp(verticalLift, -6.0F, 32.0F);
+        verticalLift = Math.clamp(verticalLift, -6.0F, 32.0F);
         float j = capeState.getInterpolatedBob(tickProgress);
         float k = capeState.getInterpolatedWalkDistance(tickProgress);
         verticalLift += Mth.sin((k * 6.0F)) * 32.0F * j;
@@ -84,11 +84,11 @@ public class HumanoidMobRendererMixin {
 
         var forwardDrag = (float) (d * h + f * i) * 100.0F;
         if (state instanceof AvatarRenderState playerState) forwardDrag *= 1.0F - playerState.fallFlyingScale();
-        forwardDrag = Mth.clamp(forwardDrag, 0.0F, 150.0F);
+        forwardDrag = Math.clamp(forwardDrag, 0.0F, 150.0F);
         renderStateAccessor.mcendgame$setCapeForwardDrag(forwardDrag);
 
         var sidewaysSway = (float) (d * i - f * h) * 100.0F;
-        sidewaysSway = Mth.clamp(sidewaysSway, -20.0F, 20.0F);
+        sidewaysSway = Math.clamp(sidewaysSway, -20.0F, 20.0F);
         renderStateAccessor.mcendgame$setCapeSidewaysSway(sidewaysSway);
     }
 }

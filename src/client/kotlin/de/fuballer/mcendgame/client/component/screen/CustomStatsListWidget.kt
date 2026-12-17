@@ -49,13 +49,7 @@ class CustomStatsListWidget(
 
         private fun getFormatted(): String = stat.format(value)
 
-        override fun extractContent(
-            graphics: GuiGraphicsExtractor,
-            mouseX: Int,
-            mouseY: Int,
-            hovered: Boolean,
-            tickDelta: Float
-        ) {
+        override fun extractContent(graphics: GuiGraphicsExtractor, hovered: Boolean) {
             val textRenderer = minecraft.font
             val y = contentYMiddle - textRenderer.lineHeight / 2
             val index = this@CustomStatsListWidget.children().indexOf(this)

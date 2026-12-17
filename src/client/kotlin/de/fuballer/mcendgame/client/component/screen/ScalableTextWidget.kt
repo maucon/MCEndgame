@@ -14,14 +14,14 @@ class ScalableTextWidget(
     textRenderer: Font,
     private val scale: Float,
 ) : StringWidget(x, y, width, height, text, textRenderer) {
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, deltaTicks: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         val matrices = graphics.pose()
 
         matrices.pushMatrix()
         matrices.translate(x * (1 - scale), y * (1 - scale))
         matrices.scale(scale, scale)
 
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, deltaTicks)
+        super.extractWidgetRenderState(graphics)
 
         matrices.popMatrix()
     }

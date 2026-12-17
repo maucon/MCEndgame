@@ -5,22 +5,22 @@ import de.fuballer.mcendgame.main.component.item.custom.totem.command.TotemItemA
 import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.initializer.Initializer
-import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry
-import net.minecraft.commands.synchronization.SingletonArgumentInfo
+import net.minecraft.core.Registry
+import net.minecraft.core.registries.BuiltInRegistries
 
 @Injectable
 object ChatCommandArgumentTypeRegisterer {
     @Initializer
     fun register() {
-        ArgumentTypeRegistry.registerArgumentType(
+        Registry.register(
+            BuiltInRegistries.COMMAND_ARGUMENT_TYPE,
             IdentifierUtil.default("unique_item"),
-            UniqueItemArgumentType::class.java,
-            SingletonArgumentInfo.contextFree(::UniqueItemArgumentType)
+            UniqueItemArgumentType.TYPE,
         )
-        ArgumentTypeRegistry.registerArgumentType(
+        Registry.register(
+            BuiltInRegistries.COMMAND_ARGUMENT_TYPE,
             IdentifierUtil.default("totem_item"),
-            TotemItemArgumentType::class.java,
-            SingletonArgumentInfo.contextFree(::TotemItemArgumentType)
+            TotemItemArgumentType.TYPE,
         )
     }
 }

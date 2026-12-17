@@ -3,7 +3,7 @@ package de.fuballer.mcendgame.client.mixin.boss_event;
 import de.fuballer.mcendgame.client.component.boss_event.ClientBossEventTypes;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.BossHealthOverlay;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -37,7 +37,7 @@ public class BossHealthOverlayMixin {
         var offsetX = x + type.getXOffset();
         var offsetY = y + type.getYOffset();
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        graphics.blitSprite(GuiPipeline.TEXTURED,
                 type.getBackgroundSprite(),
                 width,
                 height,
@@ -51,7 +51,7 @@ public class BossHealthOverlayMixin {
 
         int progressWidth = Mth.lerpDiscrete(event.getProgress(), 0, width);
         if (progressWidth > 0) graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 type.getProgressSprite(),
                 width,
                 height,
@@ -65,7 +65,7 @@ public class BossHealthOverlayMixin {
 
         var foreground = type.getForegroundSprite();
         if (foreground != null) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            graphics.blitSprite(GuiPipeline.TEXTURED,
                     foreground,
                     width,
                     height,

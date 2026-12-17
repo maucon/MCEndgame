@@ -9,7 +9,7 @@ import de.fuballer.mcendgame.main.util.extension.EntityExtension.setAndSyncVeloc
 import de.fuballer.mcendgame.main.util.extension.ItemStackExtension.isForgeable
 import de.maucon.mauconframework.event.EventGateway
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.Packet
@@ -175,7 +175,7 @@ class DemonicCrucibleBlockEntity(
 
     override fun getUpdatePacket(): Packet<ClientGamePacketListener> = ClientboundBlockEntityDataPacket.create(this)
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderGetter.Provider): CompoundTag = saveWithoutMetadata(registries)
 
     private fun getStackOwner(): Player? = stackOwner?.let { uuid -> (level as? ServerLevel)?.server?.playerList?.getPlayer(uuid) }
 

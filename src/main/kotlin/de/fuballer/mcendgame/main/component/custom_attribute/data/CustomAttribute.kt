@@ -70,7 +70,7 @@ data class CustomAttribute(
                 }
             }
 
-        val PACKET_CODEC: StreamCodec<ByteBuf, CustomAttribute> = ByteBufCodecs.fromCodec(CODEC)
+        val PACKET_CODEC: StreamCodec<ByteBuf, CustomAttribute> = ByteBufCodecs.fromCodecTrusted(CODEC)
         val LIST_PACKET_CODEC: StreamCodec<ByteBuf, List<CustomAttribute>> = PACKET_CODEC.apply(ByteBufCodecs.list())
 
         val LIST_TRACKED_DATA_HANDLER: EntityDataSerializer<List<CustomAttribute>> = EntityDataSerializer.forValueType(LIST_PACKET_CODEC)

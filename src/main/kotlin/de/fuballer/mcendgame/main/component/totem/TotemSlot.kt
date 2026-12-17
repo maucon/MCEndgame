@@ -16,7 +16,7 @@ class TotemSlot(
     x: Int,
     y: Int,
     val type: TotemType,
-) : Slot(inventory, index, x, y) {
+) : Slot(inventory, index, x, y, Slot.Section.INPUT) {
     override fun mayPlace(stack: ItemStack) = (stack.item as? TotemItem)?.type == type
 
     override fun getNoItemIcon() = BACKGROUND_SPRITE

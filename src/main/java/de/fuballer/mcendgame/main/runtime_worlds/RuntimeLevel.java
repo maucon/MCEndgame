@@ -38,8 +38,6 @@ public class RuntimeLevel extends ServerLevel {
                 new DerivedLevelData(worldData, worldData.overworldData()),
                 dimension,
                 dimensionOptions,
-                false,
-                0,
                 ImmutableList.of(),
                 false
         );

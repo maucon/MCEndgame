@@ -9,7 +9,7 @@ import de.fuballer.mcendgame.main.component.block.blocks.totem_statue.TotemStatu
 import de.fuballer.mcendgame.main.util.minecraft.RegistryUtil
 import de.maucon.mauconframework.di.annotation.Injectable
 import net.minecraft.world.level.block.Blocks
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
@@ -23,7 +23,7 @@ object CustomBlocks {
             .destroyTime(10F)
             .requiresCorrectToolForDrops()
             .lightLevel { state -> 8 + state.getValue(DungeonDeviceBlock.ACTIVE_PORTALS) }
-            .sound(SoundType.COPPER)
+            .sound(BlockSoundSets.COPPER)
             .noOcclusion(),
         CustomBlockItemIds.DUNGEON_DEVICE,
     )
@@ -32,7 +32,7 @@ object CustomBlocks {
         ::DecayingCobwebBlock,
         Properties.of()
             .mapColor(MapColor.WOOL)
-            .sound(SoundType.COBWEB)
+            .sound(BlockSoundSets.COBWEB)
             .forceSolidOn()
             .noCollision()
             .requiresCorrectToolForDrops()

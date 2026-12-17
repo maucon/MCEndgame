@@ -10,6 +10,6 @@ class EmptySpriteSlot(
     x: Int,
     y: Int,
     val sprite: Identifier,
-) : Slot(inventory, index, x, y) {
+) : Slot(inventory, index, x, y, Slot.Section.CONTAINER) {
     override fun getNoItemIcon() = sprite
 }

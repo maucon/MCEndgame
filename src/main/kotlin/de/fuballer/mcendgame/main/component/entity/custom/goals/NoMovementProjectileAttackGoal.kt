@@ -1,6 +1,5 @@
 package de.fuballer.mcendgame.main.component.entity.custom.goals
 
-import net.minecraft.util.Mth
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.monster.RangedAttackMob
@@ -47,7 +46,7 @@ class NoMovementProjectileAttackGoal<T>(
         if (!canSeeTarget) return
 
         var rangePercentage = sqrt(squaredDistanceToTarget).toFloat() / maxShootRange
-        rangePercentage = Mth.clamp(rangePercentage, 0.1f, 1.0f)
+        rangePercentage = Math.clamp(rangePercentage, 0.1f, 1.0f)
         entity.performRangedAttack(target, rangePercentage)
     }
 }
