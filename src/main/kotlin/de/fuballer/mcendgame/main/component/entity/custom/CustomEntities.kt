@@ -7,11 +7,12 @@ import de.fuballer.mcendgame.main.component.entity.custom.entities.beastweaver.B
 import de.fuballer.mcendgame.main.component.entity.custom.entities.beastweaver.beastweaver_vine.BeastweaverVineEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.beastweaver.beastweaver_wolf.BeastweaverWolfEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.block_debris.BlockDebrisEntity
-import de.fuballer.mcendgame.main.component.entity.custom.entities.demonkin.thar_zul.TharZulEntity
-import de.fuballer.mcendgame.main.component.entity.custom.entities.demonkin.thal_veyra.ThalVeyraEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.bonecrusher.BonecrusherEntity
+import de.fuballer.mcendgame.main.component.entity.custom.entities.demonkin.thal_veyra.ThalVeyraEntity
+import de.fuballer.mcendgame.main.component.entity.custom.entities.demonkin.thar_zul.TharZulEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.elf_duelist.ElfDuelistEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.magma_spike.MagmaSpikeEntity
+import de.fuballer.mcendgame.main.component.entity.custom.entities.rattling_death.RattlingDeathEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.scarred_one.ScarredOneEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.skeleton_mage.SkeletonMageEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.spell_fireball.SpellFireballEntity
@@ -191,5 +192,13 @@ object CustomEntities {
             .clientTrackingRange(6)
             .updateInterval(2)
             .dontTrackDeltas()
+    )
+    val RATTLING_DEATH = RegistryUtil.registerEntity(
+        CustomEntityIds.RATTLING_DEATH,
+        EntityType.Builder.of(::RattlingDeathEntity, MobCategory.MONSTER)
+            .sized(0.9f, 2.55f)
+            .eyeHeight(2.25f)
+            .clientTrackingRange(16)
+            .notInPeaceful()
     )
 }

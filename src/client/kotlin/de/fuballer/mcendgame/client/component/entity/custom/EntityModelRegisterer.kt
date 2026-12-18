@@ -10,10 +10,6 @@ import de.fuballer.mcendgame.client.component.entity.custom.entities.beastweaver
 import de.fuballer.mcendgame.client.component.entity.custom.entities.beastweaver.beastweaver_vine.BeastweaverVineRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.beastweaver.beastweaver_wolf.BeastweaverWolfRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.block_debris.BlockDebrisRenderer
-import de.fuballer.mcendgame.client.component.entity.custom.entities.thar_zul.TharZulRenderState
-import de.fuballer.mcendgame.client.component.entity.custom.entities.thar_zul.TharZulRenderer
-import de.fuballer.mcendgame.client.component.entity.custom.entities.thal_veyra.ThalVeyraRenderState
-import de.fuballer.mcendgame.client.component.entity.custom.entities.thal_veyra.ThalVeyraRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.bonecrusher.BonecrusherRenderState
 import de.fuballer.mcendgame.client.component.entity.custom.entities.bonecrusher.BonecrusherRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.elf_duelist.ElfDuelistRenderState
@@ -23,6 +19,8 @@ import de.fuballer.mcendgame.client.component.entity.custom.entities.magma_spike
 import de.fuballer.mcendgame.client.component.entity.custom.entities.portal.PortalRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.portal.type.default_.DefaultPortalEntityModel
 import de.fuballer.mcendgame.client.component.entity.custom.entities.portal.type.legacy.LegacyPortalEntityModel
+import de.fuballer.mcendgame.client.component.entity.custom.entities.rattling_death.RattlingDeathRenderState
+import de.fuballer.mcendgame.client.component.entity.custom.entities.rattling_death.RattlingDeathRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.scarred_one.ScarredOneRenderState
 import de.fuballer.mcendgame.client.component.entity.custom.entities.scarred_one.ScarredOneRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.skeleton_mage.SkeletonMageModel
@@ -33,6 +31,10 @@ import de.fuballer.mcendgame.client.component.entity.custom.entities.spell_fireb
 import de.fuballer.mcendgame.client.component.entity.custom.entities.spiderling.SpiderlingRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.swamp_golem.SwampGolemEntityModel
 import de.fuballer.mcendgame.client.component.entity.custom.entities.swamp_golem.SwampGolemRenderer
+import de.fuballer.mcendgame.client.component.entity.custom.entities.thal_veyra.ThalVeyraRenderState
+import de.fuballer.mcendgame.client.component.entity.custom.entities.thal_veyra.ThalVeyraRenderer
+import de.fuballer.mcendgame.client.component.entity.custom.entities.thar_zul.TharZulRenderState
+import de.fuballer.mcendgame.client.component.entity.custom.entities.thar_zul.TharZulRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.training_dummy.TrainingDummyEntityModel
 import de.fuballer.mcendgame.client.component.entity.custom.entities.training_dummy.TrainingDummyRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.webhook.WebhookRenderer
@@ -42,14 +44,14 @@ import de.fuballer.mcendgame.main.component.entity.custom.CustomEntities
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.initializer.Initializer
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry
+import net.minecraft.client.core.registries.BuiltInClientRegistries
+import net.minecraft.client.core.registries.ClientRegistries
 import net.minecraft.client.model.HumanoidModel
 import net.minecraft.client.model.geom.ModelLayers
 import net.minecraft.client.model.geom.builders.CubeDeformation
 import net.minecraft.client.model.geom.builders.LayerDefinition
 import net.minecraft.client.model.monster.skeleton.SkeletonModel
 import net.minecraft.client.renderer.entity.ArmorModelSet
-import net.minecraft.client.core.registries.BuiltInClientRegistries
-import net.minecraft.client.core.registries.ClientRegistries
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
@@ -104,6 +106,8 @@ object EntityModelRegisterer {
         registerEntityRenderer(CustomEntities.THAR_ZUL) { state -> TharZulRenderer<TharZulRenderState>(state) }
         registerEntityRenderer(CustomEntities.THAL_VEYRA) { state -> ThalVeyraRenderer<ThalVeyraRenderState>(state) }
         registerEntityRenderer(CustomEntities.MAGMA_SPIKE) { state -> MagmaSpikeRenderer<MagmaSpikeRenderState>(state) }
+
+        registerEntityRenderer(CustomEntities.RATTLING_DEATH) { state -> RattlingDeathRenderer<RattlingDeathRenderState>(state) }
 
         registerEntityRenderer(CustomEntities.SCARRED_ONE) { state -> ScarredOneRenderer<ScarredOneRenderState>(state) }
 
