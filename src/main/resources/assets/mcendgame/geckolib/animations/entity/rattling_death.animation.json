@@ -2,10 +2,144 @@
 	"format_version": "1.8.0",
 	"animations": {
 		"misc.idle": {
-			"loop": true
+			"loop": true,
+			"bones": {
+				"tail0": {
+					"rotation": {
+						"vector": [5, 0, 0]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [12.5, 0, 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [20, 0, 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [30, 0, 0]
+					}
+				},
+				"tail4": {
+					"rotation": {
+						"vector": [22.5, 0, 0]
+					}
+				},
+				"tail7": {
+					"rotation": {
+						"vector": [-2.5, 0, 0]
+					}
+				}
+			}
 		},
 		"move.walk": {
-			"loop": true
+			"loop": true,
+			"bones": {
+				"rattlingDeath": {
+					"position": {
+						"vector": ["-4 * math.cos(math.to_deg(query.limb_swing) * 0.45 + 90) * query.limb_swing_amount", 0, 0]
+					}
+				},
+				"upperBody": {
+					"rotation": {
+						"vector": [0, 0, "5 * math.cos(math.to_deg(query.limb_swing) * 0.45 + 15) * query.limb_swing_amount"]
+					}
+				},
+				"tail0": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_0_x", "-query.mcendgame_tail_0_y", "query.mcendgame_tail_0_z"]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_1_x", "-query.mcendgame_tail_1_y", "query.mcendgame_tail_1_z"]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_2_x", "-query.mcendgame_tail_2_y", "query.mcendgame_tail_2_z"]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_3_x", "-query.mcendgame_tail_3_y", "query.mcendgame_tail_3_z"]
+					}
+				},
+				"tail4": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_4_x", "-query.mcendgame_tail_4_y", "query.mcendgame_tail_4_z"]
+					}
+				},
+				"tail5": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_5_x", "-query.mcendgame_tail_5_y", "query.mcendgame_tail_5_z"]
+					}
+				},
+				"tail6": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_6_x", "-query.mcendgame_tail_6_y", "query.mcendgame_tail_6_z"]
+					}
+				},
+				"tail7": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_7_x", "-query.mcendgame_tail_7_y", "query.mcendgame_tail_7_z"]
+					}
+				},
+				"tail8": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_8_x", "-query.mcendgame_tail_8_y", "query.mcendgame_tail_8_z"]
+					}
+				},
+				"tail9": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_9_x", "-query.mcendgame_tail_9_y", "query.mcendgame_tail_9_z"]
+					}
+				},
+				"tail10": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_10_x", "-query.mcendgame_tail_10_y", "query.mcendgame_tail_10_z"]
+					}
+				},
+				"tail11": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_11_x", "-query.mcendgame_tail_11_y", "query.mcendgame_tail_11_z"]
+					}
+				},
+				"tail12": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_12_x", "-query.mcendgame_tail_12_y", "query.mcendgame_tail_12_z"]
+					}
+				},
+				"tail13": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_13_x", "-query.mcendgame_tail_13_y", "query.mcendgame_tail_13_z"]
+					}
+				},
+				"tail14": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_14_x", "-query.mcendgame_tail_14_y", "query.mcendgame_tail_14_z"]
+					}
+				},
+				"tail15": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_15_x", "-query.mcendgame_tail_15_y", "query.mcendgame_tail_15_z"]
+					}
+				},
+				"tail16": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_16_x", "-query.mcendgame_tail_16_y", "query.mcendgame_tail_16_z"]
+					}
+				},
+				"tail17": {
+					"rotation": {
+						"vector": ["-query.mcendgame_tail_17_x", "-query.mcendgame_tail_17_y", "query.mcendgame_tail_17_z"]
+					}
+				}
+			}
 		}
 	}
 }

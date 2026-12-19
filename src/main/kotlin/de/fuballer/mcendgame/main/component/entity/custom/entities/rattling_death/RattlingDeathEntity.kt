@@ -36,6 +36,10 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
+import org.joml.Quaternionf
+import org.joml.Vector3f
+import kotlin.math.cos
+import kotlin.math.pow
 
 class RattlingDeathEntity(
     type: EntityType<out RattlingDeathEntity>,
@@ -47,6 +51,8 @@ class RattlingDeathEntity(
     DisableAbleGoalsMob,
     BlockAbleMovementMob<RattlingDeathEntity> {
     companion object {
+        const val TAIL_SEGMENT_COUNT = 18
+
         private const val ATTACK_ANIM_CONTROLLER_ID = "Attack"
 
         private val ATTACKS: List<RandomOption<out Attack<RattlingDeathEntity>>> = listOf(
@@ -152,9 +158,9 @@ class RattlingDeathEntity(
         tickAttacks(level, this)
     }
 
-    override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.WITHER_HURT
+    override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.SKELETON_HURT
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.PLAYER_DEATH
+    override fun getDeathSound(): SoundEvent = SoundEvents.SKELETON_DEATH
 
     override fun setAttackAnimationSpeed(attackSpeed: Float) {
         entityData.set(ATTACK_ANIMATION_SPEED, attackSpeed)
@@ -168,5 +174,117 @@ class RattlingDeathEntity(
     override fun readAdditionalSaveData(input: ValueInput) {
         super.readAdditionalSaveData(input)
         readAttackCooldownsSaveData(input)
+    }
+
+    private var cachedTailPartialTick = Float.NaN
+    private var cachedTailLimbSwing = Float.NaN
+    private var cachedTailLimbSwingAmount = Float.NaN
+
+    private var cachedTailRotations: Array<SegmentRotation>? = null
+
+    data class SegmentRotation(
+        val x: Double,
+        val y: Double,
+        val z: Double
+    )
+
+    private fun getTailSegmentGlobalXRotation(index: Int): Double =
+        when (index) {
+            0 -> -5.0
+            1 -> -17.5
+            2 -> -37.5
+            3 -> -67.5
+            4 -> -90.0
+            else -> -90.0
+        }
+
+    private fun getTailSegmentWaveDelay(index: Int) = 15.0 //* index.toDouble().pow(0.85)
+
+    fun getTailWalkRotations(
+        partialTick: Float
+    ): Array<SegmentRotation> {
+        val limbSwing = walkAnimation.position(partialTick)
+        val limbSwingAmount = walkAnimation.speed(partialTick)
+
+        if (
+            cachedTailRotations != null &&
+            cachedTailPartialTick == partialTick &&
+            cachedTailLimbSwing == limbSwing &&
+            cachedTailLimbSwingAmount == limbSwingAmount
+        ) {
+            return cachedTailRotations!!
+        }
+
+        // Global orientation of the animated downward tail.
+        val animatedGlobal = Quaternionf()
+
+        // Global orientation after applying the ground-bending rotation.
+        val finalParentGlobal = Quaternionf()
+
+        val result = Array(TAIL_SEGMENT_COUNT) {
+            SegmentRotation(0.0, 0.0, 0.0)
+        }
+
+        for (index in 0 until TAIL_SEGMENT_COUNT) {
+            // STEP 1:
+            // Calculate the local sine-wave rotation.
+            val zDegrees = 15.0 * cos(limbSwing * 0.667 - index * 0.35) * limbSwingAmount
+
+            val waveRotation = Quaternionf().rotationZ(
+                Math.toRadians(zDegrees).toFloat()
+            )
+
+            // STEP 2:
+            // Accumulate the animated tail orientation.
+            val currentAnimatedGlobal =
+                Quaternionf(animatedGlobal)
+                    .mul(waveRotation)
+
+            // STEP 3:
+            // Calculate the desired global X rotation.
+            val xDegrees = getTailSegmentGlobalXRotation(index)
+
+            val groundRotation = Quaternionf().rotationX(
+                Math.toRadians(xDegrees).toFloat()
+            )
+
+            // Apply global X after the sine-wave animation.
+            val currentDesiredGlobal =
+                Quaternionf(groundRotation)
+                    .mul(currentAnimatedGlobal)
+
+            // STEP 4:
+            // Calculate the local rotation relative to the
+            // parent's FINAL orientation.
+            val localRotation =
+                Quaternionf(finalParentGlobal)
+                    .invert()
+                    .mul(currentDesiredGlobal)
+
+            // STEP 5:
+            // Convert to Minecraft-compatible Euler angles.
+            val euler = localRotation.getEulerAnglesZYX(
+                Vector3f()
+            )
+
+            result[index] = SegmentRotation(
+                x = Math.toDegrees(euler.x.toDouble()),
+                y = Math.toDegrees(euler.y.toDouble()),
+                z = Math.toDegrees(euler.z.toDouble())
+            )
+
+            // Advance the animated hierarchy.
+            animatedGlobal.set(currentAnimatedGlobal)
+
+            // Advance the final hierarchy.
+            finalParentGlobal.set(currentDesiredGlobal)
+        }
+
+        cachedTailPartialTick = partialTick
+        cachedTailLimbSwing = limbSwing
+        cachedTailLimbSwingAmount = limbSwingAmount
+        cachedTailRotations = result
+
+        return result
     }
 }

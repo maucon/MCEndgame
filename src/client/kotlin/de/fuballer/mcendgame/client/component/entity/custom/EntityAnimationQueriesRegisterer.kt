@@ -5,6 +5,7 @@ import de.fuballer.mcendgame.main.MCEndgame
 import de.fuballer.mcendgame.main.component.entity.custom.entities.beastweaver.BeastweaverEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.demonkin.thal_veyra.ThalVeyraEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.elf_duelist.ElfDuelistEntity
+import de.fuballer.mcendgame.main.component.entity.custom.entities.rattling_death.RattlingDeathEntity
 import de.maucon.mauconframework.di.annotation.Injectable
 import de.maucon.mauconframework.initializer.Initializer
 
@@ -29,5 +30,19 @@ class EntityAnimationQueriesRegisterer {
 
         MolangQueries.setActorVariable<ThalVeyraEntity>("query.${MCEndgame.MOD_ID}_lean_forwards")
         { actor -> actor.animatable.getLeanForwards(actor.partialTick).toDouble() }
+
+        for (index in 0 until 18) {
+            MolangQueries.setActorVariable<RattlingDeathEntity>(
+                "query.${MCEndgame.MOD_ID}_tail_${index}_x"
+            ) { actor -> actor.animatable.getTailWalkRotations(actor.partialTick)[index].x }
+
+            MolangQueries.setActorVariable<RattlingDeathEntity>(
+                "query.${MCEndgame.MOD_ID}_tail_${index}_y"
+            ) { actor -> actor.animatable.getTailWalkRotations(actor.partialTick)[index].y }
+
+            MolangQueries.setActorVariable<RattlingDeathEntity>(
+                "query.${MCEndgame.MOD_ID}_tail_${index}_z"
+            ) { actor -> actor.animatable.getTailWalkRotations(actor.partialTick)[index].z }
+        }
     }
 }

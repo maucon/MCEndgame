@@ -196,8 +196,8 @@ object CustomEntities {
     val RATTLING_DEATH = RegistryUtil.registerEntity(
         CustomEntityIds.RATTLING_DEATH,
         EntityType.Builder.of(::RattlingDeathEntity, MobCategory.MONSTER)
-            .sized(0.9f, 2.55f)
-            .eyeHeight(2.25f)
+            .sized(0.9f, 2.8f)
+            .eyeHeight(2.45f)
             .clientTrackingRange(16)
             .notInPeaceful()
     )
