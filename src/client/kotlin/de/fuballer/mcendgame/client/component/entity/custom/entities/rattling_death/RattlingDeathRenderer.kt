@@ -15,8 +15,6 @@ class RattlingDeathRenderer<R>(
     context: EntityRendererProvider.Context
 ) : GeoEntityRenderer<RattlingDeathEntity, R>(context, RattlingDeathModel()) where R : LivingEntityRenderState, R : GeoRenderState {
     init {
-        shadowRadius = 0.65f
-
         withRenderLayer(IsolatedGeoLayer(this))
     }
 

@@ -41,12 +41,26 @@
 			"bones": {
 				"rattlingDeath": {
 					"position": {
-						"vector": ["-4 * math.cos(math.to_deg(query.limb_swing) * 0.45 + 90) * query.limb_swing_amount", 0, 0]
+						"vector": [
+							"-5 * math.cos(query.mcendgame_limb_swing + 90) * query.mcendgame_limb_swing_amount",
+							"1 * math.cos(query.mcendgame_limb_swing * 2 + 180) * query.mcendgame_limb_swing_amount",
+							0
+						]
 					}
 				},
 				"upperBody": {
 					"rotation": {
-						"vector": [0, 0, "5 * math.cos(math.to_deg(query.limb_swing) * 0.45 + 15) * query.limb_swing_amount"]
+						"vector": [0, 0, "15 * math.cos(query.mcendgame_limb_swing + 15)  * query.mcendgame_limb_swing_amount"]
+					}
+				},
+				"chest": {
+					"rotation": {
+						"vector": [0, 0, "-5 * math.cos(query.mcendgame_limb_swing + 15) * query.mcendgame_limb_swing_amount"]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, 0, "-8 * math.cos(query.mcendgame_limb_swing + 15) * query.mcendgame_limb_swing_amount"]
 					}
 				},
 				"tail0": {

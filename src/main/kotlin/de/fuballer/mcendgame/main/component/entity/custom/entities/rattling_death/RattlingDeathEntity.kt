@@ -39,7 +39,7 @@ import net.minecraft.world.level.storage.ValueOutput
 import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.math.cos
-import kotlin.math.pow
+import kotlin.math.max
 
 class RattlingDeathEntity(
     type: EntityType<out RattlingDeathEntity>,
@@ -70,6 +70,7 @@ class RattlingDeathEntity(
                 .add(Attributes.SAFE_FALL_DISTANCE, 10.0)
                 .add(Attributes.FALL_DAMAGE_MULTIPLIER, 0.1)
                 .add(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.65)
+                .add(Attributes.STEP_HEIGHT, 1.0)
         }
 
         private val ATTACK_ANIMATION_SPEED: EntityDataAccessor<Float> = SynchedEntityData.defineId(RattlingDeathEntity::class.java, EntityDataSerializers.FLOAT)
@@ -106,7 +107,7 @@ class RattlingDeathEntity(
     override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {
         controllers.add(
             AnimationController<RattlingDeathEntity>("Walk/Idle", 5)
-            { test -> test.setAndContinue(if (test.isMoving) DefaultAnimations.WALK else DefaultAnimations.IDLE) },
+            { test -> test.setAndContinue(DefaultAnimations.WALK) },
 
             attackAnimationController,
         )
@@ -198,13 +199,21 @@ class RattlingDeathEntity(
             else -> -90.0
         }
 
-    private fun getTailSegmentWaveDelay(index: Int) = 15.0 //* index.toDouble().pow(0.85)
+    fun getCustomLimbSwing(
+        partialTick: Float,
+        renderTime: Float,
+    ) = 0.25F * walkAnimation.position(partialTick) + 1.0F * ((renderTime + partialTick) / 20F)
+
+    fun getCustomLimbSwingAmount(
+        partialTick: Float,
+    ) = max(0.333F, walkAnimation.speed(partialTick))
 
     fun getTailWalkRotations(
-        partialTick: Float
+        partialTick: Float,
+        renderTime: Float,
     ): Array<SegmentRotation> {
-        val limbSwing = walkAnimation.position(partialTick)
-        val limbSwingAmount = walkAnimation.speed(partialTick)
+        val limbSwing = getCustomLimbSwing(partialTick, renderTime)
+        val limbSwingAmount = getCustomLimbSwingAmount(partialTick)
 
         if (
             cachedTailRotations != null &&
@@ -225,14 +234,16 @@ class RattlingDeathEntity(
             SegmentRotation(0.0, 0.0, 0.0)
         }
 
+        var prevZDegrees = 0.0
         for (index in 0 until TAIL_SEGMENT_COUNT) {
             // STEP 1:
             // Calculate the local sine-wave rotation.
-            val zDegrees = 15.0 * cos(limbSwing * 0.667 - index * 0.35) * limbSwingAmount
+            val zDegrees = 30.0 * cos(limbSwing - index * 0.5) * limbSwingAmount
 
             val waveRotation = Quaternionf().rotationZ(
-                Math.toRadians(zDegrees).toFloat()
+                Math.toRadians(zDegrees - prevZDegrees).toFloat()
             )
+            prevZDegrees = zDegrees
 
             // STEP 2:
             // Accumulate the animated tail orientation.
