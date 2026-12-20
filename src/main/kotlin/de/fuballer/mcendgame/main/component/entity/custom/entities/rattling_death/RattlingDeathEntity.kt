@@ -202,7 +202,7 @@ class RattlingDeathEntity(
     fun getCustomLimbSwing(
         partialTick: Float,
         renderTime: Float,
-    ) = 0.25F * walkAnimation.position(partialTick) + 1.0F * ((renderTime + partialTick) / 20F)
+    ) = 0.25F * walkAnimation.position(partialTick) + 1.0F * (renderTime / 20F)
 
     fun getCustomLimbSwingAmount(
         partialTick: Float,
