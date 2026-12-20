@@ -13,6 +13,7 @@ import de.fuballer.mcendgame.main.component.entity.custom.entities.demonkin.thar
 import de.fuballer.mcendgame.main.component.entity.custom.entities.elf_duelist.ElfDuelistEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.magma_spike.MagmaSpikeEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.rattling_death.RattlingDeathEntity
+import de.fuballer.mcendgame.main.component.entity.custom.entities.rattling_death.RattlingDeathSpitEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.scarred_one.ScarredOneEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.skeleton_mage.SkeletonMageEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.spell_fireball.SpellFireballEntity
@@ -200,5 +201,14 @@ object CustomEntities {
             .eyeHeight(2.45f)
             .clientTrackingRange(16)
             .notInPeaceful()
+    )
+    val RATTLING_DEATH_SPIT = RegistryUtil.registerEntity(
+        CustomEntityIds.RATTLING_DEATH_SPIT,
+        EntityType.Builder.of(::RattlingDeathSpitEntity, MobCategory.MISC)
+            .noLootTable()
+            .sized(0.25f, 0.25f)
+            .clientTrackingRange(4)
+            .updateInterval(10)
+            .dontTrackDeltas()
     )
 }

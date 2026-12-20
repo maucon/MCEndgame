@@ -21,6 +21,8 @@ import de.fuballer.mcendgame.client.component.entity.custom.entities.portal.type
 import de.fuballer.mcendgame.client.component.entity.custom.entities.portal.type.legacy.LegacyPortalEntityModel
 import de.fuballer.mcendgame.client.component.entity.custom.entities.rattling_death.RattlingDeathRenderState
 import de.fuballer.mcendgame.client.component.entity.custom.entities.rattling_death.RattlingDeathRenderer
+import de.fuballer.mcendgame.client.component.entity.custom.entities.rattling_death.rattling_death_spit.RattlingDeathSpitModel
+import de.fuballer.mcendgame.client.component.entity.custom.entities.rattling_death.rattling_death_spit.RattlingDeathSpitRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.scarred_one.ScarredOneRenderState
 import de.fuballer.mcendgame.client.component.entity.custom.entities.scarred_one.ScarredOneRenderer
 import de.fuballer.mcendgame.client.component.entity.custom.entities.skeleton_mage.SkeletonMageModel
@@ -108,6 +110,8 @@ object EntityModelRegisterer {
         registerEntityRenderer(CustomEntities.MAGMA_SPIKE) { state -> MagmaSpikeRenderer<MagmaSpikeRenderState>(state) }
 
         registerEntityRenderer(CustomEntities.RATTLING_DEATH) { state -> RattlingDeathRenderer<RattlingDeathRenderState>(state) }
+        ModelLayerRegistry.registerModelLayer(RattlingDeathSpitModel.RATTLING_DEATH_SPIT, RattlingDeathSpitModel::createBodyLayer)
+        registerEntityRenderer(CustomEntities.RATTLING_DEATH_SPIT, ::RattlingDeathSpitRenderer)
 
         registerEntityRenderer(CustomEntities.SCARRED_ONE) { state -> ScarredOneRenderer<ScarredOneRenderState>(state) }
 

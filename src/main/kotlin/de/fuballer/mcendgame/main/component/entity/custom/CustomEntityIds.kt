@@ -27,4 +27,5 @@ object CustomEntityIds {
     val THAL_VEYRA = RegistryKeyUtil.createEntityKey("thal_veyra")
     val MAGMA_SPIKE = RegistryKeyUtil.createEntityKey("magma_spike")
     val RATTLING_DEATH = RegistryKeyUtil.createEntityKey("rattling_death")
+    val RATTLING_DEATH_SPIT = RegistryKeyUtil.createEntityKey("rattling_death_spit")
 }

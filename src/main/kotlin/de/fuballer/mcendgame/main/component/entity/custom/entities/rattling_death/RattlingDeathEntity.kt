@@ -9,13 +9,17 @@ import com.geckolib.animation.RawAnimation
 import com.geckolib.animation.`object`.PlayState
 import com.geckolib.constant.DefaultAnimations
 import com.geckolib.util.GeckoLibUtil
+import de.fuballer.mcendgame.main.component.custom_attribute.effects.projectile.AdditionalProjectilesUtil
 import de.fuballer.mcendgame.main.component.entity.custom.attack.Attack
 import de.fuballer.mcendgame.main.component.entity.custom.attack.AttackPose
 import de.fuballer.mcendgame.main.component.entity.custom.attack.damage.AreaAttackDamage
 import de.fuballer.mcendgame.main.component.entity.custom.attack.damage.damage_area.BoxDamageArea
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.AttackAnimationData
+import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedAttackData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedAttackDataInstance
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedDamageData
+import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.DelayedSoundData
+import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.RangeDefinedSoundData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.DistanceTriggerCondition
 import de.fuballer.mcendgame.main.component.entity.custom.goals.*
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.BlockAbleMovementMob
@@ -28,8 +32,11 @@ import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -39,13 +46,18 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.monster.Enemy
 import net.minecraft.world.entity.npc.villager.Villager
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.projectile.Projectile
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
+import net.minecraft.world.phys.Vec3
 import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.sqrt
+import kotlin.random.Random
 
 class RattlingDeathEntity(
     type: EntityType<out RattlingDeathEntity>,
@@ -95,9 +107,39 @@ class RattlingDeathEntity(
                 ),
             )
 
+        private val SPIT_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.spit")
+        private const val SPIT_ID = "Spit"
+        private val SPIT_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, SPIT_ID)
+        private val SPIT_ATTACK =
+            Attack<RattlingDeathEntity>(
+                SPIT_ID,
+                SPIT_ANIM_DATA,
+                23,
+                0,
+                DistanceTriggerCondition(7.0, 35.0, affectedByScale = true),
+                data = listOf(
+                    object : DelayedAttackData(11) {
+                        override fun apply(level: ServerLevel, entity: Mob, target: LivingEntity?) {
+                            target?.also { (entity as? RattlingDeathEntity)?.spit(it) }
+                        }
+                    },
+                    DelayedSoundData(
+                        RangeDefinedSoundData(
+                            SoundEvents.SPIDER_AMBIENT,
+                            { 1.0F },
+                            { Random.nextDouble(0.9, 1.0).toFloat() },
+                            SoundSource.HOSTILE,
+                            range = 24.0,
+                        ),
+                        11
+                    ),
+                ),
+            )
+
         private val ATTACKS: List<RandomOption<out Attack<RattlingDeathEntity>>> = listOf(
             RandomOption(1, HIT_RIGHT_ATTACK),
             RandomOption(1, HIT_LEFT_ATTACK),
+            RandomOption(1, SPIT_ATTACK),
         )
 
         fun createAttributes(): AttributeSupplier.Builder {
@@ -147,6 +189,7 @@ class RattlingDeathEntity(
         AnimationController<GeoAnimatable>(ATTACK_ANIM_CONTROLLER_ID, 0) { _ -> PlayState.STOP }
             .triggerableAnim(HIT_RIGHT_ID, HIT_RIGHT_ANIM)
             .triggerableAnim(HIT_LEFT_ID, HIT_LEFT_ANIM)
+            .triggerableAnim(SPIT_ID, SPIT_ANIM)
             .additiveAnimations()
 
     override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {
@@ -212,6 +255,35 @@ class RattlingDeathEntity(
         entityData.set(ATTACK_ANIMATION_SPEED, attackSpeed)
     }
 
+    fun spit(
+        target: LivingEntity,
+    ) {
+        val level = level() as? ServerLevel ?: return
+
+        val xDistance = target.x - x
+        val yDistance = target.getY(0.5) - eyeY
+        val zDistance = target.z - z
+        val addedYVelocity = sqrt(xDistance * xDistance + zDistance * zDistance) * 0.2f
+
+        AdditionalProjectilesUtil.shootProjectile(
+            this,
+            null,
+            Vec3(xDistance, yDistance + addedYVelocity, zDistance),
+            { RattlingDeathSpitEntity(level, this) },
+        ) { projectile, spreadVelocity, _ ->
+            Projectile.spawnProjectileUsingShoot(
+                projectile,
+                level,
+                ItemStack.EMPTY,
+                spreadVelocity.x,
+                spreadVelocity.y,
+                spreadVelocity.z,
+                1.6F,
+                1.5F,
+            )
+        }
+    }
+
     override fun addAdditionalSaveData(output: ValueOutput) {
         super.addAdditionalSaveData(output)
         addAttackCooldownsSaveData(output)
@@ -269,70 +341,30 @@ class RattlingDeathEntity(
             return cachedTailRotations!!
         }
 
-        // Global orientation of the animated downward tail.
         val animatedGlobal = Quaternionf()
-
-        // Global orientation after applying the ground-bending rotation.
         val finalParentGlobal = Quaternionf()
-
-        val result = Array(TAIL_SEGMENT_COUNT) {
-            SegmentRotation(0.0, 0.0, 0.0)
-        }
+        val result = Array(TAIL_SEGMENT_COUNT) { SegmentRotation(0.0, 0.0, 0.0) }
 
         var prevZDegrees = 0.0
         for (index in 0 until TAIL_SEGMENT_COUNT) {
-            // STEP 1:
-            // Calculate the local sine-wave rotation.
             val zDegrees = 30.0 * cos(limbSwing - index * 0.5) * limbSwingAmount
-
-            val waveRotation = Quaternionf().rotationZ(
-                Math.toRadians(zDegrees - prevZDegrees).toFloat()
-            )
+            val waveRotation = Quaternionf().rotationZ(Math.toRadians(zDegrees - prevZDegrees).toFloat())
             prevZDegrees = zDegrees
 
-            // STEP 2:
-            // Accumulate the animated tail orientation.
-            val currentAnimatedGlobal =
-                Quaternionf(animatedGlobal)
-                    .mul(waveRotation)
-
-            // STEP 3:
-            // Calculate the desired global X rotation.
+            val currentAnimatedGlobal = Quaternionf(animatedGlobal).mul(waveRotation)
             val xDegrees = getTailSegmentGlobalXRotation(index)
+            val groundRotation = Quaternionf().rotationX(Math.toRadians(xDegrees).toFloat())
+            val currentDesiredGlobal = Quaternionf(groundRotation).mul(currentAnimatedGlobal)
+            val localRotation = Quaternionf(finalParentGlobal).invert().mul(currentDesiredGlobal)
 
-            val groundRotation = Quaternionf().rotationX(
-                Math.toRadians(xDegrees).toFloat()
-            )
-
-            // Apply global X after the sine-wave animation.
-            val currentDesiredGlobal =
-                Quaternionf(groundRotation)
-                    .mul(currentAnimatedGlobal)
-
-            // STEP 4:
-            // Calculate the local rotation relative to the
-            // parent's FINAL orientation.
-            val localRotation =
-                Quaternionf(finalParentGlobal)
-                    .invert()
-                    .mul(currentDesiredGlobal)
-
-            // STEP 5:
-            // Convert to Minecraft-compatible Euler angles.
-            val euler = localRotation.getEulerAnglesZYX(
-                Vector3f()
-            )
-
+            val euler = localRotation.getEulerAnglesZYX(Vector3f())
             result[index] = SegmentRotation(
                 x = Math.toDegrees(euler.x.toDouble()),
                 y = Math.toDegrees(euler.y.toDouble()),
-                z = Math.toDegrees(euler.z.toDouble())
+                z = Math.toDegrees(euler.z.toDouble()),
             )
 
-            // Advance the animated hierarchy.
             animatedGlobal.set(currentAnimatedGlobal)
-
-            // Advance the final hierarchy.
             finalParentGlobal.set(currentDesiredGlobal)
         }
 
