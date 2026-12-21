@@ -201,12 +201,27 @@ class RattlingDeathEntity(
                 ),
             )
 
+        private val ULTIMATE_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.ultimate")
+        private const val ULTIMATE_ID = "Ultimate"
+        private val ULTIMATE_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, ULTIMATE_ID)
+        private val ULTIMATE_ATTACK =
+            Attack<RattlingDeathEntity>(
+                ULTIMATE_ID,
+                ULTIMATE_ANIM_DATA,
+                72,
+                100,
+                DistanceTriggerCondition(10.0, affectedByScale = true),
+                data = listOf(
+                ),
+            )
+
         private val ATTACKS: List<RandomOption<out Attack<RattlingDeathEntity>>> = listOf(
             RandomOption(4, HIT_RIGHT_ATTACK),
             RandomOption(4, HIT_LEFT_ATTACK),
             RandomOption(1, SPIT_ATTACK),
             RandomOption(1, TAIL_SWEEP_LEFT_ATTACK),
             RandomOption(1, TAIL_SWEEP_RIGHT_ATTACK),
+            RandomOption(100, ULTIMATE_ATTACK),
         )
 
         fun createAttributes(): AttributeSupplier.Builder {
@@ -259,6 +274,7 @@ class RattlingDeathEntity(
             .triggerableAnim(SPIT_ID, SPIT_ANIM)
             .triggerableAnim(TAIL_SWEEP_LEFT_ID, TAIL_SWEEP_LEFT_ANIM)
             .triggerableAnim(TAIL_SWEEP_RIGHT_ID, TAIL_SWEEP_RIGHT_ANIM)
+            .triggerableAnim(ULTIMATE_ID, ULTIMATE_ANIM)
             .additiveAnimations()
 
     override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {
