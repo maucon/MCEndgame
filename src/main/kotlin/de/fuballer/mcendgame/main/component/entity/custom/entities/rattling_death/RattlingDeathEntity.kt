@@ -166,7 +166,7 @@ class RattlingDeathEntity(
         )
 
         private val TAIL_SWEEP_LEFT_AREA = BoxDamageArea(5.0, 3.0, 0.5, 0.2, 0.0, 0.4)
-        private val TAIL_SWEEP_LEFT_ATTACK_DAMAGE = AreaAttackDamage(1.0F, 2.5, TAIL_SWEEP_LEFT_AREA)
+        private val TAIL_SWEEP_LEFT_ATTACK_DAMAGE = AreaAttackDamage(1.0F, 2.5, TAIL_SWEEP_LEFT_AREA, disableBlockingShield = 5F)
         private val TAIL_SWEEP_LEFT_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.tail_sweep_left")
         private const val TAIL_SWEEP_LEFT_ID = "Tail Sweep Left"
         private val TAIL_SWEEP_LEFT_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, TAIL_SWEEP_LEFT_ID)
@@ -184,7 +184,7 @@ class RattlingDeathEntity(
             )
 
         private val TAIL_SWEEP_RIGHT_AREA = BoxDamageArea(5.0, 3.0, 0.5, 0.2, 0.0, 0.4)
-        private val TAIL_SWEEP_RIGHT_ATTACK_DAMAGE = AreaAttackDamage(1.0F, 2.5, TAIL_SWEEP_RIGHT_AREA)
+        private val TAIL_SWEEP_RIGHT_ATTACK_DAMAGE = AreaAttackDamage(1.0F, 2.5, TAIL_SWEEP_RIGHT_AREA, disableBlockingShield = 5F)
         private val TAIL_SWEEP_RIGHT_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.tail_sweep_right")
         private const val TAIL_SWEEP_RIGHT_ID = "Tail Sweep Right"
         private val TAIL_SWEEP_RIGHT_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, TAIL_SWEEP_RIGHT_ID)
@@ -209,10 +209,11 @@ class RattlingDeathEntity(
                 ULTIMATE_ID,
                 ULTIMATE_ANIM_DATA,
                 72,
-                100,
+                500,
                 DistanceTriggerCondition(10.0, affectedByScale = true),
                 data = listOf(
                 ),
+                blockMovementDuration = 70,
             )
 
         private val ATTACKS: List<RandomOption<out Attack<RattlingDeathEntity>>> = listOf(
@@ -221,7 +222,7 @@ class RattlingDeathEntity(
             RandomOption(1, SPIT_ATTACK),
             RandomOption(1, TAIL_SWEEP_LEFT_ATTACK),
             RandomOption(1, TAIL_SWEEP_RIGHT_ATTACK),
-            RandomOption(100, ULTIMATE_ATTACK),
+            RandomOption(1, ULTIMATE_ATTACK),
         )
 
         fun createAttributes(): AttributeSupplier.Builder {
