@@ -247,43 +247,6 @@ class BeastweaverEntity(
             ),
         )
 
-        private fun getBearSwipeParticleData(
-            forwards: Double,
-            sideways: Double, // positive -> right
-            height: Double,
-            size: Double,
-        ) = DelayedParticleData(
-            ParticleData(
-                particle = { _, entity ->
-                    if (entity !is LivingEntity) return@ParticleData ParticleTypes.ASH
-
-                    val forwardsVector = calculateViewVector(entity.xRot, entity.yBodyRot).horizontal().normalize()
-                    val sidewaysVector = forwardsVector.cross(Vec3(0.0, 1.0, 0.0))
-
-                    val scale = entity.scale.toDouble()
-
-                    val dir = forwardsVector.scale(forwards)
-                        .add(sidewaysVector.scale(sideways))
-                        .add(0.0, height * scale - entity.eyeHeight, 0.0)
-
-                    DirectionalSweepParticleEffect(size * scale, dir.x, dir.y, dir.z)
-                },
-                offset = { entity ->
-                    if (entity !is LivingEntity) return@ParticleData Vec3.ZERO
-
-                    val forwardsVector = calculateViewVector(entity.xRot, entity.yBodyRot).horizontal().normalize()
-                    val sidewaysVector = forwardsVector.cross(Vec3(0.0, 1.0, 0.0))
-                    forwardsVector.scale(forwards)
-                        .add(sidewaysVector.scale(sideways))
-                        .add(0.0, height, 0.0)
-                },
-                count = 1,
-                dist = { Vec3.ZERO },
-                speed = 1.0,
-            ),
-            delay = 18,
-        )
-
         private val BEAR_SWIPE_RIGHT_AREA = BoxDamageArea(3.25, 1.6, 1.75, -0.1, 0.35, 0.75)
         private val BEAR_SWIPE_RIGHT_ATTACK_DAMAGE = AreaAttackDamage(0.75F, 1.0, BEAR_SWIPE_RIGHT_AREA)
         private val BEAR_SWIPE_RIGHT_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.bear_swipe_right")
@@ -301,8 +264,8 @@ class BeastweaverEntity(
 
                     *BEAR_SWIPE_SOUND_DATA.toTypedArray(),
 
-                    getBearSwipeParticleData(1.5, 0.65, 0.5, 1.5),
-                    getBearSwipeParticleData(1.45, 0.6, 0.65, 1.35),
+                    DirectionalSweepParticleEffect.getParticleData(1.5, 0.65, 0.5, 1.5),
+                    DirectionalSweepParticleEffect.getParticleData(1.45, 0.6, 0.65, 1.35),
                 ),
                 attackSpeed = { mob -> getLowHealthBasedValue(mob, maxAdded = 0.45) },
             )
@@ -324,8 +287,8 @@ class BeastweaverEntity(
 
                     *BEAR_SWIPE_SOUND_DATA.toTypedArray(),
 
-                    getBearSwipeParticleData(1.5, -0.65, 0.5, 1.5),
-                    getBearSwipeParticleData(1.45, -0.6, 0.65, 1.35),
+                    DirectionalSweepParticleEffect.getParticleData(1.5, -0.65, 0.5, 1.5),
+                    DirectionalSweepParticleEffect.getParticleData(1.45, -0.6, 0.65, 1.35),
                 ),
                 attackSpeed = { mob -> getLowHealthBasedValue(mob, maxAdded = 0.45) },
             )

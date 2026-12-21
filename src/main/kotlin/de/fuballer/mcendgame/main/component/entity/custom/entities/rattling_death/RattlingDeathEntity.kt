@@ -20,11 +20,13 @@ import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedAtt
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedDamageData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.DelayedSoundData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.RangeDefinedSoundData
+import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.SoundData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.DistanceTriggerCondition
 import de.fuballer.mcendgame.main.component.entity.custom.goals.*
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.BlockAbleMovementMob
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.CustomAttacksMob
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.DisableAbleGoalsMob
+import de.fuballer.mcendgame.main.component.particle.DirectionalSweepParticleEffect
 import de.fuballer.mcendgame.main.util.random.RandomOption
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
@@ -74,7 +76,7 @@ class RattlingDeathEntity(
         private const val ATTACK_ANIM_CONTROLLER_ID = "Attack"
 
         private val HIT_RIGHT_AREA = BoxDamageArea(3.5, 2.0, 1.75, -0.1, 0.35, 0.5)
-        private val HIT_RIGHT_ATTACK_DAMAGE = AreaAttackDamage(1.0F, 1.0, HIT_RIGHT_AREA)
+        private val HIT_RIGHT_ATTACK_DAMAGE = AreaAttackDamage(0.8F, 1.0, HIT_RIGHT_AREA)
         private val HIT_RIGHT_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.hit_right")
         private const val HIT_RIGHT_ID = "Hit Right"
         private val HIT_RIGHT_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, HIT_RIGHT_ID)
@@ -87,11 +89,14 @@ class RattlingDeathEntity(
                 DistanceTriggerCondition(3.0, affectedByScale = true),
                 data = listOf(
                     DelayedDamageData(HIT_RIGHT_ATTACK_DAMAGE, 11),
+
+                    DirectionalSweepParticleEffect.getParticleData(1.4, 0.65, 0.5, 1.5),
+                    DirectionalSweepParticleEffect.getParticleData(1.35, 0.6, 0.65, 1.35),
                 ),
             )
 
         private val HIT_LEFT_AREA = BoxDamageArea(3.5, 2.0, 1.75, -0.1, -0.35, 0.5)
-        private val HIT_LEFT_ATTACK_DAMAGE = AreaAttackDamage(1.0F, 1.0, HIT_LEFT_AREA)
+        private val HIT_LEFT_ATTACK_DAMAGE = AreaAttackDamage(0.8F, 1.0, HIT_LEFT_AREA)
         private val HIT_LEFT_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.hit_left")
         private const val HIT_LEFT_ID = "Hit Left"
         private val HIT_LEFT_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, HIT_LEFT_ID)
@@ -104,6 +109,9 @@ class RattlingDeathEntity(
                 DistanceTriggerCondition(3.0, affectedByScale = true),
                 data = listOf(
                     DelayedDamageData(HIT_LEFT_ATTACK_DAMAGE, 11),
+
+                    DirectionalSweepParticleEffect.getParticleData(1.4, -0.65, 0.5, 1.5),
+                    DirectionalSweepParticleEffect.getParticleData(1.35, -0.6, 0.65, 1.35),
                 ),
             )
 
@@ -136,10 +144,69 @@ class RattlingDeathEntity(
                 ),
             )
 
+        private val TAIL_SWEEP_SOUND_DATA = listOf(
+            DelayedSoundData(
+                SoundData(
+                    SoundEvents.PLAYER_ATTACK_SWEEP,
+                    { Random.nextDouble(0.9, 1.1).toFloat() },
+                    { Random.nextDouble(0.6, 0.7).toFloat() },
+                    SoundSource.HOSTILE,
+                ),
+                11,
+            ),
+            DelayedSoundData(
+                SoundData(
+                    SoundEvents.WITHER_SKELETON_HURT,
+                    { Random.nextDouble(0.7, 0.8).toFloat() },
+                    { Random.nextDouble(0.9, 1.1).toFloat() },
+                    SoundSource.HOSTILE,
+                ),
+                12,
+            ),
+        )
+
+        private val TAIL_SWEEP_LEFT_AREA = BoxDamageArea(5.0, 3.0, 0.5, 0.2, 0.0, 0.4)
+        private val TAIL_SWEEP_LEFT_ATTACK_DAMAGE = AreaAttackDamage(1.0F, 2.5, TAIL_SWEEP_LEFT_AREA)
+        private val TAIL_SWEEP_LEFT_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.tail_sweep_left")
+        private const val TAIL_SWEEP_LEFT_ID = "Tail Sweep Left"
+        private val TAIL_SWEEP_LEFT_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, TAIL_SWEEP_LEFT_ID)
+        private val TAIL_SWEEP_LEFT_ATTACK =
+            Attack<RattlingDeathEntity>(
+                TAIL_SWEEP_LEFT_ID,
+                TAIL_SWEEP_LEFT_ANIM_DATA,
+                20,
+                40,
+                DistanceTriggerCondition(3.0, affectedByScale = true),
+                data = listOf(
+                    DelayedDamageData(TAIL_SWEEP_LEFT_ATTACK_DAMAGE, 12),
+                    *TAIL_SWEEP_SOUND_DATA.toTypedArray(),
+                ),
+            )
+
+        private val TAIL_SWEEP_RIGHT_AREA = BoxDamageArea(5.0, 3.0, 0.5, 0.2, 0.0, 0.4)
+        private val TAIL_SWEEP_RIGHT_ATTACK_DAMAGE = AreaAttackDamage(1.0F, 2.5, TAIL_SWEEP_RIGHT_AREA)
+        private val TAIL_SWEEP_RIGHT_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.tail_sweep_right")
+        private const val TAIL_SWEEP_RIGHT_ID = "Tail Sweep Right"
+        private val TAIL_SWEEP_RIGHT_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, TAIL_SWEEP_RIGHT_ID)
+        private val TAIL_SWEEP_RIGHT_ATTACK =
+            Attack<RattlingDeathEntity>(
+                TAIL_SWEEP_RIGHT_ID,
+                TAIL_SWEEP_RIGHT_ANIM_DATA,
+                20,
+                40,
+                DistanceTriggerCondition(3.0, affectedByScale = true),
+                data = listOf(
+                    DelayedDamageData(TAIL_SWEEP_RIGHT_ATTACK_DAMAGE, 12),
+                    *TAIL_SWEEP_SOUND_DATA.toTypedArray(),
+                ),
+            )
+
         private val ATTACKS: List<RandomOption<out Attack<RattlingDeathEntity>>> = listOf(
-            RandomOption(1, HIT_RIGHT_ATTACK),
-            RandomOption(1, HIT_LEFT_ATTACK),
+            RandomOption(4, HIT_RIGHT_ATTACK),
+            RandomOption(4, HIT_LEFT_ATTACK),
             RandomOption(1, SPIT_ATTACK),
+            RandomOption(1, TAIL_SWEEP_LEFT_ATTACK),
+            RandomOption(1, TAIL_SWEEP_RIGHT_ATTACK),
         )
 
         fun createAttributes(): AttributeSupplier.Builder {
@@ -190,6 +257,8 @@ class RattlingDeathEntity(
             .triggerableAnim(HIT_RIGHT_ID, HIT_RIGHT_ANIM)
             .triggerableAnim(HIT_LEFT_ID, HIT_LEFT_ANIM)
             .triggerableAnim(SPIT_ID, SPIT_ANIM)
+            .triggerableAnim(TAIL_SWEEP_LEFT_ID, TAIL_SWEEP_LEFT_ANIM)
+            .triggerableAnim(TAIL_SWEEP_RIGHT_ID, TAIL_SWEEP_RIGHT_ANIM)
             .additiveAnimations()
 
     override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {
@@ -247,9 +316,9 @@ class RattlingDeathEntity(
         tickAttacks(level, this)
     }
 
-    override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.SKELETON_HURT
+    override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.SPIDER_HURT
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.SKELETON_DEATH
+    override fun getDeathSound(): SoundEvent = SoundEvents.SPIDER_DEATH
 
     override fun setAttackAnimationSpeed(attackSpeed: Float) {
         entityData.set(ATTACK_ANIMATION_SPEED, attackSpeed)
