@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.phys.Vec3
 
 class SummonScatteredPerTargetData(
     factory: (ServerLevel, LivingEntity, LivingEntity) -> Entity,
@@ -12,6 +13,7 @@ class SummonScatteredPerTargetData(
     private val getCountPerTarget: (Int) -> Int,
     private val spawnPositionsSearchSteps: Int,
     maxSpawnDistanceToTarget: Double,
+    private val spawnPosOffset: Vec3 = Vec3(0.5, 0.0, 0.5),
 ) : SummonData(factory) {
     private val maxSpawnDistanceToTargetSqr = maxSpawnDistanceToTarget * maxSpawnDistanceToTarget
 
@@ -35,7 +37,7 @@ class SummonScatteredPerTargetData(
 
             chosenPositions.forEach { pos ->
                 val summon = factory(level, summoner, it)
-                summon.setPos(pos.x + 0.5, pos.y.toDouble(), pos.z + 0.5)
+                summon.setPos(pos.x + spawnPosOffset.x, pos.y + spawnPosOffset.y, pos.z + spawnPosOffset.z)
                 level.addFreshEntity(summon)
             }
         }

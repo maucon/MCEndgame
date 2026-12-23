@@ -42,6 +42,7 @@
     "enemy.LivingEntityLootGoblinMixin",
     "enemy.boss.MobDungeonBossMixin",
     "entity.EntityForcedGlowColorMixin",
+    "entity.EntityShouldNotBeSavedMixin",
     "entity.EntityVisualFireMixin",
     "event.LivingEntityEventsMixin",
     "filter.ItemEntityFilterMixin",

@@ -81,6 +81,16 @@ object EntityMixinExtension {
         return bossAccessor.`mcendgame$isDungeonBoss`()
     }
 
+    fun LivingEntity.setShouldNotBeSaved(shouldNotBeSaved: Boolean) {
+        val accessor = this as EntityShouldNotBeSavedAccessor
+        accessor.`mcendgame$setShouldNotBeSaved`(shouldNotBeSaved)
+    }
+
+    fun LivingEntity.shouldNotBeSaved(): Boolean {
+        val accessor = this as EntityShouldNotBeSavedAccessor
+        return accessor.`mcendgame$shouldNotBeSaved`()
+    }
+
     fun LivingEntity.setCompanion() {
         val accessor = this as LivingEntityCompanionAccessor
         accessor.`mcendgame$setCompanion`()

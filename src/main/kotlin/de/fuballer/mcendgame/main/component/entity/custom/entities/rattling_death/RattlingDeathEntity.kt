@@ -9,25 +9,42 @@ import com.geckolib.animation.RawAnimation
 import com.geckolib.animation.`object`.PlayState
 import com.geckolib.constant.DefaultAnimations
 import com.geckolib.util.GeckoLibUtil
+import de.fuballer.mcendgame.main.component.custom_attribute.CustomAttributesExtensions.addCustomAttribute
+import de.fuballer.mcendgame.main.component.custom_attribute.data.CustomAttribute
+import de.fuballer.mcendgame.main.component.custom_attribute.data.DoubleBounds
+import de.fuballer.mcendgame.main.component.custom_attribute.data.DoubleRoll
 import de.fuballer.mcendgame.main.component.custom_attribute.effects.projectile.AdditionalProjectilesUtil
+import de.fuballer.mcendgame.main.component.custom_attribute.types.CustomAttributeTypes
 import de.fuballer.mcendgame.main.component.entity.custom.attack.Attack
 import de.fuballer.mcendgame.main.component.entity.custom.attack.AttackPose
 import de.fuballer.mcendgame.main.component.entity.custom.attack.damage.AreaAttackDamage
 import de.fuballer.mcendgame.main.component.entity.custom.attack.damage.damage_area.BoxDamageArea
-import de.fuballer.mcendgame.main.component.entity.custom.attack.data.AttackAnimationData
-import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedAttackData
-import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedAttackDataInstance
-import de.fuballer.mcendgame.main.component.entity.custom.attack.data.DelayedDamageData
+import de.fuballer.mcendgame.main.component.entity.custom.attack.damage.damage_area.SphereDamageArea
+import de.fuballer.mcendgame.main.component.entity.custom.attack.data.*
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.DelayedSoundData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.RangeDefinedSoundData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.SoundData
+import de.fuballer.mcendgame.main.component.entity.custom.attack.data.summon.DelayedDurationSummonData
+import de.fuballer.mcendgame.main.component.entity.custom.attack.data.summon.DurationSummonData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.DistanceTriggerCondition
+import de.fuballer.mcendgame.main.component.entity.custom.attack.util.SummonUtil
 import de.fuballer.mcendgame.main.component.entity.custom.goals.*
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.BlockAbleMovementMob
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.CustomAttacksMob
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.DisableAbleGoalsMob
+import de.fuballer.mcendgame.main.component.entity.types.MeleeSkeletonStats
 import de.fuballer.mcendgame.main.component.particle.DirectionalSweepParticleEffect
+import de.fuballer.mcendgame.main.util.BlockPosUtil
+import de.fuballer.mcendgame.main.util.extension.EntityExtension.setAndSyncVelocity
+import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isDungeonEnemy
+import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setDungeonEnemy
+import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setShouldNotBeSaved
+import de.fuballer.mcendgame.main.util.minecraft.EntityUtil
+import de.fuballer.mcendgame.main.util.minecraft.IdentifierUtil
 import de.fuballer.mcendgame.main.util.random.RandomOption
+import net.minecraft.core.BlockPos
+import net.minecraft.core.particles.BlockParticleOption
+import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -36,16 +53,15 @@ import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.damagesource.DamageSource
-import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.Mob
-import net.minecraft.world.entity.PathfinderMob
+import net.minecraft.world.entity.*
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.FloatGoal
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.monster.Enemy
+import net.minecraft.world.entity.monster.skeleton.Skeleton
 import net.minecraft.world.entity.npc.villager.Villager
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.projectile.Projectile
@@ -201,6 +217,20 @@ class RattlingDeathEntity(
                 ),
             )
 
+        private const val SKELETON_SUMMON_DIG_EFFECT_DURATION = 40
+        private val SKELETON_EXPLODE_AREA = SphereDamageArea(5.0)
+        private val SKELETON_EXPLODE_ATTACK_DAMAGE = AreaAttackDamage(
+            1.0F,
+            1.0,
+            SKELETON_EXPLODE_AREA,
+            blockable = false,
+            distanceDamageFactor = { distPerc, damage ->
+                val t = ((distPerc - 0.3F) / 0.7F).coerceIn(0.0F, 1.0F)
+                damage * (1F - t * 0.75F)
+            }
+        )
+        private val SKELETON_SUMMON_MOVEMENT_SPEED_IDENTIFIER = IdentifierUtil.default("rattling_death_skeleton_summon_movement_speed")
+        private val SKELETON_SUMMON_MAX_HEALTH_IDENTIFIER = IdentifierUtil.default("rattling_death_skeleton_summon_max_health")
         private val ULTIMATE_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.ultimate")
         private const val ULTIMATE_ID = "Ultimate"
         private val ULTIMATE_ANIM_DATA = AttackAnimationData(AttackPose.DEFAULT, AttackPose.DEFAULT, ATTACK_ANIM_CONTROLLER_ID, ULTIMATE_ID)
@@ -208,12 +238,84 @@ class RattlingDeathEntity(
             Attack<RattlingDeathEntity>(
                 ULTIMATE_ID,
                 ULTIMATE_ANIM_DATA,
-                72,
+                82,
                 500,
                 DistanceTriggerCondition(10.0, affectedByScale = true),
                 data = listOf(
+                    DelayedSoundData(
+                        RangeDefinedSoundData(
+                            SoundEvents.EVOKER_PREPARE_SUMMON,
+                            { Random.nextDouble(1.0, 1.1).toFloat() },
+                            { Random.nextDouble(0.9, 1.0).toFloat() },
+                            SoundSource.HOSTILE,
+                            range = 48.0,
+                        ),
+                        5,
+                    ),
+                    DelayedDurationSummonData(
+                        durationStart = 5,
+                        durationEnd = 32,
+                        DurationSummonData(
+                            factory = { level, summoner ->
+                                val skeleton = Skeleton(EntityTypes.SKELETON, level)
+                                EntityUtil.setStats(skeleton, MeleeSkeletonStats)
+
+                                if (summoner.isDungeonEnemy()) skeleton.setDungeonEnemy()
+                                skeleton.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE, roll = DoubleRoll(DoubleBounds(-0.4))))
+
+                                val speedModifier = AttributeModifier(SKELETON_SUMMON_MOVEMENT_SPEED_IDENTIFIER, 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                                skeleton.attributes.getInstance(Attributes.MOVEMENT_SPEED)?.also { it.addPermanentModifier(speedModifier) }
+
+                                val maxHealthModifier = AttributeModifier(SKELETON_SUMMON_MAX_HEALTH_IDENTIFIER, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                                skeleton.attributes.getInstance(Attributes.MAX_HEALTH)?.also { it.addPermanentModifier(maxHealthModifier) }
+
+                                (summoner as? RattlingDeathEntity)?.addSkeletonSummon(skeleton)
+                                skeleton.setShouldNotBeSaved(true)
+                                skeleton.isPermanentlyInvulnerable = true
+                                skeleton.noPhysics = true
+                                skeleton.isNoGravity = true
+                                skeleton.setAndSyncVelocity(Vec3(0.0, Random.nextDouble(0.1, 0.125), 0.0))
+
+                                skeleton
+                            },
+                            getTargets = SummonUtil::getSummonTargets,
+                            getCount = { targetCount -> 2 + targetCount * 3 },
+                            spawnPositionsSearchSteps = 8,
+                            minDistanceBetweenSummons = 3.0,
+                            validSpawnPosition = { level, blockPos ->
+                                (1..2).none {
+                                    val pos = blockPos.above(it)
+                                    val state = level.getBlockState(pos)
+                                    !state.getCollisionShape(level, pos).isEmpty
+                                }
+                            },
+                            spawnPosOffset = Vec3(0.5, -2.0, 0.5),
+                        ),
+                    ),
+                    DelayedDurationTransformData(5, 62) { level, entity, _, age, _ ->
+                        (entity as? RattlingDeathEntity)?.tickSummonSkeletons(level, age)
+                    },
+                    object : DelayedAttackData(62) {
+                        override fun apply(level: ServerLevel, entity: Mob, target: LivingEntity?) {
+                            (entity as? RattlingDeathEntity)?.freeSkeletons()
+                        }
+                    },
+                    object : DelayedAttackData(64) {
+                        override fun apply(level: ServerLevel, entity: Mob, target: LivingEntity?) {
+                            (entity as? RattlingDeathEntity)?.explodeSkeletons(level)
+                        }
+                    },
+                    DelayedSoundData(
+                        SoundData(
+                            SoundEvents.PLAYER_ATTACK_SWEEP,
+                            { Random.nextDouble(0.8, 1.0).toFloat() },
+                            { Random.nextDouble(0.8, 0.9).toFloat() },
+                            SoundSource.HOSTILE,
+                        ),
+                        62,
+                    ),
                 ),
-                blockMovementDuration = 70,
+                blockMovementDuration = 80,
             )
 
         private val ATTACKS: List<RandomOption<out Attack<RattlingDeathEntity>>> = listOf(
@@ -222,7 +324,7 @@ class RattlingDeathEntity(
             RandomOption(1, SPIT_ATTACK),
             RandomOption(1, TAIL_SWEEP_LEFT_ATTACK),
             RandomOption(1, TAIL_SWEEP_RIGHT_ATTACK),
-            RandomOption(1, ULTIMATE_ATTACK),
+            RandomOption(100, ULTIMATE_ATTACK),
         )
 
         fun createAttributes(): AttributeSupplier.Builder {
@@ -242,6 +344,8 @@ class RattlingDeathEntity(
 
         private val ATTACK_ANIMATION_SPEED: EntityDataAccessor<Float> = SynchedEntityData.defineId(RattlingDeathEntity::class.java, EntityDataSerializers.FLOAT)
     }
+
+    val summonSkeletons: MutableList<Skeleton> = mutableListOf()
 
     override var blockAbleMovementEntity = this
     override var blockedMovementTicks = 0
@@ -331,6 +435,69 @@ class RattlingDeathEntity(
         if (isDeadOrDying) return
         tickBlockedMovement()
         tickAttacks(level, this)
+    }
+
+    fun addSkeletonSummon(summon: Skeleton) {
+        summonSkeletons.add(summon)
+    }
+
+    fun tickSummonSkeletons(
+        level: ServerLevel,
+        age: Int,
+    ) {
+        val animationLiftProgress = (age / 50.0).coerceIn(0.0, 1.0)
+        val yOffset = 1.75 + 1.75 * animationLiftProgress
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL, x, y + yOffset, z, 2, 0.2, 0.4, 0.2, 0.5 * animationLiftProgress)
+        level.sendParticles(ParticleTypes.SMOKE, x, y + yOffset, z, 2, 0.2, 0.4, 0.2, 0.15 * animationLiftProgress)
+
+        summonSkeletons.forEach { skeleton ->
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, skeleton.x, skeleton.y + 1.25, skeleton.z, 1, 0.2, 0.4, 0.2, 0.05)
+            level.sendParticles(ParticleTypes.SMOKE, skeleton.x, skeleton.y + 1.25, skeleton.z, 1, 0.2, 0.4, 0.2, 0.1)
+
+            if (age < SKELETON_SUMMON_DIG_EFFECT_DURATION) playBlockDigEffects(level, age % 4 == 0, skeleton)
+            if (age == SKELETON_SUMMON_DIG_EFFECT_DURATION)
+                level.playSound(null, skeleton, SoundEvents.CREEPER_PRIMED, SoundSource.HOSTILE, Random.nextDouble(0.9, 1.1).toFloat(), Random.nextDouble(0.8, 1.0).toFloat())
+
+            if (Random.nextDouble() > 0.1) return@forEach
+            level.playSound(null, skeleton, SoundEvents.SKELETON_AMBIENT, SoundSource.HOSTILE, Random.nextDouble(0.8, 1.1).toFloat(), Random.nextDouble(0.8, 1.0).toFloat())
+        }
+    }
+
+    private fun playBlockDigEffects(
+        level: ServerLevel,
+        sound: Boolean,
+        skeleton: Skeleton,
+    ) {
+        val skeletonPos = skeleton.position()
+        val groundY = BlockPosUtil.getGroundY(level, skeletonPos.add(0.0, 2.0, 0.0)) ?: skeletonPos.y
+        val blockPos = BlockPos.containing(skeletonPos.x, groundY - 0.1, skeletonPos.z)
+        val state = level.getBlockState(blockPos)
+
+        level.sendParticles(BlockParticleOption(ParticleTypes.BLOCK, state), skeletonPos.x, groundY + 0.1, skeletonPos.z, 2, 0.0, 0.1, 0.0, 1.0)
+
+        if (!sound) return
+        state.getSounds(level).hitSound().ifPresent { sound ->
+            level.playSound(null, skeletonPos.x, groundY, skeletonPos.z, sound.value(), SoundSource.BLOCKS, 0.85F, 0.9F + 0.2F * random.nextFloat())
+        }
+    }
+
+    fun freeSkeletons() {
+        summonSkeletons.forEach { skeleton ->
+            skeleton.isPermanentlyInvulnerable = false
+            skeleton.noPhysics = false
+            skeleton.isNoGravity = false
+        }
+    }
+
+    fun explodeSkeletons(level: ServerLevel) {
+        summonSkeletons.forEach { skeleton ->
+            level.playSound(null, skeleton, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, Random.nextDouble(0.9, 1.2).toFloat(), Random.nextDouble(0.8, 1.0).toFloat())
+            level.sendParticles(ParticleTypes.EXPLOSION, skeleton.x, skeleton.y, skeleton.z, 10, 2.5, 2.5, 2.5, 1.0)
+
+            SKELETON_EXPLODE_ATTACK_DAMAGE.applyAtEntity(level, this, skeleton)
+        }
+
+        summonSkeletons.clear()
     }
 
     override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.SPIDER_HURT

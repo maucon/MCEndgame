@@ -33,6 +33,7 @@ import de.fuballer.mcendgame.main.component.entity.custom.attack.debris_explosio
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.*
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.can_not_reach_target.CanNotReachTargetTriggerCondition
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.can_not_reach_target.CanNotReachTargetTriggerConditionInterface
+import de.fuballer.mcendgame.main.component.entity.custom.attack.util.SummonUtil
 import de.fuballer.mcendgame.main.component.entity.custom.entities.beastweaver.beastweaver_vine.BeastweaverVineEntity
 import de.fuballer.mcendgame.main.component.entity.custom.entities.beastweaver.beastweaver_wolf.BeastweaverWolfEntity
 import de.fuballer.mcendgame.main.component.entity.custom.goals.*
@@ -46,12 +47,10 @@ import de.fuballer.mcendgame.main.component.particle.DirectionalSweepParticleEff
 import de.fuballer.mcendgame.main.component.sound.CustomSoundEvents
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.getDistanceToGround
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.getHealthPercentage
-import de.fuballer.mcendgame.main.util.extension.EntityExtension.isEnemy
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.isFacingTowards
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.rotateToEntity
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.setAndSyncVelocity
 import de.fuballer.mcendgame.main.util.extension.Vec3Extension.getYaw
-import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isCompanion
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.isDungeonEnemy
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setCompanion
 import de.fuballer.mcendgame.main.util.extension.mixin.EntityMixinExtension.setDungeonEnemy
@@ -83,7 +82,6 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation
 import net.minecraft.world.entity.ai.navigation.PathNavigation
-import net.minecraft.world.entity.ai.targeting.TargetingConditions
 import net.minecraft.world.entity.monster.Enemy
 import net.minecraft.world.entity.npc.villager.Villager
 import net.minecraft.world.entity.player.Player
@@ -560,19 +558,6 @@ class BeastweaverEntity(
                 blockMovementDuration = 40,
             )
 
-        private val GET_SUMMON_TARGETS: (ServerLevel, LivingEntity, LivingEntity?) -> List<LivingEntity> = { level, summoner, target ->
-            val targets = if (target == null) mutableSetOf() else mutableSetOf(target)
-            targets.addAll(
-                level.getNearbyEntities(
-                    LivingEntity::class.java,
-                    TargetingConditions.forCombat().selector { entity, _ -> entity.isEnemy(summoner) && !entity.isCompanion() },
-                    summoner,
-                    summoner.boundingBox.inflate(30.0, 10.0, 30.0),
-                )
-            )
-            targets.toList()
-        }
-
         private val WOLF_SUMMON_MOVEMENT_SPEED_IDENTIFIER = IdentifierUtil.default("beastweaver_wolf_summon_movement_speed")
         private val WOLF_SUMMON_MAX_HEALTH_IDENTIFIER = IdentifierUtil.default("beastweaver_wolf_summon_max_health")
         private val WOLF_SUMMON_ANIM: RawAnimation = RawAnimation.begin().thenPlay("attack.wolf_summon")
@@ -586,7 +571,7 @@ class BeastweaverEntity(
                 cooldown = { mob -> 900 + (300 * mob.getHealthPercentage()).toInt() },
                 CompanionLimitTriggerCondition(
                     companionLimit = { targetCount -> targetCount * 1 },
-                    getTargetCount = { level, summoner, target -> GET_SUMMON_TARGETS(level, summoner, target).count() },
+                    getTargetCount = { level, summoner, target -> SummonUtil.getSummonTargets(level, summoner, target).count() },
                     searchRange = 50.0,
                     filter = { entity -> entity is BeastweaverWolfEntity }
                 ),
@@ -616,7 +601,7 @@ class BeastweaverEntity(
                                 wolf.target = target
                                 wolf
                             },
-                            getTargets = GET_SUMMON_TARGETS,
+                            getTargets = SummonUtil::getSummonTargets,
                             getCountPerTarget = { targetCount -> if (targetCount <= 3) 3 else 2 },
                             spawnPositionsSearchSteps = 15,
                             maxSpawnDistanceToTarget = 25.0,
@@ -693,7 +678,7 @@ class BeastweaverEntity(
                         durationEnd = 40,
                         DurationSummonData(
                             factory = VINE_FACTORY,
-                            getTargets = GET_SUMMON_TARGETS,
+                            getTargets = SummonUtil::getSummonTargets,
                             getCount = { targetCount -> 15 + targetCount * 8 },
                             spawnPositionsSearchSteps = 48,
                             minDistanceBetweenSummons = 5.0,

@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.phys.Vec3
 import kotlin.random.Random
 
 data class DurationSummonData(
@@ -14,6 +15,7 @@ data class DurationSummonData(
     private val spawnPositionsSearchSteps: Int,
     private val minDistanceBetweenSummons: Double = 1.0,
     private val validSpawnPosition: (ServerLevel, BlockPos) -> Boolean = { _, _ -> true },
+    private val spawnPosOffset: Vec3 = Vec3(0.5, 0.0, 0.5),
 ) {
     private val minDistanceBetweenSummonsSquared = minDistanceBetweenSummons * minDistanceBetweenSummons
 
@@ -23,7 +25,7 @@ data class DurationSummonData(
         pos: BlockPos,
     ) {
         val summon = factory(level, summoner)
-        summon.setPos(pos.x + 0.5, pos.y.toDouble(), pos.z + 0.5)
+        summon.setPos(pos.x + spawnPosOffset.x, pos.y + spawnPosOffset.y, pos.z + spawnPosOffset.z)
         level.addFreshEntity(summon)
     }
 
