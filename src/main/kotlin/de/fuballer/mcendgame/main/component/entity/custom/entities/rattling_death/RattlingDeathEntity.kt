@@ -27,6 +27,8 @@ import de.fuballer.mcendgame.main.component.entity.custom.attack.data.sound.Soun
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.summon.DelayedDurationSummonData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.data.summon.DurationSummonData
 import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.DistanceTriggerCondition
+import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.HealthTriggerCondition
+import de.fuballer.mcendgame.main.component.entity.custom.attack.trigger_condition.TriggerConditionGroup
 import de.fuballer.mcendgame.main.component.entity.custom.attack.util.SummonUtil
 import de.fuballer.mcendgame.main.component.entity.custom.goals.*
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.BlockAbleMovementMob
@@ -67,6 +69,8 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
@@ -240,7 +244,13 @@ class RattlingDeathEntity(
                 ULTIMATE_ANIM_DATA,
                 82,
                 500,
-                DistanceTriggerCondition(10.0, affectedByScale = true),
+                TriggerConditionGroup(
+                    TriggerConditionGroup.TriggerConditionJoinType.AND,
+                    listOf(
+                        DistanceTriggerCondition(10.0, affectedByScale = true),
+                        HealthTriggerCondition(0.0, 0.5),
+                    )
+                ),
                 data = listOf(
                     DelayedSoundData(
                         RangeDefinedSoundData(
@@ -324,7 +334,7 @@ class RattlingDeathEntity(
             RandomOption(1, SPIT_ATTACK),
             RandomOption(1, TAIL_SWEEP_LEFT_ATTACK),
             RandomOption(1, TAIL_SWEEP_RIGHT_ATTACK),
-            RandomOption(100, ULTIMATE_ATTACK),
+            RandomOption(1, ULTIMATE_ATTACK),
         )
 
         fun createAttributes(): AttributeSupplier.Builder {
@@ -503,6 +513,18 @@ class RattlingDeathEntity(
     override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.SPIDER_HURT
 
     override fun getDeathSound(): SoundEvent = SoundEvents.SPIDER_DEATH
+
+    override fun playStepSound(
+        pos: BlockPos,
+        state: BlockState
+    ) {
+        if (!state.fluidState.isEmpty) return
+
+        val blockState = level().getBlockState(pos.above())
+        val blockSoundSet = if (blockState.`is`(Blocks.SNOW)) blockState.getSounds(level()) else state.getSounds(level())
+
+        playSound(SoundEvents.SKELETON_STEP, blockSoundSet.volume() * 0.15f, blockSoundSet.pitch())
+    }
 
     override fun setAttackAnimationSpeed(attackSpeed: Float) {
         entityData.set(ATTACK_ANIMATION_SPEED, attackSpeed)

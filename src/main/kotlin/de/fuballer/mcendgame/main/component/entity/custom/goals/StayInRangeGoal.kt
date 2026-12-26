@@ -8,11 +8,13 @@ import net.minecraft.world.level.pathfinder.Path
 import net.minecraft.world.phys.Vec3
 import java.util.*
 import kotlin.math.max
+import kotlin.math.pow
 
 class StayInRangeGoal(
     private val entity: Mob,
     private val moveSpeedFactor: Double,
     maxDistance: Double,
+    private val affectedByScale: Boolean = true,
 ) : DisableAbleGoal() {
     private var squaredMaxDistance = maxDistance * maxDistance
     private var path: Path? = null
@@ -31,7 +33,7 @@ class StayInRangeGoal(
         if (!target.isAlive) return false
 
         path = entity.navigation.createPath(target, 0)
-        return path != null || entity.distanceToSqr(target) < squaredMaxDistance
+        return path != null || entity.distanceToSqr(target) < getScaledMaxDistanceSquared()
     }
 
     override fun canContinueToUse(): Boolean {
@@ -71,7 +73,7 @@ class StayInRangeGoal(
         updateCountdownTicks = max(updateCountdownTicks - 1, 0)
 
         val squaredDistance = entity.distanceToSqr(target)
-        if (squaredDistance < squaredMaxDistance) {
+        if (squaredDistance < getScaledMaxDistanceSquared()) {
             entity.navigation.stop()
         }
 
@@ -85,7 +87,7 @@ class StayInRangeGoal(
 
         updateCountdownTicks += (squaredDistance / 20).toInt()
 
-        if (!entity.navigation.moveTo(target, moveSpeedFactor)) {
+        if (!entity.navigation.moveTo(target, 0, moveSpeedFactor)) {
             updateCountdownTicks += 15
         }
 
@@ -98,7 +100,7 @@ class StayInRangeGoal(
         if (updateCountdownTicks > 0) return false
 
         if (targetX == 0.0 && targetY == 0.0 && targetZ == 0.0) return true
-        val isInRange = entity.distanceToSqr(target) < squaredMaxDistance
+        val isInRange = entity.distanceToSqr(target) < getScaledMaxDistanceSquared()
         if (target.position().distanceToSqr(Vec3(targetX, targetY, targetZ)) > 1 && !isInRange) return true
         if (entity.navigation.isDone && !isInRange) return true
 
@@ -108,4 +110,6 @@ class StayInRangeGoal(
     fun setMaxDistance(maxDistance: Double) {
         squaredMaxDistance = maxDistance * maxDistance
     }
+
+    private fun getScaledMaxDistanceSquared() = if (!affectedByScale) squaredMaxDistance else squaredMaxDistance * entity.getScale().toDouble().pow(2)
 }

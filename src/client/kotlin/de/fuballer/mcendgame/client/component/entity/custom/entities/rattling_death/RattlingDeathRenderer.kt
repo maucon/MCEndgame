@@ -31,4 +31,6 @@ class RattlingDeathRenderer<R>(
             it.rotY += -yaw * PI.toFloat() / 180F
         }
     }
+
+    override fun affectedByCulling(entity: RattlingDeathEntity) = false
 }
