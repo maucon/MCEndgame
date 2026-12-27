@@ -20,5 +20,9 @@ class CustomEntityTagProvider(
 
         builder(EntityTypeTags.SKELETONS)
             .add(CustomEntityIds.SKELETON_MAGE)
+            .add(CustomEntityIds.RATTLING_DEATH)
+
+        builder(EntityTypeTags.IMMUNE_TO_WITHER)
+            .add(CustomEntityIds.RATTLING_DEATH)
     }
 }

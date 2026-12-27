@@ -26,6 +26,7 @@ import de.fuballer.mcendgame.main.component.portal.PortalEntity
 import de.fuballer.mcendgame.main.component.portal.PortalSettings
 import de.fuballer.mcendgame.main.util.minecraft.RegistryUtil
 import de.maucon.mauconframework.di.annotation.Injectable
+import net.minecraft.tags.BlockTags
 import net.minecraft.world.entity.Avatar
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
@@ -206,6 +207,8 @@ object CustomEntities {
         CustomEntityIds.RATTLING_DEATH_SPIT,
         EntityType.Builder.of(::RattlingDeathSpitEntity, MobCategory.MISC)
             .noLootTable()
+            .fireImmune()
+            .immuneTo(BlockTags.WITHER_SKELETON_IMMUNE_TO)
             .sized(0.25f, 0.25f)
             .clientTrackingRange(4)
             .updateInterval(10)

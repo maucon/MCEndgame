@@ -34,7 +34,7 @@ import de.fuballer.mcendgame.main.component.entity.custom.goals.*
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.BlockAbleMovementMob
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.CustomAttacksMob
 import de.fuballer.mcendgame.main.component.entity.custom.interfaces.DisableAbleGoalsMob
-import de.fuballer.mcendgame.main.component.entity.types.MeleeSkeletonStats
+import de.fuballer.mcendgame.main.component.entity.types.WitherSkeletonStats
 import de.fuballer.mcendgame.main.component.particle.DirectionalSweepParticleEffect
 import de.fuballer.mcendgame.main.util.BlockPosUtil
 import de.fuballer.mcendgame.main.util.extension.EntityExtension.setAndSyncVelocity
@@ -63,7 +63,7 @@ import net.minecraft.world.entity.ai.goal.FloatGoal
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.monster.Enemy
-import net.minecraft.world.entity.monster.skeleton.Skeleton
+import net.minecraft.world.entity.monster.skeleton.WitherSkeleton
 import net.minecraft.world.entity.npc.villager.Villager
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.projectile.Projectile
@@ -267,8 +267,8 @@ class RattlingDeathEntity(
                         durationEnd = 32,
                         DurationSummonData(
                             factory = { level, summoner ->
-                                val skeleton = Skeleton(EntityTypes.SKELETON, level)
-                                EntityUtil.setStats(skeleton, MeleeSkeletonStats)
+                                val skeleton = WitherSkeleton(EntityTypes.WITHER_SKELETON, level)
+                                EntityUtil.setStats(skeleton, WitherSkeletonStats)
 
                                 if (summoner.isDungeonEnemy()) skeleton.setDungeonEnemy()
                                 skeleton.addCustomAttribute(CustomAttribute(CustomAttributeTypes.MORE_DAMAGE, roll = DoubleRoll(DoubleBounds(-0.4))))
@@ -355,7 +355,7 @@ class RattlingDeathEntity(
         private val ATTACK_ANIMATION_SPEED: EntityDataAccessor<Float> = SynchedEntityData.defineId(RattlingDeathEntity::class.java, EntityDataSerializers.FLOAT)
     }
 
-    val summonSkeletons: MutableList<Skeleton> = mutableListOf()
+    val summonSkeletons: MutableList<WitherSkeleton> = mutableListOf()
 
     override var blockAbleMovementEntity = this
     override var blockedMovementTicks = 0
@@ -447,7 +447,7 @@ class RattlingDeathEntity(
         tickAttacks(level, this)
     }
 
-    fun addSkeletonSummon(summon: Skeleton) {
+    fun addSkeletonSummon(summon: WitherSkeleton) {
         summonSkeletons.add(summon)
     }
 
@@ -476,7 +476,7 @@ class RattlingDeathEntity(
     private fun playBlockDigEffects(
         level: ServerLevel,
         sound: Boolean,
-        skeleton: Skeleton,
+        skeleton: WitherSkeleton,
     ) {
         val skeletonPos = skeleton.position()
         val groundY = BlockPosUtil.getGroundY(level, skeletonPos.add(0.0, 2.0, 0.0)) ?: skeletonPos.y
