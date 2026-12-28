@@ -27,6 +27,9 @@ object AbsorbStatFromSlainBossSettings {
         CustomEntities.ARACHNE to listOf(
             RollableCustomAttribute(VanillaAttributeTypes.INCREASED_MOVEMENT_SPEED, 0, DoubleBounds(0.14, 0.18)),
         ),
+        CustomEntities.RATTLING_DEATH to listOf(
+            RollableCustomAttribute(CustomAttributeTypes.INCREASED_DAMAGE_WHILE_LOW_HEALTH, 0, DoubleBounds(0.12, 0.17)),
+        ),
         CustomEntities.BEASTWEAVER to listOf(
             RollableCustomAttribute(CustomAttributeTypes.MORE_DAMAGE_PER_MISSING_HEART, 0, DoubleBounds(0.01, 0.015)),
             RollableCustomAttribute(CustomAttributeTypes.MORE_DAMAGE_TAKEN_PER_MISSING_HEART, 0, DoubleBounds(-0.012, -0.009)),

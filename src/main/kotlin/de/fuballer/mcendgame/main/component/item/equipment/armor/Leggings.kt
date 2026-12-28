@@ -47,6 +47,9 @@ enum class Leggings(
     LAMIAS_GIFT(
         CustomArmorItems.LAMIAS_GIFT,
     ),
+    LAMIAS_CURSE(
+        CustomArmorItems.LAMIAS_CURSE,
+    ),
     SUEDE_LEGGINGS(
         CustomArmorItems.SUEDE_LEGGINGS,
     ),

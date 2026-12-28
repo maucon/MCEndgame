@@ -70,6 +70,10 @@ object LootSettings {
             probability = 0.05,
             RandomOption(1, Pair(CustomArmorItems.BROODMOTHER, 1)),
         ),
+        CustomEntities.RATTLING_DEATH to BossUniqueItemDrops(
+            probability = 0.05,
+            RandomOption(1, Pair(CustomArmorItems.LAMIAS_CURSE, 1)),
+        ),
         CustomEntities.BEASTWEAVER to BossUniqueItemDrops(
             probability = 1.0,
             RandomOption(3, Pair(CustomArmorItems.CROWN_OF_THE_STAG, 1)),

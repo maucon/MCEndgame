@@ -50,6 +50,7 @@ class CustomModelProvider(
         generator.generateFlatItem(CustomArmorItems.EMBERCHANT, ModelTemplates.FLAT_ITEM)
         generator.generateFlatItem(CustomArmorItems.ICEBORNE, ModelTemplates.FLAT_ITEM)
         generator.generateFlatItem(CustomArmorItems.LAMIAS_GIFT, ModelTemplates.FLAT_ITEM)
+        generator.generateFlatItem(CustomArmorItems.LAMIAS_CURSE, ModelTemplates.FLAT_ITEM)
         generateDyeable(generator, CustomArmorItems.SUEDE_BOOTS)
         generateDyeable(generator, CustomArmorItems.SUEDE_CHESTPLATE, hasOverlay = true)
         generateDyeable(generator, CustomArmorItems.SUEDE_HELMET)

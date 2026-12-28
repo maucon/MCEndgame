@@ -14,6 +14,7 @@ import de.fuballer.mcendgame.client.component.item.custom.armor.model.emberreign
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.geistergaloschen.GeistergaloschenModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.gilded_tempest.GildedTempestModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.iceborne.IceborneModel
+import de.fuballer.mcendgame.client.component.item.custom.armor.model.lamias_curse.LamiasCurseModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.lamias_gift.LamiasGiftModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.moonshadow.MoonshadowModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.skin_of_the_rhino.SkinOfTheRhinoModel
@@ -109,6 +110,10 @@ class CustomHumanoidArmorFeatureRenderer<S : HumanoidRenderState, M : HumanoidMo
         texturedArmorModels[CustomArmorItems.LAMIAS_GIFT] = TexturedArmorModel(
             { LamiasGiftModel(ctx.bakeLayer(LamiasGiftModel.MODEL_LAYER)) },
             IdentifierUtil.default("textures/entity/equipment/custom_humanoid/lamias_gift.png"),
+        )
+        texturedArmorModels[CustomArmorItems.LAMIAS_CURSE] = TexturedArmorModel(
+            { LamiasCurseModel(ctx.bakeLayer(LamiasCurseModel.MODEL_LAYER)) },
+            IdentifierUtil.default("textures/entity/equipment/custom_humanoid/lamias_curse.png"),
         )
         texturedArmorModels[CustomArmorItems.WITHER_ROSE_HELMET] = TexturedArmorModel(
             { WitherRoseHelmetModel(ctx.bakeLayer(WitherRoseHelmetModel.MODEL_LAYER)) },

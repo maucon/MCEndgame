@@ -55,6 +55,7 @@ class CustomItemTagProvider(
 
         builder(ItemTags.LEG_ARMOR)
             .add(CustomArmorItemIds.LAMIAS_GIFT)
+            .add(CustomArmorItemIds.LAMIAS_CURSE)
             .add(CustomArmorItemIds.DRUIDS_LEGGINGS)
             .add(CustomArmorItemIds.SUEDE_LEGGINGS)
             .add(CustomArmorItemIds.WITHER_ROSE_LEGGINGS)

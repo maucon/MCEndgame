@@ -13,6 +13,7 @@ object CustomArmorItemIds {
     val DRUIDS_BOOTS = RegistryKeyUtil.createItemKey("druids_boots")
     val EMBERCHANT = RegistryKeyUtil.createItemKey("emberchant")
     val LAMIAS_GIFT = RegistryKeyUtil.createItemKey("lamias_gift")
+    val LAMIAS_CURSE = RegistryKeyUtil.createItemKey("lamias_curse")
     val WITHER_ROSE_HELMET = RegistryKeyUtil.createItemKey("wither_rose_helmet")
     val WITHER_ROSE_CHESTPLATE = RegistryKeyUtil.createItemKey("wither_rose_chestplate")
     val WITHER_ROSE_LEGGINGS = RegistryKeyUtil.createItemKey("wither_rose_leggings")

@@ -13,6 +13,7 @@ import de.fuballer.mcendgame.client.component.item.custom.armor.model.emberreign
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.geistergaloschen.GeistergaloschenModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.gilded_tempest.GildedTempestModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.iceborne.IceborneModel
+import de.fuballer.mcendgame.client.component.item.custom.armor.model.lamias_curse.LamiasCurseModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.lamias_gift.LamiasGiftModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.moonshadow.MoonshadowModel
 import de.fuballer.mcendgame.client.component.item.custom.armor.model.skin_of_the_rhino.SkinOfTheRhinoModel
@@ -66,6 +67,10 @@ object ArmorModelRegisterer {
         ModelLayerRegistry.registerModelLayer(
             LamiasGiftModel.MODEL_LAYER,
             LamiasGiftModel.Companion::getTexturedModelData
+        )
+        ModelLayerRegistry.registerModelLayer(
+            LamiasCurseModel.MODEL_LAYER,
+            LamiasCurseModel.Companion::getTexturedModelData
         )
         ModelLayerRegistry.registerModelLayer(
             WitherRoseHelmetModel.MODEL_LAYER,

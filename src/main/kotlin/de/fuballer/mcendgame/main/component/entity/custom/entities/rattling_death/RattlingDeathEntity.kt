@@ -224,7 +224,7 @@ class RattlingDeathEntity(
         private const val SKELETON_SUMMON_DIG_EFFECT_DURATION = 40
         private val SKELETON_EXPLODE_AREA = SphereDamageArea(5.0)
         private val SKELETON_EXPLODE_ATTACK_DAMAGE = AreaAttackDamage(
-            1.0F,
+            1.8F,
             1.0,
             SKELETON_EXPLODE_AREA,
             blockable = false,

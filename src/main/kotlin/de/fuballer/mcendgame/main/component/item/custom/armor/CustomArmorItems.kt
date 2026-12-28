@@ -15,6 +15,7 @@ import de.fuballer.mcendgame.main.component.item.custom.armor.item.emberreign.Em
 import de.fuballer.mcendgame.main.component.item.custom.armor.item.geistergaloschen.Geistergaloschen
 import de.fuballer.mcendgame.main.component.item.custom.armor.item.gilded_tempest.GildedTempest
 import de.fuballer.mcendgame.main.component.item.custom.armor.item.iceborne.Iceborne
+import de.fuballer.mcendgame.main.component.item.custom.armor.item.lamias_curse.LamiasCurse
 import de.fuballer.mcendgame.main.component.item.custom.armor.item.lamias_gift.LamiasGift
 import de.fuballer.mcendgame.main.component.item.custom.armor.item.moonshadow.Moonshadow
 import de.fuballer.mcendgame.main.component.item.custom.armor.item.skin_of_the_rhino.SkinOfTheRhino
@@ -44,6 +45,7 @@ object CustomArmorItems {
     val DRUIDS_BOOTS = UniqueItemRegistry.registerArmorItem(::DruidsBoots, DruidsArmorMaterial, ArmorType.BOOTS, CustomArmorItemIds.DRUIDS_BOOTS)
     val EMBERCHANT = UniqueItemRegistry.registerArmorItem(::Emberchant, EmberchantArmorMaterial, ArmorType.HELMET, CustomArmorItemIds.EMBERCHANT)
     val LAMIAS_GIFT = UniqueItemRegistry.registerArmorItem(::LamiasGift, LamiasGiftArmorMaterial, ArmorType.LEGGINGS, CustomArmorItemIds.LAMIAS_GIFT)
+    val LAMIAS_CURSE = UniqueItemRegistry.registerArmorItem(::LamiasCurse, LamiasCurseArmorMaterial, ArmorType.LEGGINGS, CustomArmorItemIds.LAMIAS_CURSE)
     val WITHER_ROSE_HELMET = UniqueItemRegistry.registerArmorItem(::WitherRoseHelmet, WitherRoseArmorMaterial, ArmorType.HELMET, CustomArmorItemIds.WITHER_ROSE_HELMET)
     val WITHER_ROSE_CHESTPLATE = UniqueItemRegistry.registerArmorItem(::WitherRoseChestplate, WitherRoseArmorMaterial, ArmorType.CHESTPLATE, CustomArmorItemIds.WITHER_ROSE_CHESTPLATE)
     val WITHER_ROSE_LEGGINGS = UniqueItemRegistry.registerArmorItem(::WitherRoseLeggings, WitherRoseArmorMaterial, ArmorType.LEGGINGS, CustomArmorItemIds.WITHER_ROSE_LEGGINGS)

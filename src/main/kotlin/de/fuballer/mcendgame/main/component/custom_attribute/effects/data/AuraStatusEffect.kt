@@ -9,7 +9,7 @@ import net.minecraft.world.effect.MobEffectInstance
 data class AuraStatusEffect(
     val type: Holder<MobEffect>,
     val amplifier: Int = 0,
-    val applyDuration: Int = 60,
+    val applyDuration: Int = 199,
     val range: Int = 10,
 ) {
     fun getInstance() = MobEffectInstance(type, applyDuration, amplifier, true, true)
@@ -19,7 +19,7 @@ data class AuraStatusEffect(
             instance.group(
                 MobEffect.CODEC.fieldOf("id").forGetter { auraEffect: AuraStatusEffect -> auraEffect.type },
                 Codec.INT.optionalFieldOf("amplifier", 0).forGetter { it.amplifier },
-                Codec.INT.optionalFieldOf("apply_duration", 60).forGetter { it.applyDuration },
+                Codec.INT.optionalFieldOf("apply_duration", 199).forGetter { it.applyDuration },
                 Codec.INT.optionalFieldOf("range", 10).forGetter { it.range }
             ).apply(instance, ::AuraStatusEffect)
         }

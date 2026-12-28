@@ -32,6 +32,7 @@ object CustomCreativeModeTab {
                     output.accept(CustomArmorItems.DRUIDS_BOOTS.defaultInstance)
                     output.accept(CustomArmorItems.EMBERCHANT.defaultInstance)
                     output.accept(CustomArmorItems.LAMIAS_GIFT.defaultInstance)
+                    output.accept(CustomArmorItems.LAMIAS_CURSE.defaultInstance)
                     output.accept(CustomArmorItems.WITHER_ROSE_HELMET.defaultInstance)
                     output.accept(CustomArmorItems.WITHER_ROSE_CHESTPLATE.defaultInstance)
                     output.accept(CustomArmorItems.WITHER_ROSE_LEGGINGS.defaultInstance)

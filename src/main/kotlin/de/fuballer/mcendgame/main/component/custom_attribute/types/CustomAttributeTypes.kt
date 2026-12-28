@@ -184,6 +184,7 @@ object CustomAttributeTypes {
         CustomAttributeType("more_horn_cooldown", AttributeFormat.of(PERCENT), AttributeAffinities.DETRIMENTAL, SignBasedKeywords.MORE)
     val STRONGER_HORNS = CustomAttributeType("stronger_horns", AttributeFormat.NONE, AttributeAffinities.BENEFICIAL)
 
+    val WITHER = CustomAttributeType("wither", AttributeFormat.NONE, AttributeAffinities.DETRIMENTAL)
     val RESISTANCE_WHEN_LOW_HEALTH = CustomAttributeType("resistance_when_low_health", AttributeFormat.of(INT), AttributeAffinities.BENEFICIAL)
     val REGENERATION_WHEN_HIT_BY_ENEMY = CustomAttributeType("regeneration_when_hit_by_enemy", AttributeFormat.of(INT, INT), AttributeAffinities.BENEFICIAL)
 
