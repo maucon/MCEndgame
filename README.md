@@ -12,6 +12,7 @@
     <a href="https://www.curseforge.com/minecraft/mc-mods/mcendgame"><img alt="Get it on CurseForge" src="https://img.shields.io/badge/Get%20it%20on%20CurseForge-F16436?logo=curseforge&logoColor=white"></a>
     <a href="https://github.com/maucon/MCEndgame/issues/new?labels=bug&template=bug-report.md"><img alt="Report Bug" src="https://img.shields.io/badge/Report%20Bug-red?logo=github&logoColor=white"></a>
     <a href="https://github.com/maucon/MCEndgame/issues/new?labels=enhancement&template=feature-request.md"><img alt="Request Feature" src="https://img.shields.io/badge/Request%20Feature-blue?logo=github&logoColor=white"></a>
+    <a href="https://github.com/sponsors/maucon"><img alt="Sponsor MCEndgame" src="https://img.shields.io/badge/Sponsor-ea4aaa?logo=githubsponsors&logoColor=white"></a>
   </p>
 </div>
 
