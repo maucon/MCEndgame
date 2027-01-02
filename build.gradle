@@ -73,10 +73,10 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     implementation "net.fabricmc:fabric-language-kotlin:${fabric_kotlin_version}"
     implementation "com.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
-    implementation "de.maucon:maucon-framework:2.0.2"
+    implementation "de.maucon:maucon-framework:3.0.0"
 
     // Bundled into the release jar
-    include "de.maucon:maucon-framework:2.0.2"
+    include "de.maucon:maucon-framework:3.0.0"
     include "org.jetbrains.kotlin:kotlin-reflect:2.4.0"
     include "org.reflections:reflections:0.10.2"
     include "org.slf4j:slf4j-api:2.0.18"
